@@ -45,7 +45,23 @@ h2+p{margin:0 16px}
     <li><a href="https://instagram.com/ikirtesh">Instagram<span>@ikirtesh</span></a></li>
     <li><a href="mailto:kirteshadmute@gmail.com">Email<span>kirteshadmute@gmail.com</span></a></li>
   </ul>
-  <nav><a href="/">← Home</a></nav>
+  <nav>
+    <a href="mailto:kirteshadmute@gmail.com?subject=Freelance%20project">Hire Me</a>
+    <a href="#" id="share" role="button">Share</a>
+    <a href="/">← Home</a>
+  </nav>
+  <script>
+  document.getElementById('share').addEventListener('click', async e => {
+    e.preventDefault();
+    const b = e.currentTarget, url = 'https://ikirtesh.github.io/connect/';
+    try {
+      if (navigator.share) await navigator.share({title: 'Kirtesh Admute', url});
+      else { await navigator.clipboard.writeText(url); b.textContent = 'Link copied'; }
+    } catch (err) {
+      if (err.name !== 'AbortError') prompt('Copy this link:', url);
+    }
+  });
+  </script>
 </main>
 </body>
 </html>
