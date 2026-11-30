@@ -92,7 +92,7 @@ h2+p{margin:0 16px}
     <li><a href="https://indiefounder.me/products/"><span data-count="products">51</span> products</a></li>
     <li><a href="https://indiefounder.me/articles/"><span data-count="articles">68</span> articles</a></li>
     <li><a href="https://indiefounder.me/stories/"><span data-count="stories">50</span> stories</a></li>
-    <li><strong><span id="visits">—</span> site visits</strong><p>ikirtesh.github.io</p></li>
+    <li><a href="https://indiefounder.me/open/"><span id="visits">—</span> visits</a></li>
   </ul>
 
   <h2>Services</h2>
@@ -136,6 +136,7 @@ fetch('https://indiefounder.me/counts.json', {cache: 'no-cache'})
   }))
   .catch(() => {});
 </script>
+<footer id="count" hidden style="text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px">Visits to this website: <span></span></footer>
 <script>
 (() => {
   if (location.hostname !== 'ikirtesh.github.io') return;
@@ -144,11 +145,27 @@ fetch('https://indiefounder.me/counts.json', {cache: 'no-cache'})
   fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get' : 'hit') + '/ikirtesh.github.io/visits')
     .then(r => r.ok ? r.json() : Promise.reject())
     .then(d => {
-      document.getElementById('visits').textContent = d.value.toLocaleString();
+      const el = document.getElementById('count');
+      el.querySelector('span').textContent = d.value.toLocaleString();
+      el.hidden = false;
       try { sessionStorage.setItem('counted', '1'); } catch (e) {}
     })
     .catch(() => {});
 })();
+</script>
+<script>
+fetch('https://indiefounders-vercelapi.vercel.app/api/launches', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({action: 'openStats'})
+})
+  .then(r => r.json())
+  .then(d => {
+    const n = d.visitors && d.visitors.total;
+    if (d.status === 'success' && d.analyticsAvailable !== false && Number.isFinite(n))
+      document.getElementById('visits').textContent = n.toLocaleString();
+  })
+  .catch(() => {});
 </script>
 </body>
 </html>
