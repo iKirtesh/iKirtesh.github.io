@@ -76,7 +76,7 @@ li>a:hover{text-decoration:underline}
 </script>
 <main style="padding-top:40px">
   <h1>ShopVerse</h1>
-  <p>A microservices e-commerce platform with event-driven processing.</p>
+  <p>A microservices e-commerce platform with event-driven processing. It has 11 services: eight business services, plus a gateway, service discovery and an admin server.</p>
   <h2>The problem</h2>
   <p>An e-commerce backend has to handle sign-in, products, orders and payments, plus follow-up work such as notifications and analytics. The goal was to build it as independently deployable services with centralized security, so that follow-up work does not hold up the main flow.</p>
   <h2>How it is designed</h2>
@@ -93,7 +93,13 @@ li>a:hover{text-decoration:underline}
     <li><strong>Database per service</strong><p>Clear ownership, data isolation and independent scaling.</p></li>
     <li><strong>Asynchronous follow-up work</strong><p>Looser coupling, and new consumers can be added easily.</p></li>
   </ul>
-  <nav><a href="https://shopverse-docs.vercel.app">Documentation</a><a href="https://github.com/iKirtesh/shopverse">Source code</a><a href="/">Home</a></nav>
+  <h2>Takeaways and next steps</h2>
+  <ul>
+    <li><strong>Events need a clear contract</strong><p>The order service reads the order ID from the message text. A dedicated order ID field would be safer.</p></li>
+    <li><strong>Distributed steps can partly fail</strong><p>An order can be confirmed even if a stock update fails. A compensating action or saga would handle that.</p></li>
+    <li><strong>Consumers need a failure plan</strong><p>Retries and a dead-letter topic would help keep failed events from being lost.</p></li>
+  </ul>
+  <nav><a href="https://shopverse-docs.vercel.app">Documentation</a><a href="https://github.com/iKirtesh/ShopVerse-Backend">Source code</a><a href="/">Home</a></nav>
 </main>
 </body>
 </html>
