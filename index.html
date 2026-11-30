@@ -44,6 +44,13 @@ h2+p{margin:0 16px}
 #theme svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #theme .sun,:root[data-theme="dark"] #theme .moon{display:none}
 :root[data-theme="dark"] #theme .sun{display:block}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h2[id]{scroll-margin-top:64px}
+.jump{gap:4px;margin-top:12px}
+.jump a{border:0;background:none;padding:7px 10px}
+#top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+#top[hidden]{display:none}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -86,6 +93,7 @@ h2+p{margin:0 16px}
     <a href="https://linkedin.com/in/ikirtesh">LinkedIn</a>
     <a href="/connect/">All links</a>
   </nav>
+  <nav class="jump" aria-label="Sections"><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
 
   <h2 class="brand"><img src="/indiefounder.svg" alt="" width="28" height="28">IndieFounder.me</h2>
   <ul class="two">
@@ -95,14 +103,14 @@ h2+p{margin:0 16px}
     <li><a href="https://indiefounder.me/open/"><span id="visits">—</span> visits</a></li>
   </ul>
 
-  <h2>Services</h2>
+  <h2 id="services">Services</h2>
   <ul>
     <li><strong>Business websites</strong><p>Fast, mobile-friendly sites for your business.</p></li>
     <li><strong>Web apps</strong><p>Full-stack applications with React or Next.js.</p></li>
     <li><strong>APIs and backends</strong><p>APIs and services with Java, Spring Boot or Node.js.</p></li>
   </ul>
 
-  <h2>Skills</h2>
+  <h2 id="skills">Skills</h2>
   <ul>
     <li><strong>Languages</strong><p>Java, TypeScript, Python</p></li>
     <li><strong>Backend</strong><p>Spring Boot, Spring Cloud, Node.js, Express, Flask</p></li>
@@ -113,7 +121,7 @@ h2+p{margin:0 16px}
     <li><strong>DevOps</strong><p>Docker, observability tooling, Vercel, Railway</p></li>
   </ul>
 
-  <h2>Projects</h2>
+  <h2 id="projects">Projects</h2>
   <ul>
     <li><a href="https://github.com/iKirtesh/ShopVerse-Backend">ShopVerse</a><p>Event-driven e-commerce platform with 11 microservices.</p></li>
     <li><a href="https://github.com/iKirtesh/CaptionSoft">CaptionSoft</a><p>Upload a video and generate captions in different styles.</p></li>
@@ -124,7 +132,7 @@ h2+p{margin:0 16px}
     <li><a href="https://github.com/iKirtesh/RAG-Engine">RAG Engine</a><p>Ask questions about your documents, using Flask, LangChain and Gemini.</p></li>
   </ul>
 
-  <h2>Freelance</h2>
+  <h2 id="contact">Freelance</h2>
   <p>I take on freelance work. <a href="mailto:kirteshadmute@gmail.com">Email me</a>.</p>
 </main>
 <script>
@@ -166,6 +174,16 @@ fetch('https://indiefounders-vercelapi.vercel.app/api/launches', {
       document.getElementById('visits').textContent = n.toLocaleString();
   })
   .catch(() => {});
+</script>
+<button id="top" type="button" aria-label="Back to top" hidden>↑</button>
+<script>
+(() => {
+  const b = document.getElementById('top');
+  const show = () => { b.hidden = scrollY < 400; };
+  addEventListener('scroll', show, {passive: true});
+  b.addEventListener('click', () => scrollTo({top: 0}));
+  show();
+})();
 </script>
 </body>
 </html>
