@@ -150,5 +150,22 @@ fetch('https://indiefounders-vercelapi.vercel.app/api/launches', {
   })
   .catch(() => {});
 </script>
+<footer id="count" hidden style="text-align:center;color:var(--muted);font-size:.85rem;padding:24px 16px">Total visits: <span></span></footer>
+<script>
+(() => {
+  if (location.hostname !== 'ikirtesh.github.io') return;
+  let seen;
+  try { seen = sessionStorage.getItem('counted'); } catch (e) {}
+  fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get' : 'hit') + '/ikirtesh.github.io/visits')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      const el = document.getElementById('count');
+      el.querySelector('span').textContent = d.value.toLocaleString();
+      el.hidden = false;
+      try { sessionStorage.setItem('counted', '1'); } catch (e) {}
+    })
+    .catch(() => {});
+})();
+</script>
 </body>
 </html>
