@@ -47,7 +47,9 @@ section li:first-child{margin-top:0}
 section .two li{margin:0}
 section>nav{margin-top:20px}
 body{padding:0 16px}
-header,main>:not(section){padding-left:4px;padding-right:4px}
+header,main>:not(section):not(.avatar){padding-left:4px;padding-right:4px}
+.avatar{margin-left:4px}
+section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
