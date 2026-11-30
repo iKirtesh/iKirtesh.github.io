@@ -40,6 +40,14 @@ li>a:hover{text-decoration:underline}
 :root[data-theme="dark"] #theme .sun{display:block}
 #top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:20px;cursor:pointer}
 #top[hidden]{display:none}
+section{border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-top:28px;scroll-margin-top:16px}
+section h2{margin:0 0 20px}
+section li{margin-top:24px}
+section li:first-child{margin-top:0}
+section .two li{margin:0}
+section>nav{margin-top:20px}
+body{padding:0 16px}
+header,main>:not(section){padding-left:4px;padding-right:4px}
 </style>
 <style>ul{margin-top:40px}li{margin-top:20px}li a{display:flex;justify-content:space-between;gap:12px}li a span{color:var(--muted);font-weight:400}</style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -77,12 +85,14 @@ li>a:hover{text-decoration:underline}
 <main style="padding-top:20px">
   <h1>Connect</h1>
   <p>Find Kirtesh Admute online.</p>
+  <section>
   <ul>
     <li><a href="https://github.com/iKirtesh">GitHub<span>iKirtesh</span></a></li>
     <li><a href="https://linkedin.com/in/ikirtesh">LinkedIn<span>ikirtesh</span></a></li>
     <li><a href="https://instagram.com/ikirtesh">Instagram<span>@ikirtesh</span></a></li>
     <li><a href="mailto:kirteshadmute@gmail.com">Email<span>kirteshadmute@gmail.com</span></a></li>
   </ul>
+  </section>
   <nav>
     <a href="mailto:kirteshadmute@gmail.com?subject=Freelance%20project">Hire Me</a>
     <a href="#" id="share" role="button">Share</a>

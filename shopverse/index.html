@@ -40,6 +40,14 @@ li>a:hover{text-decoration:underline}
 :root[data-theme="dark"] #theme .sun{display:block}
 #top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:20px;cursor:pointer}
 #top[hidden]{display:none}
+section{border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-top:28px;scroll-margin-top:16px}
+section h2{margin:0 0 20px}
+section li{margin-top:24px}
+section li:first-child{margin-top:0}
+section .two li{margin:0}
+section>nav{margin-top:20px}
+body{padding:0 16px}
+header,main>:not(section){padding-left:4px;padding-right:4px}
 </style>
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -77,8 +85,11 @@ li>a:hover{text-decoration:underline}
 <main style="padding-top:20px">
   <h1>ShopVerse</h1>
   <p>A microservices e-commerce platform with event-driven processing. It has 11 services: eight business services, plus a gateway, service discovery and an admin server.</p>
+  <section>
   <h2>The problem</h2>
   <p>An e-commerce backend has to handle sign-in, products, orders and payments, plus follow-up work such as notifications and analytics. The goal was to build it as independently deployable services with centralized security, so that follow-up work does not hold up the main flow.</p>
+  </section>
+  <section>
   <h2>How it is designed</h2>
   <ul>
     <li><strong>API Gateway</strong><p>A single entry point that validates JWTs, handles routing and passes the user's identity and role to services.</p></li>
@@ -87,18 +98,23 @@ li>a:hover{text-decoration:underline}
     <li><strong>Data</strong><p>PostgreSQL for core services, MongoDB for event consumers and ClickHouse for analytics.</p></li>
     <li><strong>Service discovery</strong><p>Eureka.</p></li>
   </ul>
+  </section>
+  <section>
   <h2>Key decisions</h2>
   <ul>
     <li><strong>Authenticate once</strong><p>Token checks live in the gateway, which avoids repeating security logic in every service. Services still enforce role-based access.</p></li>
     <li><strong>Database per service</strong><p>Clear ownership, data isolation and independent scaling.</p></li>
     <li><strong>Asynchronous follow-up work</strong><p>Looser coupling, and new consumers can be added easily.</p></li>
   </ul>
+  </section>
+  <section>
   <h2>Takeaways and next steps</h2>
   <ul>
     <li><strong>Events need a clear contract</strong><p>The order service reads the order ID from the message text. A dedicated order ID field would be safer.</p></li>
     <li><strong>Distributed steps can partly fail</strong><p>An order can be confirmed even if a stock update fails. A compensating action or saga would handle that.</p></li>
     <li><strong>Consumers need a failure plan</strong><p>Retries and a dead-letter topic would help keep failed events from being lost.</p></li>
   </ul>
+  </section>
   <nav><a href="https://shopverse-docs.vercel.app">Documentation</a><a href="https://github.com/iKirtesh/ShopVerse-Backend">Source code</a><a href="/">Home</a></nav>
 </main>
 </body>

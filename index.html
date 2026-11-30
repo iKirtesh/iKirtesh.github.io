@@ -40,6 +40,14 @@ li>a:hover{text-decoration:underline}
 :root[data-theme="dark"] #theme .sun{display:block}
 #top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-size:20px;cursor:pointer}
 #top[hidden]{display:none}
+section{border:1px solid var(--line);border-radius:20px;padding:24px 20px;margin-top:28px;scroll-margin-top:16px}
+section h2{margin:0 0 20px}
+section li{margin-top:24px}
+section li:first-child{margin-top:0}
+section .two li{margin:0}
+section>nav{margin-top:20px}
+body{padding:0 16px}
+header,main>:not(section){padding-left:4px;padding-right:4px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -80,7 +88,8 @@ li>a:hover{text-decoration:underline}
   <p>I'm Kirtesh Admute, a full-stack developer in Pune, India. I work with Java and Spring Boot on the backend, React and Next.js for the web, React Native for mobile and Tauri for desktop.</p>
   <nav><a href="mailto:kirteshadmute@gmail.com">Email me</a><a href="https://github.com/iKirtesh">GitHub</a><a href="https://linkedin.com/in/ikirtesh">LinkedIn</a><a href="/connect/">All links</a></nav>
 
-  <h2 id="projects">Selected projects</h2>
+  <section id="projects">
+  <h2>Selected projects</h2>
   <ul>
     <li><a href="https://github.com/iKirtesh/ShopVerse-Backend">ShopVerse</a><p>Event-driven e-commerce platform with 11 microservices.</p><p><a class="go" href="/shopverse/">Case study</a> &nbsp; <a class="go" href="https://shopverse-docs.vercel.app">Docs</a></p></li>
     <li><a href="https://github.com/iKirtesh/CaptionSoft">CaptionSoft</a><p>Upload a video and generate captions in different styles.</p></li>
@@ -88,7 +97,8 @@ li>a:hover{text-decoration:underline}
     <li><a href="https://github.com/iKirtesh/RAG-Engine">RAG Engine</a><p>Ask questions about your documents, using Flask, LangChain and Gemini.</p></li>
   </ul>
   <p style="margin-top:18px"><a class="go" href="https://github.com/iKirtesh?tab=repositories">All projects on GitHub</a></p>
-
+  </section>
+  <section>
   <h2 class="brand"><img src="/indiefounder.svg" alt="" width="28" height="28">IndieFounder.me</h2>
   <ul class="two">
     <li><a href="https://indiefounder.me/products/"><span data-count="products">51</span> products</a></li>
@@ -97,15 +107,17 @@ li>a:hover{text-decoration:underline}
     <li><a href="https://indiefounder.me/open/"><span id="visits">—</span> visits</a></li>
   </ul>
   <p style="margin-top:14px"><a class="go" href="https://indiefounder.me/">Try it out</a></p>
-
-  <h2 id="about">Services</h2>
+  </section>
+  <section id="about">
+  <h2>Services</h2>
   <ul>
     <li><strong>Business websites</strong><p>Fast, mobile-friendly sites for your business.</p></li>
     <li><strong>Web, mobile and desktop apps</strong><p>Applications built with React, Next.js, React Native or Tauri.</p></li>
     <li><strong>APIs and backends</strong><p>APIs and services with Java, Spring Boot or Node.js.</p></li>
   </ul>
-
-  <h2 id="skills">Skills</h2>
+  </section>
+  <section id="skills">
+  <h2>Skills</h2>
   <ul>
     <li><strong>Languages</strong><p>Java, TypeScript, Python</p></li>
     <li><strong>Backend</strong><p>Spring Boot, Spring Cloud, Node.js, Express, Flask</p></li>
@@ -115,9 +127,11 @@ li>a:hover{text-decoration:underline}
     <li><strong>Data and messaging</strong><p>MongoDB, SQLite, Redis, Kafka, Flink, ClickHouse</p></li>
     <li><strong>DevOps</strong><p>Docker, observability tooling, Vercel, Railway</p></li>
   </ul>
-
-  <h2 id="contact">Freelance</h2>
+  </section>
+  <section id="contact">
+  <h2>Freelance</h2>
   <p>I take on freelance work. <a class="go" href="mailto:kirteshadmute@gmail.com">Email me</a></p>
+  </section>
 </main>
 <script>
 fetch('https://indiefounder.me/counts.json', {cache: 'no-cache'})
