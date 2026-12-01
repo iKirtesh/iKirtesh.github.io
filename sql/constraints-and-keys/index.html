@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<title>Constraints and keys | SQL course — Kirtesh Admute</title>
-<meta name="description" content="SQL lesson: Constraints and keys, with examples and interview questions.">
+<title>Constraints and Keys | SQL course — Kirtesh Admute</title>
+<meta name="description" content="SQL lesson: Constraints and Keys, with examples and interview questions.">
 <link rel="canonical" href="https://ikirtesh.github.io/sql/constraints-and-keys/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Constraints and keys | SQL course">
-<meta property="og:description" content="SQL lesson: Constraints and keys, with examples and interview questions.">
+<meta property="og:title" content="Constraints and Keys | SQL course">
+<meta property="og:description" content="SQL lesson: Constraints and Keys, with examples and interview questions.">
 <meta property="og:url" content="https://ikirtesh.github.io/sql/constraints-and-keys/">
 <meta property="og:image" content="https://ikirtesh.github.io/og.png">
 <style>
@@ -95,8 +95,12 @@ header a{white-space:nowrap}header{gap:18px}
 </script>
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 10 of 20</p>
-<h1>Constraints and keys</h1>
-<p>A <strong>constraint</strong> is a rule the database enforces, whichever application writes the data.</p>
+<h1>Constraints and Keys</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>A constraint is a rule the database enforces, no matter which application writes the data.</p>
+</div>
+<h2>Common constraints</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -106,106 +110,108 @@ header a{white-space:nowrap}header{gap:18px}
 </thead>
 <tbody>
 <tr>
-<td>NOT NULL</td>
-<td>value required</td>
+<td><code>NOT NULL</code></td>
+<td>Value is required</td>
 </tr>
 <tr>
-<td>UNIQUE</td>
-<td>no duplicates</td>
+<td><code>UNIQUE</code></td>
+<td>No duplicate values</td>
 </tr>
 <tr>
-<td>PRIMARY KEY</td>
-<td>unique and not NULL; one per table</td>
+<td><code>PRIMARY KEY</code></td>
+<td>Unique + NOT NULL; exactly one per table</td>
 </tr>
 <tr>
-<td>FOREIGN KEY</td>
-<td>value must exist in the referenced table</td>
+<td><code>FOREIGN KEY</code></td>
+<td>Value must exist in the referenced table</td>
 </tr>
 <tr>
-<td>CHECK</td>
-<td>condition must not be false</td>
+<td><code>CHECK</code></td>
+<td>Custom condition must not be false</td>
 </tr>
 <tr>
-<td>DEFAULT</td>
-<td>value used when none is given (not strictly a constraint)</td>
+<td><code>DEFAULT</code></td>
+<td>Value used when none is supplied</td>
 </tr>
 </tbody>
 </table></div>
-<pre><code class="language-sql">CREATE TABLE teams (id INT PRIMARY KEY, name VARCHAR(30) UNIQUE NOT NULL);
+<pre><code class="language-sql">CREATE TABLE teams (
+    id   INT PRIMARY KEY,
+    name VARCHAR(30) UNIQUE NOT NULL
+);
+
 CREATE TABLE players (
     id      INT PRIMARY KEY,
     email   VARCHAR(80) UNIQUE,
     age     INT CHECK (age &gt;= 16),
     team_id INT REFERENCES teams(id) ON DELETE SET NULL
 );
+
 INSERT INTO teams VALUES (1, 'Pune Tigers');
 INSERT INTO players VALUES (1, 'a@x.com', 20, 1);
 </code></pre>
-<div class="co co-learn">
-<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Constraints stop bad data at the database itself.</p>
-</div>
-<h2>Rules in action</h2>
-<p>Each of these is rejected:</p>
-<pre><code class="language-sql">INSERT INTO players VALUES (1, 'b@x.com', 22, 1);
-</code></pre>
-<p>Result:</p>
-<pre><code class="language-text">ERROR:  duplicate key value violates unique constraint &quot;players_pkey&quot;
-DETAIL:  Key (id)=(1) already exists.
-</code></pre>
-<pre><code class="language-sql">INSERT INTO players VALUES (2, 'b@x.com', 12, 1);
-</code></pre>
-<p>Result:</p>
-<pre><code class="language-text">ERROR:  new row for relation &quot;players&quot; violates check constraint &quot;players_age_check&quot;
-DETAIL:  Failing row contains (2, b@x.com, 12, 1).
-</code></pre>
-<pre><code class="language-sql">INSERT INTO players VALUES (2, 'b@x.com', 22, 99);
-</code></pre>
-<p>Result:</p>
-<pre><code class="language-text">ERROR:  insert or update on table &quot;players&quot; violates foreign key constraint &quot;players_team_id_fkey&quot;
-DETAIL:  Key (team_id)=(99) is not present in table &quot;teams&quot;.
+<h2>Constraints in action</h2>
+<p>These statements are rejected:</p>
+<pre><code class="language-sql">INSERT INTO players VALUES (1, 'b@x.com', 22, 1);   -- duplicate primary key
+INSERT INTO players VALUES (2, 'b@x.com', 12, 1);   -- fails CHECK
+INSERT INTO players VALUES (2, 'b@x.com', 22, 99);  -- foreign key violation
 </code></pre>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Name important constraints so error messages are easy to read.</p>
+<p>Name important constraints so error messages are clear.</p>
 </div>
-<h2>ON DELETE</h2>
-<p>What happens to children when the parent row is deleted: <code>CASCADE</code> deletes them, <code>SET NULL</code> clears the reference, <code>RESTRICT</code> / <code>NO ACTION</code> (default) blocks the delete.</p>
-<pre><code class="language-sql">DELETE FROM teams WHERE id = 1;
-SELECT * FROM players;
-</code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> id |  email  | age | team_id 
-----+---------+-----+---------
-  1 | a@x.com |  20 |    NULL
-</code></pre>
-<h2>Kinds of keys</h2>
+<h2>ON DELETE / ON UPDATE actions</h2>
+<p>What happens to child rows when a parent row is deleted or updated:</p>
 <ul>
-<li><strong>Candidate key:</strong> any minimal set of columns that identifies a row.</li>
-<li><strong>Primary key:</strong> the candidate you choose. <strong>Alternate keys:</strong> the others.</li>
-<li><strong>Composite key:</strong> made of two or more columns.</li>
-<li><strong>Surrogate key:</strong> an artificial ID. <strong>Natural key:</strong> real data, such as a passport number.</li>
+<li><code>CASCADE</code> — delete/update the children too</li>
+<li><code>SET NULL</code> — set the foreign key to NULL</li>
+<li><code>RESTRICT</code> / <code>NO ACTION</code> (default) — block the operation</li>
 </ul>
+<pre><code class="language-sql">DELETE FROM teams WHERE id = 1;
+-- players.team_id becomes NULL because of ON DELETE SET NULL
+</code></pre>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>ON DELETE CASCADE</code> can remove far more rows than you expect.</p>
+<p><code>ON DELETE CASCADE</code> can delete far more data than you expect.</p>
 </div>
+<h2>Kinds of keys</h2>
+<ul>
+<li><strong>Candidate key</strong>: any minimal set of columns that uniquely identifies a row</li>
+<li><strong>Primary key</strong>: the candidate key you choose as the main identifier</li>
+<li><strong>Alternate key</strong>: other candidate keys</li>
+<li><strong>Composite key</strong>: a key made of two or more columns</li>
+<li><strong>Surrogate key</strong>: artificial identifier (e.g. serial ID)</li>
+<li><strong>Natural key</strong>: real-world data (e.g. passport number, email)</li>
+</ul>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"Constraints are guards at the door: bad data is refused before it gets in."</p>
+<p>"Constraints are guards at the door of the table. Bad data is refused before it ever gets in."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>Primary key vs unique?</strong> A table has one primary key, never NULL. It can have many unique constraints, which allow NULLs (PostgreSQL allows several by default; SQL Server allows one).</p>
-<p><strong>Can a CHECK pass with NULL?</strong> Yes. The result is unknown, not false.</p>
+<p><strong>Primary key vs Unique?</strong><br />
+A table has exactly one primary key and it cannot be NULL. It can have multiple UNIQUE constraints; UNIQUE usually allows one NULL (behaviour varies slightly by engine).</p>
+<p><strong>Can a CHECK constraint pass when the value is NULL?</strong><br />
+Yes. A CHECK is satisfied unless the condition evaluates to FALSE. UNKNOWN is allowed.</p>
+<p><strong>What is a composite primary key?</strong><br />
+A primary key made of two or more columns. The combination must be unique, but individual columns can repeat.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Ask which rule must always be true, even if the application has a bug.</p>
+<p>Put rules that must always be true in the database, not only in application code.</p>
 </div>
-<div class="pager"><a href="/sql/dml-insert-update-delete/">← INSERT, UPDATE, DELETE</a><a href="/sql/relationships-er-diagrams/">Relationships and ER diagrams →</a></div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
+<p>Add a constraint that salary must be greater than 0 to an employees table.</p>
+<details>
+<p><summary>Answers</summary></p>
+<pre><code class="language-sql">ALTER TABLE employees ADD CONSTRAINT salary_positive CHECK (salary &gt; 0);
+</code></pre>
+</details>
+</div>
+<div class="pager"><a href="/sql/dml-insert-update-delete/">← INSERT, UPDATE, DELETE (DML)</a><a href="/sql/relationships-er-diagrams/">Relationships and ER Diagrams →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=6" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>

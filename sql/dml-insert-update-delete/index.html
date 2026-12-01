@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<title>INSERT, UPDATE, DELETE | SQL course — Kirtesh Admute</title>
-<meta name="description" content="SQL lesson: INSERT, UPDATE, DELETE, with examples and interview questions.">
+<title>INSERT, UPDATE, DELETE (DML) | SQL course — Kirtesh Admute</title>
+<meta name="description" content="SQL lesson: INSERT, UPDATE, DELETE (DML), with examples and interview questions.">
 <link rel="canonical" href="https://ikirtesh.github.io/sql/dml-insert-update-delete/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="INSERT, UPDATE, DELETE | SQL course">
-<meta property="og:description" content="SQL lesson: INSERT, UPDATE, DELETE, with examples and interview questions.">
+<meta property="og:title" content="INSERT, UPDATE, DELETE (DML) | SQL course">
+<meta property="og:description" content="SQL lesson: INSERT, UPDATE, DELETE (DML), with examples and interview questions.">
 <meta property="og:url" content="https://ikirtesh.github.io/sql/dml-insert-update-delete/">
 <meta property="og:image" content="https://ikirtesh.github.io/og.png">
 <style>
@@ -95,11 +95,10 @@ header a{white-space:nowrap}header{gap:18px}
 </script>
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 9 of 20</p>
-<h1>INSERT, UPDATE, DELETE</h1>
-<p>DML changes the <strong>data</strong>.</p>
+<h1>INSERT, UPDATE, DELETE (DML)</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>INSERT, UPDATE and DELETE change rows.</p>
+<p>DML statements change the <strong>data</strong> inside tables.</p>
 </div>
 <h2>Setup</h2>
 <pre><code class="language-sql">CREATE TABLE items (
@@ -111,17 +110,17 @@ header a{white-space:nowrap}header{gap:18px}
 </code></pre>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Run a SELECT with the same WHERE before updating or deleting.</p>
+<p>Always run a SELECT with the same WHERE clause before an UPDATE or DELETE so you can see exactly which rows will be affected.</p>
 </div>
 <h2>INSERT</h2>
-<p>Name the columns, so the statement still works if the table changes.</p>
+<p>Name the columns so the statement remains correct if the table structure changes.</p>
 <pre><code class="language-sql">INSERT INTO items (id, name, price) VALUES (1, 'Pen', 10);
 INSERT INTO items (id, name, price, stock) VALUES
     (2, 'Book', 120, 5),
     (3, 'Bag', 900, 2);
 SELECT * FROM items ORDER BY id;
 </code></pre>
-<p>Result:</p>
+<p>Output:</p>
 <pre><code class="language-text"> id | name | price  | stock 
 ----+------+--------+-------
   1 | Pen  |  10.00 |     0
@@ -130,61 +129,44 @@ SELECT * FROM items ORDER BY id;
 </code></pre>
 <h2>UPDATE</h2>
 <pre><code class="language-sql">UPDATE items SET price = price * 1.10 WHERE id = 2;
-SELECT * FROM items ORDER BY id;
-</code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> id | name | price  | stock 
-----+------+--------+-------
-  1 | Pen  |  10.00 |     0
-  2 | Book | 132.00 |     5
-  3 | Bag  | 900.00 |     2
 </code></pre>
 <h2>DELETE</h2>
 <pre><code class="language-sql">DELETE FROM items WHERE stock = 0;
-SELECT * FROM items ORDER BY id;
 </code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> id | name | price  | stock 
-----+------+--------+-------
-  2 | Book | 132.00 |     5
-  3 | Bag  | 900.00 |     2
-</code></pre>
-<p><strong>Without WHERE, UPDATE and DELETE affect every row.</strong> Be safe: run a SELECT with the same WHERE first, or work inside a transaction.</p>
+<p><strong>Without a WHERE clause, UPDATE and DELETE affect every row.</strong><br />
+Protect yourself by working inside a transaction:</p>
 <pre><code class="language-sql">BEGIN;
 DELETE FROM items;
-ROLLBACK;
-SELECT COUNT(*) FROM items;
+-- check the result
+ROLLBACK;   -- or COMMIT
 </code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> count 
--------
-     2
-</code></pre>
-<h2>Upsert and RETURNING (PostgreSQL)</h2>
+<h2>Upsert (PostgreSQL)</h2>
 <p>Insert, or update if the key already exists:</p>
 <pre><code class="language-sql">INSERT INTO items (id, name, price) VALUES (2, 'Book', 150)
 ON CONFLICT (id) DO UPDATE SET price = EXCLUDED.price
 RETURNING *;
 </code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> id | name | price  | stock 
-----+------+--------+-------
-  2 | Book | 150.00 |     5
-</code></pre>
 <p>MySQL uses <code>ON DUPLICATE KEY UPDATE</code>.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Without WHERE, UPDATE and DELETE affect every row.</p>
+<p>A missing WHERE clause on UPDATE or DELETE modifies or removes every row in the table.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"INSERT adds rows, UPDATE changes them, DELETE removes them. WHERE decides which rows."</p>
+<p>"INSERT adds rows, UPDATE changes existing rows, and DELETE removes them. The WHERE clause decides which rows are affected."</p>
 </blockquote>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
+<p><strong>What happens if you forget the WHERE clause on an UPDATE or DELETE?</strong><br />
+Every row in the table is updated or deleted.</p>
+<p><strong>How can you safely test an UPDATE or DELETE?</strong><br />
+Run the equivalent SELECT first, or wrap the statement in a transaction and ROLLBACK.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>The new value can use the old one: <code>column = column + n</code>.</p>
+<p>You can use the old value in an assignment: <code>stock = stock + 10</code>.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
@@ -195,7 +177,7 @@ RETURNING *;
 </code></pre>
 </details>
 </div>
-<div class="pager"><a href="/sql/ddl-create-alter-drop/">← CREATE, ALTER, DROP (DDL)</a><a href="/sql/constraints-and-keys/">Constraints and keys →</a></div>
+<div class="pager"><a href="/sql/ddl-create-alter-drop/">← CREATE, ALTER, DROP (DDL)</a><a href="/sql/constraints-and-keys/">Constraints and Keys →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=6" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>

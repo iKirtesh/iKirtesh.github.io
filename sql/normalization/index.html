@@ -96,12 +96,11 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 12 of 20</p>
 <h1>Normalization</h1>
-<p>Organising tables so each fact is stored <strong>once</strong>.</p>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Store each fact once.</p>
+<p>Normalization organises tables so that each fact is stored only once, reducing redundancy and anomalies.</p>
 </div>
-<h2>The problem</h2>
+<h2>The problem with denormalised data</h2>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -127,58 +126,68 @@ header a{white-space:nowrap}header{gap:18px}
 </tbody>
 </table></div>
 <ul>
-<li><strong>Update anomaly:</strong> Amit moves and every row must change.</li>
-<li><strong>Insert anomaly:</strong> you cannot add a customer who has no order.</li>
-<li><strong>Delete anomaly:</strong> deleting his orders loses his city.</li>
+<li><strong>Update anomaly</strong>: Amit moves city → every row must be updated.</li>
+<li><strong>Insert anomaly</strong>: cannot add a customer who has no orders.</li>
+<li><strong>Delete anomaly</strong>: deleting all of Amit's orders loses his city.</li>
 </ul>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Normalize first; denormalize only for a measured need.</p>
+<p>Normalize first. Denormalize only when you have a measured performance need.</p>
 </div>
-<h2>1NF: one value per cell</h2>
-<p>Split "Pen, Book" into one row per product. The key becomes (order_id, product).</p>
-<h2>2NF: no partial dependency</h2>
-<p>1NF, and every non-key column depends on the <strong>whole</strong> key. customer and city depend only on order_id, so move them to <code>orders</code>, leaving <code>order_items(order_id, product)</code>.</p>
-<h2>3NF: no transitive dependency</h2>
-<p>2NF, and non-key columns do not depend on other non-key columns. Here order_id decides customer, and customer decides city. So:</p>
+<h2>Normal forms</h2>
+<h3>1NF — First Normal Form</h3>
+<p>Each cell contains a single atomic value (no repeating groups or lists).<br />
+Split "Pen, Book" into separate rows. The key becomes <code>(order_id, product)</code>.</p>
+<h3>2NF — Second Normal Form</h3>
+<p>1NF + every non-key column depends on the <strong>whole</strong> primary key (no partial dependency).<br />
+<code>customer</code> and <code>city</code> depend only on <code>order_id</code>, so move them to an <code>orders</code> table.</p>
+<h3>3NF — Third Normal Form</h3>
+<p>2NF + no transitive dependencies (non-key columns do not depend on other non-key columns).<br />
+<code>city</code> depends on <code>customer</code>, not directly on <code>order_id</code>. Result:</p>
 <ul>
 <li><code>customers(customer_id, name, city)</code></li>
 <li><code>orders(order_id, customer_id)</code></li>
 <li><code>order_items(order_id, product_id)</code></li>
 <li><code>products(product_id, name)</code></li>
 </ul>
-<h2>BCNF</h2>
-<p>A stricter 3NF: for every non-trivial dependency X → Y, X must be a superkey.</p>
+<h3>BCNF — Boyce-Codd Normal Form</h3>
+<p>A stricter form of 3NF: for every non-trivial functional dependency X → Y, X must be a superkey.</p>
 <h2>Denormalization</h2>
-<p>Deliberately storing duplicates to make reads faster, common in reporting. The cost is keeping copies consistent.</p>
+<p>Deliberately storing redundant data to speed up reads (common in reporting or analytics). The cost is keeping the copies consistent.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Duplicate facts drift apart when only one copy is updated.</p>
+<p>Duplicate facts eventually drift apart when only one copy is updated.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"Every column should describe the key, the whole key and nothing but the key."</p>
+<p>"Every column should describe the key, the whole key, and nothing but the key."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>Why normalize?</strong> Less duplication and fewer anomalies.</p>
-<p><strong>Downside?</strong> More joins.</p>
+<p><strong>Why normalize?</strong><br />
+Reduces redundancy and eliminates update, insert and delete anomalies.</p>
+<p><strong>What is the downside of normalization?</strong><br />
+More joins, which can hurt read performance.</p>
+<p><strong>Is <code>employees(emp_id, dept_id, dept_name)</code> in 3NF?</strong><br />
+No. <code>dept_name</code> depends on <code>dept_id</code>, which is not a key. Move it to a separate <code>departments</code> table.</p>
+<p><strong>When would you denormalize?</strong><br />
+When query performance is critical and you can manage the consistency cost (e.g. reporting tables, caches).</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Look for a column that depends on another non-key column.</p>
+<p>Look for a non-key column that depends on another non-key column — that is a transitive dependency.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
-<p>Is <code>employees(emp_id, dept_id, dept_name)</code> in 3NF?</p>
+<p>Is the table <code>employees(emp_id, dept_id, dept_name)</code> in 3NF? Why or why not?</p>
 <details>
 <p><summary>Answers</summary></p>
-<p>No. dept_name depends on dept_id, which is not a key. Move it to a departments table.</p>
+<p>No. <code>dept_name</code> depends on <code>dept_id</code> (a non-key column), violating 3NF. Create a separate <code>departments</code> table.</p>
 </details>
 </div>
-<div class="pager"><a href="/sql/relationships-er-diagrams/">← Relationships and ER diagrams</a><a href="/sql/inner-join/">INNER JOIN →</a></div>
+<div class="pager"><a href="/sql/relationships-er-diagrams/">← Relationships and ER Diagrams</a><a href="/sql/inner-join/">INNER JOIN →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=6" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
