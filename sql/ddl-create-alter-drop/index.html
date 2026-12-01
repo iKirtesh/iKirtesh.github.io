@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<title>CREATE, ALTER, DROP | SQL course — Kirtesh Admute</title>
-<meta name="description" content="SQL lesson: CREATE, ALTER, DROP, with examples and interview questions.">
+<title>CREATE, ALTER, DROP (DDL) | SQL course — Kirtesh Admute</title>
+<meta name="description" content="SQL lesson: CREATE, ALTER, DROP (DDL), with examples and interview questions.">
 <link rel="canonical" href="https://ikirtesh.github.io/sql/ddl-create-alter-drop/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="CREATE, ALTER, DROP | SQL course">
-<meta property="og:description" content="SQL lesson: CREATE, ALTER, DROP, with examples and interview questions.">
+<meta property="og:title" content="CREATE, ALTER, DROP (DDL) | SQL course">
+<meta property="og:description" content="SQL lesson: CREATE, ALTER, DROP (DDL), with examples and interview questions.">
 <meta property="og:url" content="https://ikirtesh.github.io/sql/ddl-create-alter-drop/">
 <meta property="og:image" content="https://ikirtesh.github.io/og.png">
 <style>
@@ -95,11 +95,10 @@ header a{white-space:nowrap}header{gap:18px}
 </script>
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 8 of 20</p>
-<h1>CREATE, ALTER, DROP</h1>
-<p>DDL changes the <strong>structure</strong> of the database.</p>
+<h1>CREATE, ALTER, DROP (DDL)</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>DDL changes the structure of the database.</p>
+<p>DDL statements change the <strong>structure</strong> of the database (tables, columns, constraints).</p>
 </div>
 <h2>CREATE</h2>
 <pre><code class="language-sql">CREATE TABLE students (
@@ -109,7 +108,7 @@ header a{white-space:nowrap}header{gap:18px}
 </code></pre>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Keep schema changes in versioned migration scripts.</p>
+<p>Keep all schema changes in version-controlled migration scripts.</p>
 </div>
 <h2>ALTER</h2>
 <pre><code class="language-sql">ALTER TABLE students ADD COLUMN email VARCHAR(80);
@@ -117,19 +116,14 @@ ALTER TABLE students ALTER COLUMN name TYPE VARCHAR(100);
 ALTER TABLE students RENAME COLUMN name TO full_name;
 ALTER TABLE students DROP COLUMN email;
 </code></pre>
-<p>Changing a type uses different syntax in MySQL (<code>MODIFY</code>).</p>
+<p>MySQL uses different syntax for changing a column type (<code>MODIFY</code> / <code>CHANGE</code>).</p>
 <h2>TRUNCATE and DROP</h2>
 <pre><code class="language-sql">INSERT INTO students VALUES (1, 'Asha');
-TRUNCATE TABLE students;
-SELECT COUNT(*) FROM students;
-DROP TABLE students;
+TRUNCATE TABLE students;          -- empties the table
+SELECT COUNT(*) FROM students;    -- 0
+DROP TABLE students;              -- removes the table completely
 </code></pre>
-<p>Result:</p>
-<pre><code class="language-text"> count 
--------
-     0
-</code></pre>
-<p><code>DROP TABLE IF EXISTS students;</code> avoids an error when the table is missing.</p>
+<p><code>DROP TABLE IF EXISTS students;</code> avoids an error when the table does not exist.</p>
 <h2>DELETE vs TRUNCATE vs DROP</h2>
 <div class="tw"><table>
 <thead>
@@ -143,51 +137,73 @@ DROP TABLE students;
 <tbody>
 <tr>
 <td>Removes</td>
-<td>chosen rows</td>
-<td>all rows</td>
-<td>table and data</td>
+<td>Selected rows</td>
+<td>All rows</td>
+<td>Table + data</td>
 </tr>
 <tr>
-<td>WHERE</td>
-<td>yes</td>
-<td>no</td>
-<td>no</td>
+<td>Can use WHERE</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
 <td>Table remains</td>
-<td>yes</td>
-<td>yes</td>
-<td>no</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
 </tr>
 <tr>
-<td>Type</td>
+<td>Command type</td>
 <td>DML</td>
 <td>DDL</td>
 <td>DDL</td>
 </tr>
+<tr>
+<td>Triggers</td>
+<td>Yes</td>
+<td>No</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Usually yes</td>
+<td>Engine-dependent</td>
+<td>No</td>
+</tr>
 </tbody>
 </table></div>
-<p>In PostgreSQL, TRUNCATE can be rolled back inside a transaction. In MySQL and Oracle it commits automatically.</p>
+<p>In PostgreSQL, <code>TRUNCATE</code> can be rolled back inside a transaction. In MySQL and Oracle it usually auto-commits.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>DROP removes the table and its data. Check the database you are connected to.</p>
+<p><code>DROP</code> permanently removes the table and all its data. Always confirm you are connected to the correct database.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"CREATE builds the table, ALTER remodels it, TRUNCATE empties it, DROP demolishes it."</p>
+<p>"CREATE builds a table, ALTER changes its structure, TRUNCATE empties it, and DROP destroys it."</p>
 </blockquote>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
+<p><strong>What is the difference between DELETE, TRUNCATE and DROP?</strong><br />
+See the table above. DELETE is DML and can filter rows; TRUNCATE and DROP are DDL.</p>
+<p><strong>Is TRUNCATE faster than DELETE?</strong><br />
+Yes, usually, because it deallocates pages instead of deleting rows one by one and does not fire row-level triggers.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Create first, then use ALTER TABLE ... ADD COLUMN.</p>
+<p>Schema changes belong in migration scripts so they can be reviewed and replayed.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
-<p>Create a <code>books</code> table with id and title, then add a price column.</p>
+<p>Create a <code>books</code> table with <code>id</code> and <code>title</code>, then add a <code>price</code> column.</p>
 <details>
 <p><summary>Answers</summary></p>
-<pre><code class="language-sql">CREATE TABLE books (id INT PRIMARY KEY, title VARCHAR(100) NOT NULL);
+<pre><code class="language-sql">CREATE TABLE books (
+    id    INT PRIMARY KEY,
+    title VARCHAR(100) NOT NULL
+);
 ALTER TABLE books ADD COLUMN price NUMERIC(8,2);
 </code></pre>
 </details>
