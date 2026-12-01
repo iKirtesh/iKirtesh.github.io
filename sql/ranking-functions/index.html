@@ -162,7 +162,7 @@ ORDER BY dept_id;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Find the third highest salary.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT DISTINCT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) r FROM employees) t WHERE r = 3;
 </code></pre>
 </details>

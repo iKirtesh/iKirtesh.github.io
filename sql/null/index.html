@@ -207,7 +207,7 @@ FROM employees;
 <li>Show 'Not assigned' where department is NULL.</li>
 </ol>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT * FROM employees WHERE department IS NULL;
 SELECT name, COALESCE(department, 'Not assigned') FROM employees;
 </code></pre>

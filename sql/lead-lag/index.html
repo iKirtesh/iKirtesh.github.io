@@ -158,7 +158,7 @@ LIMIT 4;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>For each customer's orders, show their previous order date.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT customer_id, order_date, LAG(order_date) OVER (PARTITION BY customer_id ORDER BY order_date) FROM orders;
 </code></pre>
 </details>

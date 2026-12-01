@@ -233,7 +233,7 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 <li>Salary not between 50000 and 80000.</li>
 </ol>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT * FROM employees WHERE city = 'Pune' AND salary &gt; 65000;
 SELECT * FROM employees WHERE name LIKE '%a';
 SELECT * FROM employees WHERE salary NOT BETWEEN 50000 AND 80000;

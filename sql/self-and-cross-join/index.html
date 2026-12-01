@@ -153,7 +153,7 @@ ORDER BY e.emp_id;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Find employees earning more than their manager.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT e.name FROM employees e JOIN employees m ON m.emp_id = e.manager_id WHERE e.salary &gt; m.salary;
 </code></pre>
 </details>

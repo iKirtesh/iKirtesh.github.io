@@ -166,7 +166,7 @@ WHERE e.dept_id IS NULL OR e.emp_id IS NULL;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>List products that were never ordered.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT p.name FROM products p LEFT JOIN order_items i ON i.product_id = p.product_id WHERE i.order_id IS NULL;
 </code></pre>
 </details>

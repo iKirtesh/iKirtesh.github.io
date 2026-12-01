@@ -6,6 +6,13 @@
   <url><loc>https://ikirtesh.github.io/courses/</loc></url>
   <url><loc>https://ikirtesh.github.io/playground/</loc></url>
   <url><loc>https://ikirtesh.github.io/interview/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/monolith-vs-microservices/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/when-to-use/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/service-boundaries/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/rest-between-services/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/first-spring-boot-services/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/sync-vs-async/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/introduction/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/select/</loc></url>
@@ -27,11 +34,4 @@
   <url><loc>https://ikirtesh.github.io/sql/lead-lag/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/running-totals-and-frames/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/practice/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/monolith-vs-microservices/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/when-to-use/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/service-boundaries/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/rest-between-services/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/first-spring-boot-services/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/sync-vs-async/</loc></url>
 </urlset>

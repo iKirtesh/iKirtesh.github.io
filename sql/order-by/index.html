@@ -205,7 +205,7 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 <li>The third highest salary.</li>
 </ol>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT * FROM employees ORDER BY salary LIMIT 1;
 SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
 </code></pre>

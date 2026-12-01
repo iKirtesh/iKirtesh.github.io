@@ -145,7 +145,7 @@ ORDER BY dept_id, emp_id;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Show each employee with the number of people in their city.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT name, city, COUNT(*) OVER (PARTITION BY city) AS people FROM employees WHERE city IS NOT NULL;
 </code></pre>
 </details>

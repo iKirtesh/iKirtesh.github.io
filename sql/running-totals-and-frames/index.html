@@ -159,7 +159,7 @@ LIMIT 5;
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Running count of orders by date.</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT order_date, COUNT(*) OVER (ORDER BY order_date ROWS UNBOUNDED PRECEDING) FROM orders;
 </code></pre>
 </details>
