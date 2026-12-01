@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Discovery | Microservices course — Kirtesh Admute</title>
+<meta name="description" content="Service Discovery and Registry in microservices.">
+<link rel="canonical" href="https://ikirtesh.github.io/microservices/service-discovery/">
+<style>:root{color-scheme:light;--bg:#fff;--fg:#202020;--muted:#666;--line:#e8e8e8}:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0e0e;--fg:#ededed;--muted:#a0a0a0;--line:#2a2a2a}*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;padding:0 16px}main{max-width:600px;margin:auto;padding-bottom:48px}header{max-width:600px;margin:auto;display:flex;align-items:center;gap:18px;padding:22px 0}header a{color:var(--muted);text-decoration:none}header a:first-child{margin-right:auto}h1{font-size:1.75rem;font-weight:600;margin-top:16px}h2{font-size:1.05rem;font-weight:600;margin:36px 0 14px}p{color:var(--muted);margin-top:12px}a{color:var(--fg)}pre{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px;overflow-x:auto}.pager{display:flex;justify-content:space-between;margin-top:40px}.co{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}.co-title{font-weight:600;margin-bottom:6px}</style>
+<link rel="stylesheet" href="/courses/course-shell.css?v=11">
+</head>
+<body>
+<header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a></header>
+<main>
+<p><a href="/microservices/">Microservices course</a> · Infrastructure</p>
+<h1>Service Discovery</h1>
+<div class="co co-learn"><p class="co-title">📘 Key learning</p><p>Services register themselves and look up others at runtime instead of hard-coding addresses.</p></div>
+
+<h2>How it works</h2>
+<p>Each service registers with a Service Registry (Eureka, Consul, etc.) on startup and sends heartbeats. When Service A needs Service B, it asks the registry for the current address.</p>
+
+<pre><code>Service starts → registers with Eureka
+Service A needs B → asks Eureka for B's address → calls B</code></pre>
+
+<h2>Client-side vs Server-side discovery</h2>
+<ul>
+<li><strong>Client-side:</strong> The calling service queries the registry (Spring Cloud + Eureka).</li>
+<li><strong>Server-side:</strong> A load balancer or gateway queries the registry (Kubernetes, AWS).</li>
+</ul>
+
+<div class="co co-interview"><p class="co-title">🎯 Interview questions</p>
+<p><strong>Why not hard-code service URLs?</strong> Services can scale, restart, or move. Hard-coded addresses break.</p>
+<p><strong>What if the registry is down?</strong> Clients usually cache previous locations for a short time.</p></div>
+
+<div class="pager"><a href="/microservices/api-gateway/">← API Gateway</a><a href="/microservices/database-per-service/">Database per Service →</a></div>
+</main>
+<script src="/courses/course-shell.js?v=11" defer></script>
+</body>
+</html>
