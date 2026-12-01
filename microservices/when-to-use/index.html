@@ -96,6 +96,10 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/microservices/">Microservices course</a> · Lesson 2 of 6</p>
 <h1>When to use microservices</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Choose microservices to solve a real team or scaling problem.</p>
+</div>
 <h2>Good reasons</h2>
 <ul>
 <li>Several teams need to release independently.</li>
@@ -103,6 +107,10 @@ header a{white-space:nowrap}header{gap:18px}
 <li>A failure in one area should not stop the rest.</li>
 <li>The business domains are well understood.</li>
 </ul>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Set up automated deployment and monitoring before splitting.</p>
+</div>
 <h2>Poor reasons</h2>
 <ul>
 <li>It looks good on a resume.</li>
@@ -118,16 +126,28 @@ header a{white-space:nowrap}header{gap:18px}
 </ol>
 <h2>Moving from a monolith</h2>
 <p><strong>Strangler fig pattern:</strong> put a router in front, move one capability at a time into a new service, and remove the old code when traffic has moved.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Splitting early, while requirements are unclear, gives wrong boundaries.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"Use microservices to solve a team or scaling problem you actually have."</p>
 </blockquote>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Count the people and think about who will operate the system.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>A two-person team is building a clinic booking app. What would you pick and why?</p>
 <details>
 <summary>Answers</summary>
 <p>A modular monolith: less to operate, and modules can be split out later if needed.</p>
 </details>
+</div>
 <div class="pager"><a href="/microservices/monolith-vs-microservices/">← Monolith vs microservices</a><a href="/microservices/service-boundaries/">Service boundaries →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

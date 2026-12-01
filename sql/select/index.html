@@ -96,11 +96,19 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 2 of 11</p>
 <h1>SELECT</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>SELECT only reads. It never changes the stored table.</p>
+</div>
 <h2>What it does</h2>
 <p><code>SELECT</code> reads data. It never changes the table. The result is itself a temporary table.</p>
 <pre><code>SELECT columns   -- what to show
 FROM table;      -- where it lives
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Name your columns instead of using <code>*</code> in application code.</p>
+</div>
 <h2>All columns</h2>
 <pre><code class="language-sql">SELECT * FROM employees;
 </code></pre>
@@ -168,14 +176,27 @@ FROM table;      -- where it lives
 </ul>
 <h2>Why avoid SELECT * in applications?</h2>
 <p>It reads and sends more data than needed, can stop the database answering from an index alone, and your code can break when columns are added or reordered.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Dividing two integers drops the decimals in PostgreSQL.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"SELECT is a question to the database: show me these columns from this table. It only reads."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Does an alias rename the column?</strong> No, only in that query's output.</p>
 <p><strong>Can SELECT run without FROM?</strong> Yes in PostgreSQL and MySQL: <code>SELECT 1 + 1;</code></p>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>For a raise, multiply the column by a number and give the result an alias.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
 <li>Show each employee's name and city.</li>
 <li>Show name and salary after a 10% raise.</li>
@@ -186,6 +207,7 @@ FROM table;      -- where it lives
 SELECT name, salary * 1.10 AS new_salary FROM employees;
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/introduction/">← Introduction to SQL</a><a href="/sql/where/">WHERE and operators →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

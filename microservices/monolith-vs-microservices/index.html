@@ -96,10 +96,18 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/microservices/">Microservices course</a> · Lesson 1 of 6</p>
 <h1>Monolith vs microservices</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Microservices trade simplicity for independent deployment and scaling.</p>
+</div>
 <h2>Monolith</h2>
 <p>One application, built and deployed as a single unit, usually with one database. An online shop has users, products, orders and payments all inside one Spring Boot app.</p>
 <p><strong>Good:</strong> simple to build, test, debug and deploy. A method call is fast and one database transaction keeps data consistent.</p>
 <p><strong>Hurts as it grows:</strong> every change redeploys everything, teams block each other, one memory leak can take down all features, and you must scale the whole app.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>A well-structured monolith is a good place to start.</p>
+</div>
 <h2>Microservices</h2>
 <p>The system is split into small services. Each owns one business capability and its data, runs as its own process, can be deployed alone and talks over the network.</p>
 <pre><code>Client -&gt; API Gateway -&gt; Order Service   -&gt; orders DB
@@ -148,13 +156,25 @@ header a{white-space:nowrap}header{gap:18px}
 </tbody>
 </table></div>
 <p><strong>Modular monolith:</strong> one deployment with strict internal modules. Often a good starting point.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Services that must be deployed together form a distributed monolith.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"A monolith is one big shop where everything happens under one roof. Microservices are separate counters, each with its own job, that must phone each other."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Are microservices always better?</strong> No. They buy independent deployment and scaling at the cost of network failures, harder data consistency and more operations.</p>
 <p><strong>What is a distributed monolith?</strong> Services that are split but still must be changed and deployed together: the costs of both.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Compare how each one deploys, scales and stores data.</p>
+</div>
 <div class="pager"><a href="/microservices/">← Course</a><a href="/microservices/when-to-use/">When to use microservices →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

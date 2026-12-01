@@ -96,8 +96,16 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/microservices/">Microservices course</a> · Lesson 3 of 6</p>
 <h1>Service boundaries</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Split by business capability, not by technical layer.</p>
+</div>
 <h2>Split by business capability</h2>
 <p>Good: Orders, Payments, Inventory. Bad: Controller service, Database service. Technical layers force every feature to touch every service.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Words that change meaning often mark a new bounded context.</p>
+</div>
 <h2>Domain-driven design ideas</h2>
 <ul>
 <li><strong>Domain:</strong> the business problem.</li>
@@ -116,18 +124,32 @@ header a{white-space:nowrap}header{gap:18px}
 <li>Shared database tables.</li>
 <li>Releases must be coordinated.</li>
 </ul>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Shared database tables tie services together.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"Cut along business lines, so one change usually means one service."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>How small should a service be?</strong> There is no line count. One team should be able to own it, and it should have one clear responsibility.</p>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Walk through one customer order and note each business job.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>List services for a food delivery app.</p>
 <details>
 <summary>Answers</summary>
 <p>One option: users, restaurants and menu, orders, payments, delivery, notifications.</p>
 </details>
+</div>
 <div class="pager"><a href="/microservices/when-to-use/">← When to use microservices</a><a href="/microservices/rest-between-services/">REST between services →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

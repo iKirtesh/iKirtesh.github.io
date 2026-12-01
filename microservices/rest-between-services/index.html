@@ -96,6 +96,10 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/microservices/">Microservices course</a> · Lesson 4 of 6</p>
 <h1>REST between services</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>A REST call makes the caller wait for the other service.</p>
+</div>
 <h2>The idea</h2>
 <p>One service calls another over HTTP, usually with JSON.</p>
 <div class="tw"><table>
@@ -135,6 +139,10 @@ header a{white-space:nowrap}header{gap:18px}
 </tbody>
 </table></div>
 <p><strong>Idempotent:</strong> repeating the request has the same effect as doing it once. This matters for retries.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Set connect and read timeouts on every client.</p>
+</div>
 <h2>Status codes</h2>
 <p>200 OK, 201 Created, 204 No content, 400 bad request, 401 not authenticated, 403 not allowed, 404 not found, 409 conflict, 500 server error, 503 unavailable.</p>
 <h2>Calling from Spring Boot</h2>
@@ -148,12 +156,24 @@ Product product = client.get()
 <p><code>RestClient</code> needs Spring Framework 6.1 or later. In real services, set connect and read timeouts.</p>
 <h2>The danger of chains</h2>
 <p>If A calls B and B calls C, then C being slow makes A slow. When an answer is not needed immediately, publish an event instead.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Retrying a POST can create duplicates without an idempotency key.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"REST is asking another service a question and waiting for the reply."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>How do you retry a payment safely?</strong> Send an idempotency key so the server processes it once.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Ask whether repeating the request changes the result.</p>
+</div>
 <div class="pager"><a href="/microservices/service-boundaries/">← Service boundaries</a><a href="/microservices/first-spring-boot-services/">Your first two services →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

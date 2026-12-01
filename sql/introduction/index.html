@@ -96,9 +96,17 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 1 of 11</p>
 <h1>Introduction to SQL</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>A database stores data under rules; SQL is how you ask for or change it.</p>
+</div>
 <h2>What is a database?</h2>
 <p>A <strong>database</strong> is an organised store of data. A <strong>DBMS</strong> is the software that manages it (PostgreSQL, MySQL, Oracle, SQL Server).</p>
 <p><strong>Why not just use Excel or a file?</strong> A database handles large data, many users at once, enforces rules (no duplicate IDs), controls access and recovers after a crash.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Learn the five command groups with one example each.</p>
+</div>
 <h2>Tables, rows, columns</h2>
 <p>A <strong>relational</strong> database stores data in tables. A table is like a class in Java, and each row is like one object.</p>
 <ul>
@@ -194,14 +202,26 @@ INSERT INTO employees VALUES
   4 | Imran | Sales      |  55000 | Delhi  |  3000
   5 | Sara  | NULL       |  60000 | Pune   |  NULL
 </code></pre>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>SQL differs slightly between databases. Say which one you use in an interview.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"A database stores data in tables, like spreadsheets with strict rules. SQL is how I ask it questions or change the data. I describe the result I want and the database works out how to fetch it."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>DBMS vs RDBMS?</strong> A DBMS manages data. An RDBMS organises it in related tables and enforces keys and constraints.</p>
 <p><strong>SQL vs NoSQL?</strong> SQL has a fixed schema, joins and strong transactions; good for orders and payments. NoSQL has flexible models (document, key-value, graph, wide-column), often chosen for flexible data or horizontal scaling. Many NoSQL databases also support transactions, so don't say they never do.</p>
 <p><strong>DELETE vs TRUNCATE vs DROP?</strong> DELETE removes chosen rows (can use WHERE). TRUNCATE empties the whole table quickly. DROP removes the table itself.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Ask: does the command change structure, data, access or a transaction?</p>
+</div>
 <div class="pager"><a href="/sql/">← Course</a><a href="/sql/select/">SELECT →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

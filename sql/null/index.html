@@ -96,8 +96,16 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 5 of 11</p>
 <h1>NULL handling</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>NULL means unknown, which is not zero and not empty text.</p>
+</div>
 <h2>What is NULL?</h2>
 <p>NULL means <strong>unknown or missing</strong>. Neha's bonus is <code>0</code> (known: nothing). Ravi's is NULL (we don't know). It is also not an empty string (Oracle is an exception and treats <code>''</code> as NULL).</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Use <code>COALESCE</code> to show a default value.</p>
+</div>
 <h2>Three-valued logic</h2>
 <p>A condition can be TRUE, FALSE or <strong>UNKNOWN</strong>. Comparing anything with NULL gives UNKNOWN, and WHERE keeps only TRUE.</p>
 <p>This returns no rows:</p>
@@ -173,14 +181,27 @@ FROM employees;
 </code></pre>
 <h2>NULLIF</h2>
 <p><code>NULLIF(a, b)</code> returns NULL if a equals b. Useful to avoid divide-by-zero: <code>salary / NULLIF(bonus, 0)</code>.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p><code>= NULL</code> never matches. Use <code>IS NULL</code>.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"NULL means we don't know the value. You can't say an unknown equals anything, even another unknown, so we check with IS NULL."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Does NULL = NULL?</strong> No, the result is UNKNOWN.</p>
 <p><strong>Where do NULLs sort?</strong> In PostgreSQL, last in ASC and first in DESC; MySQL does the opposite. PostgreSQL allows <code>NULLS FIRST</code> / <code>NULLS LAST</code>.</p>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Think about which rows have no value at all, then test with IS NULL.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
 <li>Employees with no department.</li>
 <li>Show 'Not assigned' where department is NULL.</li>
@@ -191,6 +212,7 @@ FROM employees;
 SELECT name, COALESCE(department, 'Not assigned') FROM employees;
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/order-by/">← ORDER BY, LIMIT, DISTINCT</a><a href="/sql/data-types/">Data types →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

@@ -96,11 +96,19 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/microservices/">Microservices course</a> · Lesson 6 of 6</p>
 <h1>Sync vs async communication</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Sync waits for an answer; async sends a message and moves on.</p>
+</div>
 <h2>Synchronous</h2>
 <p>The caller sends a request and <strong>waits</strong> for the reply, for example REST or gRPC.</p>
 <pre><code>Order Service --request--&gt; Payment Service
 Order Service &lt;--reply---- Payment Service
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Use sync only when you need the answer immediately.</p>
+</div>
 <h2>Asynchronous</h2>
 <p>The sender publishes a message to a broker such as Kafka or RabbitMQ and continues. Consumers process it later.</p>
 <pre><code>Order Service --OrderPlaced--&gt; Broker --&gt; Email Service
@@ -142,12 +150,32 @@ Order Service &lt;--reply---- Payment Service
 <li><strong>Sync:</strong> you need the answer now, such as checking a price.</li>
 <li><strong>Async:</strong> work can happen later, such as sending an email.</li>
 </ul>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>A message can arrive more than once, so make consumers idempotent.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"Sync is a phone call: you wait on the line. Async is a message: you send it and carry on."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>What if a consumer receives a message twice?</strong> Make it idempotent, for example by recording processed message IDs.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Ask whether the user must wait for this work to finish.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
+<p>Should "send an order confirmation email" be sync or async? Why?</p>
+<details>
+<summary>Answers</summary>
+<p>Async: the customer need not wait, and the order should succeed even if email is down.</p>
+</details>
+</div>
 <div class="pager"><a href="/microservices/first-spring-boot-services/">← Your first two services</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

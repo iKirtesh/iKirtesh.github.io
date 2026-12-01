@@ -97,12 +97,20 @@ header a{white-space:nowrap}header{gap:18px}
 <p><a href="/sql/">SQL course</a> · Lesson 7 of 11</p>
 <h1>CREATE, ALTER, DROP</h1>
 <p>DDL changes the <strong>structure</strong> of the database.</p>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>DDL changes the structure of the database.</p>
+</div>
 <h2>CREATE</h2>
 <pre><code class="language-sql">CREATE TABLE students (
     id    INT PRIMARY KEY,
     name  VARCHAR(50) NOT NULL
 );
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Keep schema changes in versioned migration scripts.</p>
+</div>
 <h2>ALTER</h2>
 <pre><code class="language-sql">ALTER TABLE students ADD COLUMN email VARCHAR(80);
 ALTER TABLE students ALTER COLUMN name TYPE VARCHAR(100);
@@ -160,11 +168,22 @@ DROP TABLE students;
 </tbody>
 </table></div>
 <p>In PostgreSQL, TRUNCATE can be rolled back inside a transaction. In MySQL and Oracle it commits automatically.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>DROP removes the table and its data. Check the database you are connected to.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"CREATE builds the table, ALTER remodels it, TRUNCATE empties it, DROP demolishes it."</p>
 </blockquote>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Create first, then use ALTER TABLE ... ADD COLUMN.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Create a <code>books</code> table with id and title, then add a price column.</p>
 <details>
 <summary>Answers</summary>
@@ -172,6 +191,7 @@ DROP TABLE students;
 ALTER TABLE books ADD COLUMN price NUMERIC(8,2);
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/data-types/">← Data types</a><a href="/sql/dml-insert-update-delete/">INSERT, UPDATE, DELETE →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

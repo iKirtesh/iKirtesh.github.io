@@ -96,8 +96,16 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 6 of 11</p>
 <h1>Data types</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>The type decides what a column can hold and how it behaves.</p>
+</div>
 <h2>Why they matter</h2>
 <p>Every column has a type. It decides what can be stored, how much space it uses and which operations work. A wrong type causes bad data and slow queries.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Pick the type that matches the meaning, not just the look of the value.</p>
+</div>
 <h2>Common types (PostgreSQL)</h2>
 <div class="tw"><table>
 <thead>
@@ -165,19 +173,33 @@ header a{white-space:nowrap}header{gap:18px}
  43 | 2026-01-25
 </code></pre>
 <p><code>CAST</code> is standard SQL; <code>::</code> is PostgreSQL shorthand.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Never store money in floating point types.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"A data type is a promise about what a column holds, so the database can reject wrong values."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>CHAR vs VARCHAR?</strong> CHAR is padded to a fixed length; VARCHAR stores only what you give, up to the limit.</p>
 <p><strong>How would you store a phone number?</strong> As text. You never add phone numbers, and leading zeros or <code>+</code> must be kept.</p>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Ask whether you will calculate with the value. If not, text may be right.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Choose types for: product price, birth date, is_active, order created time.</p>
 <details>
 <summary>Answers</summary>
 <p>NUMERIC(10,2), DATE, BOOLEAN, TIMESTAMPTZ.</p>
 </details>
+</div>
 <div class="pager"><a href="/sql/null/">← NULL handling</a><a href="/sql/ddl-create-alter-drop/">CREATE, ALTER, DROP →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

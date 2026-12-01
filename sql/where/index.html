@@ -96,8 +96,16 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 3 of 11</p>
 <h1>WHERE and operators</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>WHERE keeps only rows whose condition is true.</p>
+</div>
 <h2>How WHERE works</h2>
 <p><code>WHERE</code> filters rows. The database checks the condition for <strong>each row</strong> and keeps the row only if the result is <strong>true</strong>.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Use brackets whenever you mix <code>AND</code> and <code>OR</code>.</p>
+</div>
 <h2>Comparison</h2>
 <p><code>=</code> <code>&lt;&gt;</code> (not equal) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary &gt; 55000;
@@ -198,14 +206,27 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Sara
 </code></pre>
 <p>LIKE is case-sensitive in PostgreSQL (use <code>ILIKE</code> to ignore case). MySQL is usually case-insensitive by default. A leading <code>%</code> usually stops a normal index being used, so it can be slow.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p><code>BETWEEN</code> includes both ends.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"WHERE is a filter. Each row is tested, and only rows where the condition is true come out."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>WHERE vs HAVING?</strong> WHERE filters rows before grouping; HAVING filters groups after GROUP BY.</p>
 <p><strong>Can WHERE be used with UPDATE and DELETE?</strong> Yes, and forgetting it affects every row.</p>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>For 'ends with', put <code>%</code> before the letter.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
 <li>Pune employees earning above 65000.</li>
 <li>Names ending in <code>a</code>.</li>
@@ -218,6 +239,7 @@ SELECT * FROM employees WHERE name LIKE '%a';
 SELECT * FROM employees WHERE salary NOT BETWEEN 50000 AND 80000;
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/select/">← SELECT</a><a href="/sql/order-by/">ORDER BY, LIMIT, DISTINCT →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

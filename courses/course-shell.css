@@ -59,3 +59,11 @@ body.course-page>header{max-width:1180px;gap:18px}
  .course-layout .pager{gap:10px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){.course-sidebar,.course-sidebar-backdrop{transition:none}}
+
+/* Coloured callout boxes in lessons */
+.co{--c:#2563eb;border:1px solid color-mix(in srgb,var(--c) 28%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:14px;padding:14px 16px!important;margin:18px 0}
+.co>*:last-child{margin-bottom:0}
+main .co .co-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-weight:700;color:var(--fg)}
+.co-title span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);box-shadow:0 1px 4px #0000001a}
+.co-tip{--c:#16a34a}.co-hint{--c:#9333ea}.co-alert{--c:#ea580c}.co-explain{--c:#0891b2}.co-interview{--c:#db2777}.co-practice{--c:#ca8a04}
+.co blockquote{border:0;padding-left:0}

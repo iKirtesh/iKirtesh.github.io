@@ -97,6 +97,10 @@ header a{white-space:nowrap}header{gap:18px}
 <p><a href="/sql/">SQL course</a> · Lesson 8 of 11</p>
 <h1>INSERT, UPDATE, DELETE</h1>
 <p>DML changes the <strong>data</strong>.</p>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>INSERT, UPDATE and DELETE change rows.</p>
+</div>
 <h2>Setup</h2>
 <pre><code class="language-sql">CREATE TABLE items (
     id    INT PRIMARY KEY,
@@ -105,6 +109,10 @@ header a{white-space:nowrap}header{gap:18px}
     stock INT DEFAULT 0
 );
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Run a SELECT with the same WHERE before updating or deleting.</p>
+</div>
 <h2>INSERT</h2>
 <p>Name the columns, so the statement still works if the table changes.</p>
 <pre><code class="language-sql">INSERT INTO items (id, name, price) VALUES (1, 'Pen', 10);
@@ -164,17 +172,29 @@ RETURNING *;
   2 | Book | 150.00 |     5
 </code></pre>
 <p>MySQL uses <code>ON DUPLICATE KEY UPDATE</code>.</p>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Without WHERE, UPDATE and DELETE affect every row.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"INSERT adds rows, UPDATE changes them, DELETE removes them. WHERE decides which rows."</p>
 </blockquote>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>The new value can use the old one: <code>column = column + n</code>.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Add 10 to the stock of the item with id 3.</p>
 <details>
 <summary>Answers</summary>
 <pre><code class="language-sql">UPDATE items SET stock = stock + 10 WHERE id = 3;
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/ddl-create-alter-drop/">← CREATE, ALTER, DROP</a><a href="/sql/constraints-and-keys/">Constraints and keys →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

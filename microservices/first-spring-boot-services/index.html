@@ -97,8 +97,16 @@ header a{white-space:nowrap}header{gap:18px}
 <p><a href="/microservices/">Microservices course</a> · Lesson 5 of 6</p>
 <h1>Your first two services</h1>
 <p>Goal: <code>order-service</code> asks <code>product-service</code> for a product.</p>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>A network call can fail even when your own code is correct.</p>
+</div>
 <h2>1. Create two projects</h2>
 <p>At start.spring.io, create both with Maven, Java 17 or later and the <strong>Spring Web</strong> dependency.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Give each service its own port when running locally.</p>
+</div>
 <h2>2. product-service</h2>
 <p><code>application.properties</code>:</p>
 <pre><code>server.port=8081
@@ -137,6 +145,14 @@ class OrderController {
 <p>Run <code>./mvnw spring-boot:run</code> in each project, then open <code>http://localhost:8082/orders/preview/1</code>.</p>
 <h2>5. Break it</h2>
 <p>Stop product-service and call again: you get an error. That is the main lesson of microservices, and later modules (timeouts, circuit breaker) handle it.</p>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>The hard-coded localhost URL is for learning only.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>If a call fails, check that both services are running and the ports match.</p>
+</div>
 <div class="pager"><a href="/microservices/rest-between-services/">← REST between services</a><a href="/microservices/sync-vs-async/">Sync vs async communication →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

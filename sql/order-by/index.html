@@ -96,6 +96,10 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 4 of 11</p>
 <h1>ORDER BY, LIMIT, DISTINCT</h1>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Sort with ORDER BY first, then cut with LIMIT.</p>
+</div>
 <h2>ORDER BY</h2>
 <p>Sorts the result. <code>ASC</code> (default) is low to high; <code>DESC</code> is high to low. <strong>Without ORDER BY the row order is not guaranteed</strong>, even if it looks stable.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC;
@@ -121,6 +125,10 @@ header a{white-space:nowrap}header{gap:18px}
  Asha  | Pune   |  70000
  Sara  | Pune   |  60000
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Add a second sort column to break ties predictably.</p>
+</div>
 <h2>LIMIT and OFFSET</h2>
 <p><code>LIMIT n</code> returns at most n rows. <code>OFFSET m</code> skips m rows first. Used for pagination: page p of size s is <code>LIMIT s OFFSET (p-1)*s</code>.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2 OFFSET 2;
@@ -176,11 +184,22 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 ----------------
           70000
 </code></pre>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Without ORDER BY, row order is never guaranteed.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"ORDER BY sorts, LIMIT cuts the list short, DISTINCT removes repeats. For top 3, sort first and then limit."</p>
 </blockquote>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Use OFFSET to skip the rows ranked above the one you want.</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
 <li>The lowest paid employee.</li>
 <li>The third highest salary.</li>
@@ -191,6 +210,7 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
 </code></pre>
 </details>
+</div>
 <div class="pager"><a href="/sql/where/">← WHERE and operators</a><a href="/sql/null/">NULL handling →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

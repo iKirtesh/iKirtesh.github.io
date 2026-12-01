@@ -97,6 +97,10 @@ header a{white-space:nowrap}header{gap:18px}
 <p><a href="/sql/">SQL course</a> · Lesson 10 of 11</p>
 <h1>Relationships and ER diagrams</h1>
 <p>An <strong>ER diagram</strong> shows <strong>entities</strong> (things, which become tables), their <strong>attributes</strong> (columns) and <strong>relationships</strong>.</p>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Foreign keys connect tables; many-to-many needs a junction table.</p>
+</div>
 <h2>Three kinds</h2>
 <div class="tw"><table>
 <thead>
@@ -124,6 +128,10 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 </tbody>
 </table></div>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Draw the diagram before writing CREATE TABLE.</p>
+</div>
 <h2>Diagram</h2>
 <pre><code>CUSTOMERS 1 ──&lt; ORDERS 1 ──&lt; ORDER_ITEMS &gt;── 1 PRODUCTS
 </code></pre>
@@ -146,16 +154,28 @@ CREATE TABLE enrollments (
 <li>For each pair ask: can one A have many B, and one B have many A?</li>
 <li>Add foreign keys or junction tables.</li>
 </ol>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Do not store a comma-separated list of IDs in one column.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"Tables are things, and foreign keys are the lines connecting them."</p>
 </blockquote>
-<h2>Practice</h2>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>One member borrows many books over time. What records each borrowing?</p>
+</div>
+<div class="co co-practice">
+<p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Design a library: books, members, borrowing.</p>
 <details>
 <summary>Answers</summary>
 <p>books, members, and loans(loan_id, book_id, member_id, borrowed_on, returned_on). Use a separate loan_id because a member can borrow the same book again.</p>
 </details>
+</div>
 <div class="pager"><a href="/sql/constraints-and-keys/">← Constraints and keys</a><a href="/sql/normalization/">Normalization →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>

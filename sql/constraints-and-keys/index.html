@@ -141,6 +141,10 @@ CREATE TABLE players (
 INSERT INTO teams VALUES (1, 'Pune Tigers');
 INSERT INTO players VALUES (1, 'a@x.com', 20, 1);
 </code></pre>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Constraints stop bad data at the database itself.</p>
+</div>
 <h2>Rules in action</h2>
 <p>Each of these is rejected:</p>
 <pre><code class="language-sql">INSERT INTO players VALUES (1, 'b@x.com', 22, 1);
@@ -161,6 +165,10 @@ DETAIL:  Failing row contains (2, b@x.com, 12, 1).
 <pre><code class="language-text">ERROR:  insert or update on table &quot;players&quot; violates foreign key constraint &quot;players_team_id_fkey&quot;
 DETAIL:  Key (team_id)=(99) is not present in table &quot;teams&quot;.
 </code></pre>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Name important constraints so error messages are easy to read.</p>
+</div>
 <h2>ON DELETE</h2>
 <p>What happens to children when the parent row is deleted: <code>CASCADE</code> deletes them, <code>SET NULL</code> clears the reference, <code>RESTRICT</code> / <code>NO ACTION</code> (default) blocks the delete.</p>
 <pre><code class="language-sql">DELETE FROM teams WHERE id = 1;
@@ -178,13 +186,25 @@ SELECT * FROM players;
 <li><strong>Composite key:</strong> made of two or more columns.</li>
 <li><strong>Surrogate key:</strong> an artificial ID. <strong>Natural key:</strong> real data, such as a passport number.</li>
 </ul>
-<h2>Explain it to someone</h2>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p><code>ON DELETE CASCADE</code> can remove far more rows than you expect.</p>
+</div>
+<div class="co co-explain">
+<p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
 <p>"Constraints are guards at the door: bad data is refused before it gets in."</p>
 </blockquote>
-<h2>Interview questions</h2>
+</div>
+<div class="co co-interview">
+<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Primary key vs unique?</strong> A table has one primary key, never NULL. It can have many unique constraints, which allow NULLs (PostgreSQL allows several by default; SQL Server allows one).</p>
 <p><strong>Can a CHECK pass with NULL?</strong> Yes. The result is unknown, not false.</p>
+</div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Ask which rule must always be true, even if the application has a bug.</p>
+</div>
 <div class="pager"><a href="/sql/dml-insert-update-delete/">← INSERT, UPDATE, DELETE</a><a href="/sql/relationships-er-diagrams/">Relationships and ER diagrams →</a></div>
 </main>
 <script src="/courses/course-shell.js" defer></script>
