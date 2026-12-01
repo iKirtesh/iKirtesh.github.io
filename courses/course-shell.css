@@ -67,3 +67,31 @@ main .co .co-title{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-
 .co-title span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);box-shadow:0 1px 4px #0000001a}
 .co-tip{--c:#16a34a}.co-hint{--c:#9333ea}.co-alert{--c:#ea580c}.co-explain{--c:#0891b2}.co-interview{--c:#db2777}.co-practice{--c:#ca8a04}
 .co blockquote{border:0;padding-left:0}
+
+/* Course colour theme: overview, roadmap and lesson pages */
+body[data-course]{--a:#2563eb}
+body[data-course=microservices]{--a:#9333ea}body[data-course=java-spring-boot]{--a:#ea580c}body[data-course=system-design]{--a:#0891b2}
+body[data-course=dsa]{--a:#db2777}body[data-course=git-github]{--a:#16a34a}body[data-course=devops-cloud]{--a:#0d9488}body[data-course=agentic-ai]{--a:#ca8a04}
+body[data-course] .course-sidebar a.side-link[aria-current=page]{background:color-mix(in srgb,var(--a) 14%,transparent);box-shadow:inset 3px 0 var(--a)}
+body[data-course] main .page-hero{padding:24px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--a) 25%,transparent);background:linear-gradient(120deg,color-mix(in srgb,var(--a) 15%,var(--bg)),color-mix(in srgb,var(--a) 4%,var(--bg)));margin-bottom:24px}
+body[data-course] main .page-hero>*:first-child{margin-top:0}
+body[data-course] main .page-hero h1{margin:0 0 8px}
+body[data-course] main .page-hero nav a{background:var(--bg);border:1px solid color-mix(in srgb,var(--a) 45%,transparent);border-radius:10px;padding:8px 14px;text-decoration:none;font-weight:650}
+body[data-course] main .pill{display:inline-block;background:var(--bg);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;margin:0 4px 4px 0}
+body[data-course] main .callout{border:1px solid #ea580c47;background:color-mix(in srgb,#ea580c 7%,var(--bg));border-radius:14px;padding:14px 16px}
+body[data-course][data-view=overview] main section{border:1px solid color-mix(in srgb,var(--a) 25%,transparent);background:color-mix(in srgb,var(--a) 5%,var(--bg));border-radius:16px;padding:18px;margin-top:16px}
+body[data-course][data-view=overview] main section h2{margin:0 0 12px;padding:0;border:0}
+body[data-course][data-view=overview] main section :is(ul,ol){list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+body[data-course][data-view=overview] main section li{margin:0;padding:11px 13px;border:1px solid color-mix(in srgb,var(--a) 18%,transparent);border-radius:11px;background:var(--bg);color:var(--fg);font-size:.9rem}
+body[data-course][data-view=overview] main section li p{margin:4px 0 0;font-size:.82rem}
+body[data-course][data-view=overview] main section li:has(>a):hover{border-color:var(--a)}
+body[data-course][data-view=overview] main section li>a{display:block}
+body[data-course][data-view=lesson] main h1{padding-bottom:12px;border-bottom:3px solid color-mix(in srgb,var(--a) 55%,transparent)}
+body[data-course][data-view=lesson] main h2{border-left:4px solid var(--a);padding-left:10px}
+body[data-course][data-view=lesson] main .co h2{border:0;padding:0}
+body[data-course] main pre{background:color-mix(in srgb,var(--a) 5%,var(--bg));border-color:color-mix(in srgb,var(--a) 22%,transparent)}
+body[data-course] main th{background:color-mix(in srgb,var(--a) 12%,var(--bg))}
+body[data-course] main details{border:1px solid color-mix(in srgb,var(--a) 22%,transparent);border-radius:11px;padding:10px 13px;background:var(--bg)}
+body[data-course] main .pager a{flex:1;max-width:48%;padding:13px 15px;border:1px solid color-mix(in srgb,var(--a) 30%,transparent);background:color-mix(in srgb,var(--a) 7%,var(--bg));border-radius:12px;text-decoration:none;font-weight:600}
+body[data-course] main .pager a:last-child:not(:first-child){text-align:right;margin-left:auto}
+body[data-course] main .pager a:hover{border-color:var(--a)}

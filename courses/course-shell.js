@@ -7,6 +7,10 @@ const parts=path.split("/").filter(Boolean),slug=parts[0]||"",config=courses[slu
 if(!config&&!isDirectory)return;
 const main=document.querySelector("body > main"),header=document.querySelector("body > header");if(!main)return;
 document.body.classList.add("course-page");
+if(config){document.body.dataset.course=slug;document.body.dataset.view=parts.length>1?"lesson":"overview";
+ const h1=main.querySelector(":scope > h1");
+ if(h1&&parts.length===1){const hero=document.createElement("div");hero.className="page-hero";h1.before(hero);let n=h1;while(n&&(n===h1||n.matches("p,.meta,nav"))){const next=n.nextElementSibling;hero.append(n);n=next}
+  const eyebrow=main.querySelector(":scope > .eyebrow");if(eyebrow)hero.prepend(eyebrow)}}
 const makeLink=(label,href,cls)=>{const a=document.createElement("a");a.textContent=label;a.href=href;if(cls)a.className=cls;return a};
 const wrap=document.createElement("div");wrap.className="course-layout";
 const sidebar=document.createElement("aside");sidebar.className="course-sidebar";sidebar.id="course-sidebar";sidebar.setAttribute("aria-label","Course navigation");
