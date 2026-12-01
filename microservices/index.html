@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <title>Microservices course — Kirtesh Admute</title>
 <meta name="description" content="Microservices notes with Java and Spring Boot, from basics to interviews.">
 <link rel="canonical" href="https://ikirtesh.github.io/microservices/">
@@ -70,6 +72,7 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
+<link rel="stylesheet" href="/courses/course-shell.css">
 </head>
 <body>
 <header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a><a href="/#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
@@ -93,5 +96,7 @@ header a{white-space:nowrap}header{gap:18px}
 <main>
 <h1>Microservices course</h1><p>From basics to interview preparation, with Java and Spring Boot.</p><section><h2>Basics</h2><ul><li><a href="/microservices/monolith-vs-microservices/">1. Monolith vs microservices</a></li><li><a href="/microservices/when-to-use/">2. When to use microservices</a></li><li><a href="/microservices/service-boundaries/">3. Service boundaries</a></li><li><a href="/microservices/rest-between-services/">4. REST between services</a></li><li><a href="/microservices/first-spring-boot-services/">5. Your first two services</a></li></ul></section><section><h2>Communication</h2><ul><li><a href="/microservices/sync-vs-async/">6. Sync vs async communication</a></li></ul></section><section><h2>Roadmap</h2><ul><li><strong>Infrastructure</strong><p>Run many services together. Coming soon.</p></li><li><strong>Data</strong><p>Keep data correct across services. Coming soon.</p></li><li><strong>Resilience</strong><p>Survive failures. Coming soon.</p></li><li><strong>Security</strong><p>Protect services. Coming soon.</p></li><li><strong>Observability</strong><p>See what is happening. Coming soon.</p></li><li><strong>Testing and deployment</strong><p>Ship safely. Coming soon.</p></li><li><strong>Interview prep</strong><p>Explain design choices clearly. Coming soon.</p></li></ul></section>
 </main>
+<script src="/courses/course-shell.js" defer></script>
+<script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 </body>
 </html>
