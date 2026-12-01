@@ -72,26 +72,18 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=5">
+<link rel="stylesheet" href="/courses/course-shell.css?v=6">
 <style id="courses-design">
-.chero{padding:24px 22px!important;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,#2563eb 11%,var(--bg)),color-mix(in srgb,#9333ea 11%,var(--bg)))}
-main .chero h1{margin:0 0 8px;font-size:2rem}main .chero p{margin:0}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px;margin-top:4px}
-main a.cc{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;text-decoration:none;color:var(--fg);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg));transition:transform .15s,box-shadow .15s}
-main a.cc:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 22%,transparent)}
-main a.cc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
-.cc-top{justify-content:flex-start!important}
+.chero h1{margin:0 0 8px}.chero p{margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:4px}
+main a.cc{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:14px;text-decoration:none;color:var(--fg);border:1px solid var(--line)}
+main a.cc:hover{border-color:var(--muted)}main a.cc:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .cc-top,.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cc-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--bg);font-size:23px;box-shadow:0 1px 5px #0000001a}
-.cc-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:var(--bg)}
-.cc strong{font-size:1.05rem;margin-top:4px}.cc-text{color:var(--muted);font-size:.9rem;line-height:1.5;flex:1}
-.cc-foot{font-size:12px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent);padding-top:10px;margin-top:6px}
-.cc-go{color:var(--fg);font-weight:700;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){main a.cc{transition:none}main a.cc:hover{transform:none}}
-.cc-img{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-18px -18px 4px;border-radius:15px 15px 0 0}
-main a.cc{overflow:hidden}
-.cc-icon svg{width:25px;height:25px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.chero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.chero>div{flex:1 1 240px}.chero>img{flex:0 1 280px;max-width:100%;height:auto;margin:0 auto}
+.cc-line{width:24px;height:24px;fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cc-badge{font-size:11px;color:var(--muted)}
+.cc strong{font-size:1.02rem;margin-top:4px}.cc-text{color:var(--muted);font-size:.9rem;line-height:1.5;flex:1}
+.cc-foot{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.cc-go{color:var(--fg);font-weight:600;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -114,46 +106,38 @@ main a.cc{overflow:hidden}
 })();
 </script>
 <main>
-<div class="chero"><div><h1>Courses</h1><p>Free, practical notes and roadmaps for software developers. Start with a course that is ready, or preview what comes next.</p></div><img src="/courses/img/hero.svg" alt="" width="384" height="216"></div>
-<p><a href="/playground/">▶ SQL playground</a> &nbsp; <a href="/interview/">🎯 Interview revision</a></p>
+<div class="chero"><div><h1>Courses</h1><p>Free, practical notes and roadmaps for software developers. Start with a course that is ready, or preview what comes next.</p></div></div>
+<p><a href="/playground/">SQL playground</a> &nbsp; <a href="/interview/">Interview revision</a></p>
 <h2>Start learning</h2>
-<div class="cgrid"><a class="cc" style="--c:#2563eb" href="/sql/">
-<img class="cc-img" src="/courses/img/sql.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Available</span></span>
+<div class="cgrid"><a class="cc" href="/sql/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="cc-badge">Available</span></span>
 <strong>SQL</strong><span class="cc-text">Beginner to advanced SQL, with a practice database.</span>
-<span class="cc-foot"><span><span data-count="/sql/">19 lessons</span> · Practice</span><span class="cc-go">Start →</span></span></a><a class="cc" style="--c:#9333ea" href="/microservices/">
-<img class="cc-img" src="/courses/img/microservices.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Available</span></span>
+<span class="cc-foot"><span><span data-count="/sql/">19 lessons</span> · Practice</span><span class="cc-go">Start →</span></span></a><a class="cc" href="/microservices/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/></svg><span class="cc-badge">Available</span></span>
 <strong>Microservices</strong><span class="cc-text">Microservices architecture with Java and Spring Boot.</span>
 <span class="cc-foot"><span data-count="/microservices/">6 lessons</span><span class="cc-go">Start →</span></span></a></div>
 <h2>Roadmaps · lessons coming soon</h2>
-<div class="cgrid"><a class="cc" style="--c:#ea580c" href="/java-spring-boot/">
-<img class="cc-img" src="/courses/img/java-spring-boot.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<div class="cgrid"><a class="cc" href="/java-spring-boot/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2v3M12 2v3M4 23h13"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>Java &amp; Spring Boot</strong><span class="cc-text">Core Java, Spring Boot, REST APIs, security and backend testing.</span>
-<span class="cc-foot"><span>19 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#0891b2" href="/system-design/">
-<img class="cc-img" src="/courses/img/system-design.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<span class="cc-foot"><span>19 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" href="/system-design/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01M11 6.5h7M11 17.5h7"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>System Design</strong><span class="cc-text">Scalable architecture, distributed systems, caching and reliability.</span>
-<span class="cc-foot"><span>17 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#db2777" href="/dsa/">
-<img class="cc-img" src="/courses/img/dsa.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<span class="cc-foot"><span>17 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" href="/dsa/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.5"/><circle cx="6" cy="13" r="2.5"/><circle cx="18" cy="13" r="2.5"/><circle cx="10" cy="20.5" r="2"/><path d="M10.5 6.5 7.5 11M13.5 6.500 16.500 11M7 15.300 9 18.800"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>Data Structures &amp; Algorithms</strong><span class="cc-text">Problem-solving patterns, data structures and coding interview practice.</span>
-<span class="cc-foot"><span>18 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#16a34a" href="/git-github/">
-<img class="cc-img" src="/courses/img/git-github.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<span class="cc-foot"><span>18 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" href="/git-github/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.500v9M18 10.500c0 4-6 3.500-11 6.500"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>Git &amp; GitHub</strong><span class="cc-text">Version control, collaboration, branching and GitHub Actions.</span>
-<span class="cc-foot"><span>16 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#0d9488" href="/devops-cloud/">
-<img class="cc-img" src="/courses/img/devops-cloud.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<span class="cc-foot"><span>16 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" href="/devops-cloud/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9.500 4.300 4.300 0 0 1 17.500 18z"/><path d="M12 21v-8M9 16l3-3 3 3"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>DevOps &amp; Cloud</strong><span class="cc-text">Linux, Docker, CI/CD, cloud fundamentals and deployment.</span>
-<span class="cc-foot"><span>15 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#ca8a04" href="/agentic-ai/">
-<img class="cc-img" src="/courses/img/agentic-ai.svg" alt="" width="600" height="220">
-<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
+<span class="cc-foot"><span>15 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" href="/agentic-ai/">
+<span class="cc-top"><svg class="cc-line" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6M2 13v3M22 13v3"/><circle cx="12" cy="3" r="1"/></svg><span class="cc-badge">Coming soon</span></span>
 <strong>Agentic AI</strong><span class="cc-text">LLMs, RAG, tool calling, agents, MCP and multi-agent workflows.</span>
 <span class="cc-foot"><span>14 planned topics</span><span class="cc-go">Roadmap →</span></span></a></div>
 </main>
-<script src="/courses/course-shell.js?v=5" defer></script>
+<script src="/courses/course-shell.js?v=6" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 <script>document.querySelectorAll("[data-count]").forEach(async el=>{try{const c=el.dataset.count,d=new DOMParser().parseFromString(await (await fetch(c)).text(),"text/html");const n=new Set([...d.querySelectorAll("main section a")].map(a=>a.getAttribute("href")).filter(h=>h.startsWith(c)&&h.endsWith("/")&&!h.includes("practice"))).size;if(n)el.textContent=n+" lessons"}catch(e){}});</script>
 </body>

@@ -104,3 +104,18 @@ body[data-course] main .pager a:hover{border-color:var(--a)}
 .quiz-opt.right{border-color:#16a34a;background:#16a34a22}.quiz-opt.wrong{border-color:#dc2626;background:#dc262622}.quiz-out{margin:0!important;min-height:1.5em}
 .done-btn{text-align:center;font-weight:700;width:100%}.done-btn[aria-pressed=true]{border-color:#16a34a;background:#16a34a1f}
 a.is-done::before{content:"✓ ";color:#16a34a;font-weight:700}
+
+/* Minimal look: one neutral palette */
+body[data-course][data-course]{--a:var(--muted)}
+body[data-course] main .page-hero{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 20px}
+body[data-course][data-view=overview] main section{background:none;border-color:var(--line)}
+body[data-course][data-view=overview] main section li{border-color:var(--line)}
+body[data-course] main pre,body[data-course] main th{background:color-mix(in srgb,var(--fg) 3%,var(--bg));border-color:var(--line)}
+body[data-course] main .pill,body[data-course] main .callout,body[data-course] main details,body[data-course] main .pager a,body[data-course] main .page-hero nav a{background:none;border-color:var(--line)}
+body[data-course][data-view=lesson] main h1{border-bottom:1px solid var(--line)}
+body[data-course][data-view=lesson] main h2{border:0;padding-left:0}
+body[data-course] .course-sidebar a.side-link[aria-current=page]{box-shadow:none}
+body[data-course] .quiz{border-color:var(--line)}
+.co.co{background:none;border:1px solid var(--line);border-left:3px solid color-mix(in srgb,var(--c) 55%,var(--line));border-radius:10px}
+.co.co .co-title span{width:auto;height:auto;background:none;box-shadow:none}
+.quiz{padding:16px!important}
