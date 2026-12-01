@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Role-Specific Prep | Microservices course — Kirtesh Admute</title>
+<meta name="description" content="Role-specific microservices interview prep for Full Stack, SDE, and Senior SDE.">
+<link rel="canonical" href="https://ikirtesh.github.io/microservices/role-specific-prep/">
+<style>:root{color-scheme:light;--bg:#fff;--fg:#202020;--muted:#666;--line:#e8e8e8}:root[data-theme="dark"]{color-scheme:dark;--bg:#0e0e0e;--fg:#ededed;--muted:#a0a0a0;--line:#2a2a2a}*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif;padding:0 16px}main{max-width:600px;margin:auto;padding-bottom:48px}header{max-width:600px;margin:auto;display:flex;align-items:center;gap:18px;padding:22px 0}header a{color:var(--muted);text-decoration:none}header a:first-child{margin-right:auto}h1{font-size:1.75rem;font-weight:600;margin-top:16px}h2{font-size:1.05rem;font-weight:600;margin:36px 0 14px}p{color:var(--muted);margin-top:12px}a{color:var(--fg)}ul{margin-top:12px;padding-left:20px}li{margin-top:6px}.pager{display:flex;justify-content:space-between;margin-top:40px}.co{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:16px}.co-title{font-weight:600;margin-bottom:6px}</style>
+<link rel="stylesheet" href="/courses/course-shell.css?v=11">
+</head>
+<body>
+<header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a></header>
+<main>
+<p><a href="/microservices/">Microservices course</a> · Interview Prep</p>
+<h1>Role-Specific Prep</h1>
+<div class="co co-learn"><p class="co-title">📘 Key learning</p><p>The same topics appear at every level, but the expected depth changes.</p></div>
+
+<h2>Full Stack Developer</h2>
+<p>Focus on communication, API Gateway, basic resilience, and how the frontend talks to services.</p>
+<ul>
+<li>Monolith vs Microservices</li>
+<li>API Gateway and authentication (JWT)</li>
+<li>REST between services</li>
+</ul>
+
+<h2>SDE 1 / SDE 2</h2>
+<p>Focus on patterns, data ownership, and practical failure handling.</p>
+<ul>
+<li>Database per service</li>
+<li>Saga + compensation</li>
+<li>Circuit breaker, retry, timeout, idempotency</li>
+</ul>
+
+<h2>Senior SDE (SDE 3)</h2>
+<p>Focus on trade-offs, boundaries, observability, and production failures.</p>
+<ul>
+<li>How to split services (bounded contexts)</li>
+<li>Distributed tracing</li>
+<li>Outbox pattern and eventual consistency</li>
+<li>When to merge services back</li>
+</ul>
+
+<div class="co co-interview"><p class="co-title">🎯 Interview tip</p>
+<p>Always mention failure modes and observability. Senior answers discuss trade-offs, not just patterns.</p></div>
+
+<div class="pager"><a href="/microservices/circuit-breaker/">← Circuit Breaker</a><a href="/microservices/common-traps/">Common Traps →</a></div>
+</main>
+<script src="/courses/course-shell.js?v=11" defer></script>
+</body>
+</html>
