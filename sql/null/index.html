@@ -98,22 +98,25 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>NULL handling</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>NULL means unknown, which is not zero and not empty text.</p>
+<p>NULL means unknown or missing. It is not the same as zero or an empty string.</p>
 </div>
 <h2>What is NULL?</h2>
-<p>NULL means <strong>unknown or missing</strong>. Neha's bonus is <code>0</code> (known: nothing). Ravi's is NULL (we don't know). It is also not an empty string (Oracle is an exception and treats <code>''</code> as NULL).</p>
+<p>NULL represents an <strong>unknown or missing</strong> value.</p>
+<ul>
+<li>Neha's bonus is <code>0</code> → we know the bonus is zero</li>
+<li>Ravi's bonus is NULL → we do not know the bonus</li>
+</ul>
+<p>(Oracle treats an empty string <code>''</code> as NULL; most other databases do not.)</p>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Use <code>COALESCE</code> to show a default value.</p>
+<p>Use <code>COALESCE</code> whenever you want a default value instead of NULL.</p>
 </div>
 <h2>Three-valued logic</h2>
-<p>A condition can be TRUE, FALSE or <strong>UNKNOWN</strong>. Comparing anything with NULL gives UNKNOWN, and WHERE keeps only TRUE.</p>
-<p>This returns no rows:</p>
+<p>A condition can evaluate to TRUE, FALSE or <strong>UNKNOWN</strong>.<br />
+Any comparison involving NULL yields UNKNOWN, and <code>WHERE</code> only keeps rows that are TRUE.</p>
+<p>These return no rows:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE bonus = NULL;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name 
-------
+SELECT name FROM employees WHERE bonus &lt;&gt; 0;   -- when bonus is NULL
 </code></pre>
 <p>Correct way:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE bonus IS NULL;
@@ -125,8 +128,10 @@ header a{white-space:nowrap}header{gap:18px}
  Sara
 </code></pre>
 <h2>NULL in calculations</h2>
-<p>Anything plus unknown is unknown. <code>COALESCE(a, b, ...)</code> returns the first value that is not NULL.</p>
-<pre><code class="language-sql">SELECT name, salary + bonus AS wrong_total,
+<p>Any arithmetic operation with NULL produces NULL.<br />
+<code>COALESCE(a, b, c, …)</code> returns the first non-NULL argument.</p>
+<pre><code class="language-sql">SELECT name,
+       salary + bonus AS wrong_total,
        salary + COALESCE(bonus, 0) AS right_total
 FROM employees;
 </code></pre>
@@ -139,29 +144,23 @@ FROM employees;
  Imran |       58000 |       58000
  Sara  |        NULL |       60000
 </code></pre>
-<h2>NULL with not-equal (common bug)</h2>
+<h2>Common NULL traps</h2>
+<h3>1. Not-equal excludes NULL rows</h3>
 <pre><code class="language-sql">SELECT name, department FROM employees WHERE department &lt;&gt; 'IT';
 </code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | department 
--------+------------
- Ravi  | HR
- Imran | Sales
-</code></pre>
-<p>Sara is missing, because <code>NULL &lt;&gt; 'IT'</code> is UNKNOWN. To include her:</p>
+<p>Sara is missing because <code>NULL &lt;&gt; 'IT'</code> is UNKNOWN.</p>
+<p>Fix:</p>
 <pre><code class="language-sql">SELECT name, department FROM employees
 WHERE department &lt;&gt; 'IT' OR department IS NULL;
 </code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | department 
--------+------------
- Ravi  | HR
- Imran | Sales
- Sara  | NULL
-</code></pre>
-<h2>NULL with aggregates</h2>
-<p><code>COUNT(*)</code> counts rows. <code>COUNT(column)</code> skips NULLs. <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> also ignore NULLs.</p>
-<pre><code class="language-sql">SELECT COUNT(*) AS all_rows, COUNT(bonus) AS with_bonus,
+<h3>2. Aggregates ignore NULLs</h3>
+<ul>
+<li><code>COUNT(*)</code> counts rows</li>
+<li><code>COUNT(column)</code> skips NULLs</li>
+<li><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> also ignore NULLs</li>
+</ul>
+<pre><code class="language-sql">SELECT COUNT(*) AS all_rows,
+       COUNT(bonus) AS with_bonus,
        ROUND(AVG(bonus)) AS avg_known,
        ROUND(AVG(COALESCE(bonus, 0))) AS avg_all
 FROM employees;
@@ -171,45 +170,47 @@ FROM employees;
 ----------+------------+-----------+---------
         5 |          3 |      2667 |    1600
 </code></pre>
-<h2>NOT IN trap</h2>
-<p>If the list contains NULL, <code>NOT IN</code> returns nothing:</p>
+<h3>3. NOT IN with NULL returns nothing</h3>
+<p>If the list contains a NULL, <code>NOT IN</code> evaluates to UNKNOWN for every row and returns an empty result:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE city NOT IN ('Pune', NULL);
 </code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name 
-------
+<h3>4. NULLIF</h3>
+<p><code>NULLIF(a, b)</code> returns NULL when <code>a = b</code>. Useful to avoid divide-by-zero:</p>
+<pre><code class="language-sql">salary / NULLIF(bonus, 0)
 </code></pre>
-<h2>NULLIF</h2>
-<p><code>NULLIF(a, b)</code> returns NULL if a equals b. Useful to avoid divide-by-zero: <code>salary / NULLIF(bonus, 0)</code>.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>= NULL</code> never matches. Use <code>IS NULL</code>.</p>
+<p>Never write <code>= NULL</code> or <code>&lt;&gt; NULL</code>. Always use <code>IS NULL</code> / <code>IS NOT NULL</code>.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"NULL means we don't know the value. You can't say an unknown equals anything, even another unknown, so we check with IS NULL."</p>
+<p>"NULL means we don't know the value. You can't compare an unknown with anything and get a definite true or false, so we test for it with IS NULL."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>Does NULL = NULL?</strong> No, the result is UNKNOWN.</p>
-<p><strong>Where do NULLs sort?</strong> In PostgreSQL, last in ASC and first in DESC; MySQL does the opposite. PostgreSQL allows <code>NULLS FIRST</code> / <code>NULLS LAST</code>.</p>
+<p><strong>Does NULL equal NULL?</strong><br />
+No. The result is UNKNOWN.</p>
+<p><strong>Where do NULLs sort?</strong><br />
+Engine-dependent. In PostgreSQL the default is NULLS LAST for ASC and NULLS FIRST for DESC. You can control it with <code>NULLS FIRST</code> / <code>NULLS LAST</code>.</p>
+<p><strong>What is the difference between COUNT(*) and COUNT(column)?</strong><br />
+<code>COUNT(*)</code> counts every row. <code>COUNT(column)</code> counts only non-NULL values in that column.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Think about which rows have no value at all, then test with IS NULL.</p>
+<p>Whenever you see a column that can be missing, ask yourself how NULLs should be treated and use IS NULL or COALESCE.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>Employees with no department.</li>
-<li>Show 'Not assigned' where department is NULL.</li>
+<li>Employees who have no department.</li>
+<li>Show the text "Not assigned" when department is NULL.</li>
 </ol>
 <details>
 <p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT * FROM employees WHERE department IS NULL;
-SELECT name, COALESCE(department, 'Not assigned') FROM employees;
+SELECT name, COALESCE(department, 'Not assigned') AS department FROM employees;
 </code></pre>
 </details>
 </div>
