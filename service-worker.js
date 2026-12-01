@@ -1,5 +1,5 @@
-const CACHE = "ikirtesh-shell-v3";
-const SHELL = ["/", "/courses/", "/manifest.webmanifest", "/pwa-icon.svg", "/favicon.svg", "/courses/course-shell.css", "/courses/course-shell.js", "/microservices/", "/sql/"];
+const CACHE = "ikirtesh-shell-v4";
+const SHELL = ["/", "/courses/", "/manifest.webmanifest", "/pwa-icon.svg", "/favicon.svg", "/courses/course-shell.css?v=4", "/courses/course-shell.js?v=4", "/microservices/", "/sql/"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -9,16 +9,10 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then(response => {
-      const copy = response.clone();
-      caches.open(CACHE).then(cache => cache.put(request, copy));
-      return response;
-    }).catch(() => caches.match(request).then(cached => cached || caches.match("/courses/") || caches.match("/"))));
-    return;
-  }
-  event.respondWith(caches.match(request).then(cached => cached || fetch(request).then(response => {
+  // Network first, so updates show at once; the cache is only for offline use.
+  event.respondWith(fetch(request, { cache: "no-cache" }).then(response => {
     if (response.ok) { const copy = response.clone(); caches.open(CACHE).then(cache => cache.put(request, copy)); }
     return response;
-  })));
+  }).catch(() => caches.match(request).then(cached => cached ||
+    (request.mode === "navigate" ? caches.match("/courses/").then(page => page || caches.match("/")) : Response.error()))));
 });
