@@ -40,6 +40,9 @@
   <url><loc>https://ikirtesh.github.io/sql/subqueries/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/correlated-subqueries/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/exists-in-any-all/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/ctes/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/recursive-ctes/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/subqueries-and-ctes-interview-checklist/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/over-partition-by/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/ranking-functions/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/lead-lag/</loc></url>
