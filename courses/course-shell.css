@@ -95,3 +95,12 @@ body[data-course] main details{border:1px solid color-mix(in srgb,var(--a) 22%,t
 body[data-course] main .pager a{flex:1;max-width:48%;padding:13px 15px;border:1px solid color-mix(in srgb,var(--a) 30%,transparent);background:color-mix(in srgb,var(--a) 7%,var(--bg));border-radius:12px;text-decoration:none;font-weight:600}
 body[data-course] main .pager a:last-child:not(:first-child){text-align:right;margin-left:auto}
 body[data-course] main .pager a:hover{border-color:var(--a)}
+
+/* Copy button, reading time, quiz and progress */
+.code-box{position:relative}.copy-btn{position:absolute;top:8px;right:8px;font:600 11px/1 inherit;padding:6px 9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.code-box pre{padding-right:70px!important}
+.read-time{font-size:12px}.quiz{border:1px solid color-mix(in srgb,var(--a,#2563eb) 35%,transparent);border-radius:14px;padding:16px;margin:22px 0 12px;display:grid;gap:8px}
+.quiz-opt,.done-btn{font:inherit;font-size:.9rem;text-align:left;padding:10px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.quiz-opt.right{border-color:#16a34a;background:#16a34a22}.quiz-opt.wrong{border-color:#dc2626;background:#dc262622}.quiz-out{margin:0!important;min-height:1.5em}
+.done-btn{text-align:center;font-weight:700;width:100%}.done-btn[aria-pressed=true]{border-color:#16a34a;background:#16a34a1f}
+a.is-done::before{content:"✓ ";color:#16a34a;font-weight:700}

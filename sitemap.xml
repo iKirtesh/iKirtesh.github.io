@@ -4,6 +4,8 @@
   <url><loc>https://ikirtesh.github.io/connect/</loc></url>
   <url><loc>https://ikirtesh.github.io/shopverse/</loc></url>
   <url><loc>https://ikirtesh.github.io/courses/</loc></url>
+  <url><loc>https://ikirtesh.github.io/playground/</loc></url>
+  <url><loc>https://ikirtesh.github.io/interview/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/introduction/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/select/</loc></url>
@@ -16,6 +18,14 @@
   <url><loc>https://ikirtesh.github.io/sql/constraints-and-keys/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/relationships-er-diagrams/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/normalization/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/inner-join/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/outer-joins/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/self-and-cross-join/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/union-intersect-except/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/over-partition-by/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/ranking-functions/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/lead-lag/</loc></url>
+  <url><loc>https://ikirtesh.github.io/sql/running-totals-and-frames/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/practice/</loc></url>
   <url><loc>https://ikirtesh.github.io/microservices/</loc></url>
   <url><loc>https://ikirtesh.github.io/microservices/monolith-vs-microservices/</loc></url>

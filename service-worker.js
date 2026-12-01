@@ -1,5 +1,5 @@
-const CACHE = "ikirtesh-shell-v4";
-const SHELL = ["/", "/courses/", "/manifest.webmanifest", "/pwa-icon.svg", "/favicon.svg", "/courses/course-shell.css?v=4", "/courses/course-shell.js?v=4", "/microservices/", "/sql/"];
+const CACHE = "ikirtesh-shell-v5";
+const SHELL = ["/", "/courses/", "/manifest.webmanifest", "/pwa-icon.svg", "/favicon.svg", "/courses/course-shell.css?v=5", "/courses/course-shell.js?v=5", "/microservices/", "/sql/"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
