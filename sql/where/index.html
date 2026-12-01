@@ -98,16 +98,16 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>WHERE and operators</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>WHERE keeps only rows whose condition is true.</p>
+<p>WHERE keeps only the rows for which the condition evaluates to TRUE.</p>
 </div>
 <h2>How WHERE works</h2>
-<p><code>WHERE</code> filters rows. The database checks the condition for <strong>each row</strong> and keeps the row only if the result is <strong>true</strong>.</p>
+<p>The engine evaluates the condition for <strong>every row</strong>. Only rows that produce TRUE are returned. (Remember three-valued logic: TRUE / FALSE / UNKNOWN.)</p>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Use brackets whenever you mix <code>AND</code> and <code>OR</code>.</p>
+<p>Always use parentheses when mixing <code>AND</code> and <code>OR</code>.</p>
 </div>
-<h2>Comparison</h2>
-<p><code>=</code> <code>&lt;&gt;</code> (not equal) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></p>
+<h2>Comparison operators</h2>
+<p><code>=</code>  <code>&lt;&gt;</code> (or <code>!=</code>)  <code>&gt;</code>  <code>&lt;</code>  <code>&gt;=</code>  <code>&lt;=</code></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary &gt; 55000;
 </code></pre>
 <p>Output:</p>
@@ -117,14 +117,13 @@ header a{white-space:nowrap}header{gap:18px}
  Neha |  90000
  Sara |  60000
 </code></pre>
-<p>55000 itself is excluded; use <code>&gt;=</code> to include it.</p>
-<h2>AND, OR, NOT</h2>
+<h2>Logical operators</h2>
 <ul>
-<li><code>AND</code>: both must be true.</li>
-<li><code>OR</code>: at least one.</li>
-<li><code>NOT</code>: reverses a condition.</li>
+<li><code>AND</code> — both conditions must be true</li>
+<li><code>OR</code> — at least one must be true</li>
+<li><code>NOT</code> — reverses a condition</li>
 </ul>
-<p><strong>AND is evaluated before OR.</strong> These two look similar but differ:</p>
+<p><strong>Precedence</strong>: <code>AND</code> is evaluated before <code>OR</code>. The two queries below look similar but return different results:</p>
 <pre><code class="language-sql">SELECT name, city, salary FROM employees
 WHERE city = 'Delhi' OR city = 'Pune' AND salary &gt; 65000;
 </code></pre>
@@ -144,9 +143,9 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Asha | Pune |  70000
  Neha | Pune |  90000
 </code></pre>
-<p>The first means "anyone in Delhi, or Pune people above 65000", so Imran appears. Always use brackets when mixing.</p>
+<p>Always add parentheses when mixing operators.</p>
 <h2>IN</h2>
-<p>A short form for many ORs.</p>
+<p>Shorthand for a series of <code>OR</code>s.</p>
 <pre><code class="language-sql">SELECT name, city FROM employees WHERE city IN ('Mumbai', 'Delhi');
 </code></pre>
 <p>Output:</p>
@@ -156,7 +155,7 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Imran | Delhi
 </code></pre>
 <h2>BETWEEN</h2>
-<p>Includes <strong>both</strong> ends.</p>
+<p><strong>Inclusive</strong> on both ends.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary BETWEEN 45000 AND 60000;
 </code></pre>
 <p>Output:</p>
@@ -168,8 +167,8 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </code></pre>
 <h2>LIKE (pattern matching)</h2>
 <ul>
-<li><code>%</code> any number of characters, including none</li>
-<li><code>_</code> exactly one character</li>
+<li><code>%</code> — any sequence of characters (including empty)</li>
+<li><code>_</code> — exactly one character</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -189,11 +188,11 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </tr>
 <tr>
 <td><code>'%ra%'</code></td>
-<td>contains ra</td>
+<td>contains "ra"</td>
 </tr>
 <tr>
 <td><code>'_a%'</code></td>
-<td>second letter is a</td>
+<td>second character is a</td>
 </tr>
 </tbody>
 </table></div>
@@ -205,32 +204,38 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Ravi
  Sara
 </code></pre>
-<p>LIKE is case-sensitive in PostgreSQL (use <code>ILIKE</code> to ignore case). MySQL is usually case-insensitive by default. A leading <code>%</code> usually stops a normal index being used, so it can be slow.</p>
+<ul>
+<li>PostgreSQL: <code>LIKE</code> is case-sensitive (<code>ILIKE</code> for case-insensitive)</li>
+<li>MySQL: usually case-insensitive by default</li>
+<li>A leading <code>%</code> often prevents a normal index from being used</li>
+</ul>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>BETWEEN</code> includes both ends.</p>
+<p><code>BETWEEN</code> includes both endpoints. <code>NOT BETWEEN</code> excludes them.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"WHERE is a filter. Each row is tested, and only rows where the condition is true come out."</p>
+<p>"WHERE is a filter. The database tests the condition on every row and only keeps the ones where the condition is true."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>WHERE vs HAVING?</strong> WHERE filters rows before grouping; HAVING filters groups after GROUP BY.</p>
-<p><strong>Can WHERE be used with UPDATE and DELETE?</strong> Yes, and forgetting it affects every row.</p>
+<p><strong>WHERE vs HAVING?</strong><br />
+<code>WHERE</code> filters rows <strong>before</strong> grouping. <code>HAVING</code> filters groups <strong>after</strong> <code>GROUP BY</code> (and can use aggregate functions).</p>
+<p><strong>Can WHERE be used with UPDATE and DELETE?</strong><br />
+Yes. Forgetting the <code>WHERE</code> clause affects every row in the table.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>For 'ends with', put <code>%</code> before the letter.</p>
+<p>To match names ending with "a" write <code>name LIKE '%a'</code>.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>Pune employees earning above 65000.</li>
-<li>Names ending in <code>a</code>.</li>
-<li>Salary not between 50000 and 80000.</li>
+<li>Employees in Pune earning more than 65000.</li>
+<li>Names ending with the letter <code>a</code>.</li>
+<li>Salaries that are <strong>not</strong> between 50000 and 80000.</li>
 </ol>
 <details>
 <p><summary>Answers</summary></p>
