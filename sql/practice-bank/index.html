@@ -98,48 +98,130 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>Interview Practice Questions Bank</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Solve these without looking at the answers. Time yourself.</p>
+<p>Solve these without looking at the answers. Time yourself. Use the practice database.</p>
 </div>
+<p>Load the <a href="/sql/practice_db.sql">practice database</a> first.</p>
 <h2>Easy</h2>
-<ol>
-<li>Find all employees in the IT department earning more than 50000.</li>
-<li>Count the number of employees in each city.</li>
-</ol>
+<h3>1. Employees in IT earning more than 70000</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT name, salary
+FROM employees
+WHERE dept_id = 10 AND salary &gt; 70000;
+</code></pre>
+</details>
+<h3>2. Count employees per city</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT city, COUNT(*) AS emp_count
+FROM employees
+WHERE city IS NOT NULL
+GROUP BY city
+ORDER BY emp_count DESC;
+</code></pre>
+</details>
+<h3>3. Products out of stock</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT name FROM products WHERE stock = 0;
+</code></pre>
+</details>
 <h2>Medium</h2>
-<ol start="3">
-<li>Second highest salary in each department.</li>
-<li>Customers who placed more than 3 orders.</li>
-<li>Employees who never took a leave (anti-join).</li>
-</ol>
+<h3>4. Second highest salary overall</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT MAX(salary) AS second_highest
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+</code></pre>
+</details>
+<h3>5. Employees who earn more than their manager</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT e.name AS employee, e.salary, m.name AS manager, m.salary AS manager_salary
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id
+WHERE e.salary &gt; m.salary;
+</code></pre>
+</details>
+<h3>6. Customers who never placed an order</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT c.name
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+</code></pre>
+</details>
+<h3>7. Total revenue per product</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT p.name, SUM(oi.quantity * p.price) AS revenue
+FROM products p
+JOIN order_items oi ON p.product_id = oi.product_id
+GROUP BY p.product_id, p.name
+ORDER BY revenue DESC;
+</code></pre>
+</details>
+<h3>8. Department with the highest average salary</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT d.dept_name, ROUND(AVG(e.salary), 2) AS avg_salary
+FROM employees e
+JOIN departments d ON e.dept_id = d.dept_id
+GROUP BY d.dept_name
+ORDER BY avg_salary DESC
+LIMIT 1;
+</code></pre>
+</details>
 <h2>Hard</h2>
-<ol start="6">
-<li>Consecutive login days (streak of 5+).</li>
-<li>Gaps in invoice numbers.</li>
-<li>Top 3 products by revenue in each category.</li>
-</ol>
-<h2>Sample Answers (Medium)</h2>
-<p><strong>Second highest salary per department</strong></p>
-<pre><code class="language-sql">SELECT department, MAX(salary) AS second_highest
-FROM employees e1
-WHERE salary &lt; (
-  SELECT MAX(salary) FROM employees e2
-  WHERE e2.department = e1.department
-)
-GROUP BY department;
+<h3>9. Top 2 highest paid employees per department</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT name, dept_name, salary
+FROM (
+  SELECT e.name, d.dept_name, e.salary,
+         DENSE_RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS rnk
+  FROM employees e
+  JOIN departments d ON e.dept_id = d.dept_id
+) t
+WHERE rnk &lt;= 2;
 </code></pre>
-<p><strong>Customers with more than 3 orders</strong></p>
-<pre><code class="language-sql">SELECT customer_id, COUNT(*) 
-FROM orders 
-GROUP BY customer_id 
-HAVING COUNT(*) &gt; 3;
+</details>
+<h3>10. Orders with total value &gt; 10000</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT o.order_id, SUM(oi.quantity * p.price) AS total_value
+FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id
+GROUP BY o.order_id
+HAVING SUM(oi.quantity * p.price) &gt; 10000;
 </code></pre>
+</details>
+<h3>11. Employees hired in the same year as their manager</h3>
+<details>
+<p><summary>Answer</summary></p>
+<pre><code class="language-sql">SELECT e.name
+FROM employees e
+JOIN employees m ON e.manager_id = m.emp_id
+WHERE EXTRACT(YEAR FROM e.hire_date) = EXTRACT(YEAR FROM m.hire_date);
+</code></pre>
+</details>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p>Be able to write any medium question in under 5 minutes and explain the approach.</p>
+<p>Write any of the medium questions from scratch in under 5 minutes and explain your approach out loud.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
-<p>Pick any two medium questions and solve them from scratch.</p>
+<ol>
+<li>Solve questions 4, 6 and 9 without looking.</li>
+<li>Modify question 9 to return top 3 instead of top 2.</li>
+</ol>
+<details>
+<p><summary>Answers</summary></p>
+<p>For question 9, change <code>WHERE rnk &lt;= 2</code> to <code>WHERE rnk &lt;= 3</code>.</p>
+</details>
 </div>
 <div class="pager"><a href="/sql/quick-reference/">← SQL Quick Reference (Cheat Sheet)</a><a href="/sql/practice/">Practice →</a></div>
 </main>
