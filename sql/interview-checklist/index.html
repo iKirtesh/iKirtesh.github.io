@@ -98,225 +98,144 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>Interview Checklist (Basics)</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>These notes cover every fundamental concept that appears in SQL interviews. Master these and you will not miss the basics. Practice the queries on the sample data in the practice database or the employees table used below.</p>
+<p>Master every item on this checklist and you will not miss any basic SQL interview question.</p>
 </div>
-<h2>Core Concepts</h2>
-<h3>What is a Database / RDBMS / SQL?</h3>
+<h2>Core concepts you must know cold</h2>
+<h3>Database / DBMS / RDBMS / SQL</h3>
 <ul>
-<li><strong>Database</strong>: Organised collection of data.</li>
-<li><strong>DBMS</strong>: Software that manages the database (CRUD, security, concurrency, recovery).</li>
-<li><strong>RDBMS</strong>: DBMS that stores data in related tables with keys and constraints (PostgreSQL, MySQL, Oracle, SQL Server).</li>
-<li><strong>SQL</strong>: Structured Query Language — declarative language to query and manage relational data. You say <em>what</em> you want; the engine decides <em>how</em>.</li>
+<li><strong>Database</strong>: organised store of data</li>
+<li><strong>DBMS</strong>: software that manages the database</li>
+<li><strong>RDBMS</strong>: DBMS that uses related tables + keys + constraints (usually ACID)</li>
+<li><strong>SQL</strong>: declarative language for querying and managing relational data</li>
 </ul>
-<p><strong>Interview Q: DBMS vs RDBMS?</strong><br />
-RDBMS uses tables + relationships + ACID transactions. Plain DBMS may not enforce relational rules.</p>
-<p><strong>Interview Q: SQL vs NoSQL?</strong><br />
-SQL: fixed schema, joins, strong ACID. NoSQL: flexible schema (document/key-value/graph), horizontal scaling. Many modern systems are hybrid.</p>
-<h3>SQL Command Categories</h3>
+<p><strong>Interview Q</strong>  </p>
+<ul>
+<li>DBMS vs RDBMS?  </li>
+<li>SQL vs NoSQL (when would you choose each)?</li>
+</ul>
+<h3>Five command categories</h3>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Category</th>
+<th>Type</th>
 <th>Purpose</th>
 <th>Examples</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>DDL</strong> (Data Definition)</td>
-<td>Define/change structure</td>
-<td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td>
+<td>DDL</td>
+<td>Structure</td>
+<td>CREATE, ALTER, DROP, TRUNCATE</td>
 </tr>
 <tr>
-<td><strong>DML</strong> (Data Manipulation)</td>
-<td>Change data</td>
-<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+<td>DML</td>
+<td>Data changes</td>
+<td>INSERT, UPDATE, DELETE</td>
 </tr>
 <tr>
-<td><strong>DQL</strong> (Data Query)</td>
-<td>Read data</td>
-<td><code>SELECT</code></td>
+<td>DQL</td>
+<td>Queries</td>
+<td>SELECT</td>
 </tr>
 <tr>
-<td><strong>DCL</strong> (Data Control)</td>
+<td>DCL</td>
 <td>Permissions</td>
-<td><code>GRANT</code>, <code>REVOKE</code></td>
+<td>GRANT, REVOKE</td>
 </tr>
 <tr>
-<td><strong>TCL</strong> (Transaction Control)</td>
+<td>TCL</td>
 <td>Transactions</td>
-<td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td>
+<td>COMMIT, ROLLBACK, SAVEPOINT</td>
 </tr>
 </tbody>
 </table></div>
-<blockquote>
-<p>Some sources group <code>SELECT</code> under DML. Mention both if asked.</p>
-</blockquote>
 <p><strong>Interview Q: DELETE vs TRUNCATE vs DROP?</strong></p>
+<h2>SELECT essentials</h2>
 <ul>
-<li><code>DELETE</code>: removes rows (can use <code>WHERE</code>), logs each row, can be rolled back, fires triggers.</li>
-<li><code>TRUNCATE</code>: removes all rows quickly, resets identity, minimal logging, often not rollbackable (depends on engine), no triggers.</li>
-<li><code>DROP</code>: removes the table (structure + data) entirely.</li>
+<li>Named columns preferred over <code>*</code></li>
+<li>Aliases (<code>AS</code>) only affect the result set</li>
+<li>Expressions evaluated per row</li>
+<li>Integer division truncates</li>
+<li>Can run without FROM in PostgreSQL/MySQL</li>
 </ul>
-<h2>SELECT Basics</h2>
-<pre><code class="language-sql">SELECT column1, column2, expression AS alias
-FROM table_name;
-</code></pre>
+<h2>WHERE &amp; operators</h2>
 <ul>
-<li><code>SELECT *</code> is fine for exploration, avoid in production code (extra data, breaks on schema change, can prevent covering index use).</li>
-<li>Aliases (<code>AS</code>) rename output columns only for that query.</li>
-<li>Expressions are evaluated per row.</li>
-<li>Text concatenation: PostgreSQL <code>||</code>, MySQL <code>CONCAT()</code>.</li>
-<li>Integer division truncates: <code>7/2 = 3</code>, use <code>7/2.0</code> for decimals.</li>
+<li>Three-valued logic (TRUE / FALSE / UNKNOWN)</li>
+<li>AND has higher precedence than OR → always parenthesise</li>
+<li><code>IN</code>, <code>BETWEEN</code> (inclusive), <code>LIKE</code> (<code>%</code> and <code>_</code>)</li>
+<li>WHERE filters <strong>rows before</strong> grouping; HAVING filters <strong>groups after</strong></li>
 </ul>
-<p><strong>Can SELECT work without FROM?</strong> Yes: <code>SELECT 1 + 1;</code> or <code>SELECT NOW();</code></p>
-<h2>Filtering with WHERE</h2>
-<p><code>WHERE</code> keeps only rows where the condition evaluates to <strong>TRUE</strong> (three-valued logic: TRUE / FALSE / UNKNOWN).</p>
-<h3>Operators</h3>
+<h2>ORDER BY, LIMIT, DISTINCT</h2>
 <ul>
-<li>Comparison: <code>=</code>, <code>&lt;&gt;</code> or <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code></li>
-<li>Logical: <code>AND</code>, <code>OR</code>, <code>NOT</code> (<strong>AND has higher precedence than OR</strong> — always use parentheses when mixing)</li>
-<li><code>IN (list)</code> — shorthand for multiple OR</li>
-<li><code>BETWEEN low AND high</code> — <strong>inclusive</strong> on both ends</li>
-<li><code>LIKE</code> pattern matching:</li>
-<li><code>%</code> = any characters (including zero)</li>
-<li><code>_</code> = exactly one character</li>
-<li>PostgreSQL: case-sensitive (use <code>ILIKE</code> for case-insensitive)</li>
-<li>MySQL: usually case-insensitive by default</li>
+<li>Order is <strong>not</strong> guaranteed without ORDER BY</li>
+<li>Logical processing order: FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</li>
+<li>Alias available in ORDER BY but not in WHERE</li>
+<li>Second highest salary (both methods)</li>
 </ul>
-<p><strong>Interview Q: WHERE vs HAVING?</strong><br />
-<code>WHERE</code> filters <strong>rows before</strong> grouping. <code>HAVING</code> filters <strong>groups after</strong> <code>GROUP BY</code> (can use aggregates).</p>
-<p><strong>Interview Q: Can WHERE be used with UPDATE/DELETE?</strong><br />
-Yes. Forgetting it updates/deletes every row.</p>
-<h2>Sorting, Limiting, Distinct</h2>
+<h2>NULL (the biggest trap)</h2>
 <ul>
-<li><code>ORDER BY col ASC|DESC</code> — without it, order is <strong>not guaranteed</strong>.</li>
-<li>Multiple columns: later columns break ties in earlier ones.</li>
-<li><code>LIMIT n</code> / <code>OFFSET m</code> (PostgreSQL/MySQL). SQL Server: <code>TOP</code> or <code>OFFSET ... FETCH</code>.</li>
-<li>Pagination: <code>LIMIT page_size OFFSET (page-1)*page_size</code></li>
-<li><code>DISTINCT</code> removes duplicate <strong>result rows</strong> (applies to the whole selected tuple).</li>
+<li>NULL = unknown / missing (not 0, not <code>''</code>)</li>
+<li><code>= NULL</code> never matches → use <code>IS NULL</code></li>
+<li>COALESCE for defaults</li>
+<li>COUNT(*) vs COUNT(column)</li>
+<li>NOT IN with NULL returns empty</li>
+<li>Arithmetic with NULL yields NULL</li>
 </ul>
-<h3>Logical Query Processing Order</h3>
-<ol>
-<li>FROM / JOIN</li>
-<li>WHERE</li>
-<li>GROUP BY</li>
-<li>HAVING</li>
-<li>SELECT (aliases created here)</li>
-<li>DISTINCT</li>
-<li>ORDER BY (aliases available)</li>
-<li>LIMIT / OFFSET</li>
-</ol>
-<p><strong>Why alias works in ORDER BY but not WHERE?</strong> Because WHERE runs before SELECT.</p>
-<h3>Classic: Second Highest Salary</h3>
-<pre><code class="language-sql">-- Method 1: DISTINCT + LIMIT/OFFSET
-SELECT DISTINCT salary
-FROM employees
-ORDER BY salary DESC
-LIMIT 1 OFFSET 1;
-
--- Method 2: Subquery (handles ties better, returns NULL if none)
-SELECT MAX(salary)
-FROM employees
-WHERE salary &lt; (SELECT MAX(salary) FROM employees);
-</code></pre>
-<h2>NULL Handling (Most Important Trap)</h2>
-<p><strong>NULL means unknown / missing</strong> — not 0, not empty string (except Oracle treats <code>''</code> as NULL).</p>
-<h3>Three-valued logic</h3>
-<p>Any comparison with NULL yields <strong>UNKNOWN</strong>. <code>WHERE</code> only keeps TRUE.</p>
-<pre><code class="language-sql">-- These return no rows
-WHERE bonus = NULL
-WHERE bonus &lt;&gt; 0   -- if bonus is NULL
-
--- Correct
-WHERE bonus IS NULL
-WHERE bonus IS NOT NULL
-</code></pre>
-<h3>Common functions</h3>
-<ul>
-<li><code>COALESCE(a, b, c, ...)</code> — returns first non-NULL</li>
-<li><code>NULLIF(a, b)</code> — returns NULL if a = b (useful for divide-by-zero)</li>
-<li><code>ISNULL</code> / <code>IFNULL</code> (engine-specific alternatives)</li>
-</ul>
-<h3>Aggregate behaviour</h3>
-<ul>
-<li><code>COUNT(*)</code> counts rows</li>
-<li><code>COUNT(column)</code> skips NULLs</li>
-<li><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> ignore NULLs</li>
-</ul>
-<h3>Famous traps</h3>
-<ol>
-<li><strong>NOT IN with NULL</strong> in the list returns no rows.</li>
-<li><code>NULL &lt;&gt; 'IT'</code> is UNKNOWN → row excluded unless you add <code>OR col IS NULL</code>.</li>
-<li>Arithmetic with NULL yields NULL → use <code>COALESCE</code>.</li>
-</ol>
-<p><strong>Interview Q: Does NULL = NULL?</strong> No (UNKNOWN).<br />
-<strong>Interview Q: Where do NULLs sort?</strong> Engine-dependent. PostgreSQL: NULLS LAST by default in ASC, NULLS FIRST in DESC. You can control with <code>NULLS FIRST/LAST</code>.</p>
-<h2>Keys and Constraints (Design Basics)</h2>
+<h2>Keys &amp; constraints</h2>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Constraint</th>
-<th>Purpose</th>
+<th>Rule</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>PRIMARY KEY</code></td>
-<td>Uniquely identifies each row. Not NULL, unique. One per table.</td>
+<td>PRIMARY KEY</td>
+<td>Unique + NOT NULL (one per table)</td>
 </tr>
 <tr>
-<td><code>FOREIGN KEY</code></td>
-<td>References a primary/unique key in another table. Enforces referential integrity.</td>
+<td>FOREIGN KEY</td>
+<td>References another table's key</td>
 </tr>
 <tr>
-<td><code>UNIQUE</code></td>
-<td>No duplicate values (allows one NULL in most engines).</td>
+<td>UNIQUE</td>
+<td>No duplicates (usually allows one NULL)</td>
 </tr>
 <tr>
-<td><code>NOT NULL</code></td>
-<td>Column cannot be NULL.</td>
+<td>NOT NULL</td>
+<td>Cannot be NULL</td>
 </tr>
 <tr>
-<td><code>CHECK</code></td>
-<td>Custom condition (e.g. salary &gt; 0).</td>
+<td>CHECK</td>
+<td>Custom condition</td>
 </tr>
 <tr>
-<td><code>DEFAULT</code></td>
-<td>Value used when none supplied.</td>
+<td>DEFAULT</td>
+<td>Value used when none supplied</td>
 </tr>
 </tbody>
 </table></div>
-<p><strong>Interview Q: Primary Key vs Unique Key?</strong><br />
-PK: exactly one, cannot be NULL. Unique: multiple allowed, usually allows one NULL.</p>
-<p><strong>Interview Q: Can a table have two primary keys?</strong> No. Composite primary key (multiple columns) is still one primary key.</p>
-<h2>Basic DML</h2>
-<pre><code class="language-sql">INSERT INTO employees (id, name, salary) VALUES (6, 'Amit', 65000);
-
-UPDATE employees SET salary = salary * 1.1 WHERE department = 'IT';
-
-DELETE FROM employees WHERE salary &lt; 40000;
-</code></pre>
-<p>Always use <code>WHERE</code> with UPDATE and DELETE in real work.</p>
-<h2>Quick Reference: Must-Know Interview Questions (Basics)</h2>
+<h2>Must-answer interview questions</h2>
 <ol>
-<li>Difference between WHERE and HAVING?</li>
+<li>WHERE vs HAVING?</li>
 <li>DELETE vs TRUNCATE vs DROP?</li>
-<li>How to handle NULLs? What is three-valued logic?</li>
-<li>Write a query for the second highest salary.</li>
-<li>What is the logical order of execution of a SQL query?</li>
-<li>Difference between <code>COUNT(*)</code> and <code>COUNT(column)</code>?</li>
+<li>Explain three-valued logic and NULL handling.</li>
+<li>Write second highest salary (two ways).</li>
+<li>Logical order of execution of a SELECT?</li>
+<li>COUNT(*) vs COUNT(column)?</li>
 <li>Primary key vs Unique key vs Foreign key?</li>
-<li>Why avoid <code>SELECT *</code> in application code?</li>
+<li>Why avoid SELECT * in production?</li>
 <li>What happens when you mix AND and OR without parentheses?</li>
-<li>Does <code>BETWEEN</code> include the endpoints? Does <code>LIKE '%a'</code> match names ending with a?</li>
-<li>Can you use an alias in the WHERE clause?</li>
-<li>What is the difference between <code>=</code> and <code>IS</code> when comparing with NULL?</li>
-<li>SQL vs NoSQL? When would you choose each?</li>
-<li>What are the five categories of SQL commands?</li>
-<li>How do you find duplicate records? (GROUP BY + HAVING COUNT(*) &gt; 1)</li>
+<li>Does BETWEEN include the endpoints? LIKE '%a' meaning?</li>
+<li>Can you use an alias in WHERE?</li>
+<li>Difference between <code>=</code> and <code>IS</code> with NULL?</li>
+<li>SQL vs NoSQL?</li>
+<li>Five categories of SQL commands?</li>
+<li>How to find duplicate records? (<code>GROUP BY</code> + <code>HAVING COUNT(*) &gt; 1</code>)</li>
 </ol>
-<h2>Sample Table for Practice</h2>
+<h2>Sample data for practice</h2>
 <pre><code class="language-sql">CREATE TABLE employees (
     id          INT PRIMARY KEY,
     name        VARCHAR(50) NOT NULL,
@@ -333,36 +252,36 @@ INSERT INTO employees VALUES
 (4, 'Imran', 'Sales', 55000, 'Delhi',  3000),
 (5, 'Sara',  NULL,    60000, 'Pune',   NULL);
 </code></pre>
-<h2>How to Use These Notes</h2>
+<h2>How to use this checklist</h2>
 <ol>
-<li>Read one section.</li>
+<li>Read a topic.</li>
 <li>Close the notes and write the queries yourself.</li>
-<li>Check against the examples in the individual topic notes.</li>
-<li>Solve the questions in the practice section.</li>
-<li>Explain each concept out loud (great for interviews).</li>
+<li>Verify against the individual lesson notes.</li>
+<li>Explain every concept out loud with an example.</li>
+<li>Solve the practice questions below.</li>
 </ol>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>The biggest interview killers in basics are: NULL traps, WHERE vs HAVING, second highest salary, and forgetting that row order is not guaranteed without ORDER BY.</p>
+<p>The questions that trip most candidates are: NULL traps, WHERE vs HAVING, second highest salary, and assuming row order is stable without ORDER BY.</p>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p>See the quick reference list above — be ready to answer all of them out loud with examples.</p>
+<p>Be ready to answer every question in the list above with a clear explanation and a short example.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>Explain the difference between <code>DELETE</code>, <code>TRUNCATE</code> and <code>DROP</code>.</li>
-<li>Write both methods for second highest salary.</li>
-<li>Show how to safely handle a NULL bonus in a total-pay calculation.</li>
+<li>Explain DELETE vs TRUNCATE vs DROP.</li>
+<li>Write both methods for the second highest salary.</li>
+<li>Calculate total pay safely when bonus can be NULL.</li>
 </ol>
 <details>
 <p><summary>Answers</summary></p>
-<pre><code class="language-sql">-- Second highest (method 2)
+<pre><code class="language-sql">-- Second highest (subquery method)
 SELECT MAX(salary) FROM employees
 WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 
--- Safe total
+-- Safe total pay
 SELECT name, salary + COALESCE(bonus, 0) AS total_pay FROM employees;
 </code></pre>
 </details>
