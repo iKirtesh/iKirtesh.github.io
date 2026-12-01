@@ -69,6 +69,7 @@ section ul{padding-left:0;list-style:none;color:var(--fg)}
 header a{white-space:nowrap}header{gap:18px}
 main section h2{margin-top:0}
 main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
+#content>ul,#content>ol{padding-left:24px}main pre{padding:14px}#content>:not(pre){margin-left:4px;margin-right:4px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
@@ -92,115 +93,12 @@ main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 1 of 5</p>
-<h1>Introduction to SQL</h1>
-<h2>What is a database?</h2>
-<p>A <strong>database</strong> is an organised store of data. A <strong>DBMS</strong> is the software that manages it (PostgreSQL, MySQL, Oracle, SQL Server).</p>
-<p><strong>Why not just use Excel or a file?</strong> A database handles large data, many users at once, enforces rules (no duplicate IDs), controls access and recovers after a crash.</p>
-<h2>Tables, rows, columns</h2>
-<p>A <strong>relational</strong> database stores data in tables. A table is like a class in Java, and each row is like one object.</p>
-<ul>
-<li><strong>Column (field):</strong> one property, with a fixed data type.</li>
-<li><strong>Row (record):</strong> one complete entry.</li>
-<li><strong>Primary key:</strong> a column that identifies each row uniquely; it cannot be NULL or repeat.</li>
-<li><strong>Foreign key:</strong> a column that points to a key in another table. This is the "relation" you build between tables.</li>
-<li><strong>Schema:</strong> the structure (tables, columns, rules), not the data. PostgreSQL also uses "schema" for a namespace that groups tables.</li>
-</ul>
-<h2>What is SQL?</h2>
-<p><strong>Structured Query Language.</strong> It is <strong>declarative</strong>: you say <em>what</em> you want, and the database decides <em>how</em> to get it (which index, what order). In Java you would write the loop yourself.</p>
-<p>SQL is the language; PostgreSQL and MySQL are programs that understand it, each with small differences.</p>
-<h2>Command types</h2>
-<div class="tw"><table>
-<thead>
-<tr>
-<th>Type</th>
-<th>Full name</th>
-<th>Purpose</th>
-<th>Commands</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>DDL</td>
-<td>Data Definition</td>
-<td>change structure</td>
-<td>CREATE, ALTER, DROP, TRUNCATE</td>
-</tr>
-<tr>
-<td>DML</td>
-<td>Data Manipulation</td>
-<td>change data</td>
-<td>INSERT, UPDATE, DELETE</td>
-</tr>
-<tr>
-<td>DQL</td>
-<td>Data Query</td>
-<td>read data</td>
-<td>SELECT</td>
-</tr>
-<tr>
-<td>DCL</td>
-<td>Data Control</td>
-<td>permissions</td>
-<td>GRANT, REVOKE</td>
-</tr>
-<tr>
-<td>TCL</td>
-<td>Transaction Control</td>
-<td>save or undo</td>
-<td>COMMIT, ROLLBACK, SAVEPOINT</td>
-</tr>
-</tbody>
-</table></div>
-<p>Some books put SELECT under DML. Say so if an interviewer groups it that way.</p>
-<h2>Setup (PostgreSQL)</h2>
-<ol>
-<li>Install PostgreSQL (it includes <code>psql</code>; pgAdmin is the graphical tool).</li>
-<li>Run <code>CREATE DATABASE practice;</code></li>
-<li>Connect: <code>\c practice</code> in psql.</li>
-</ol>
-<h2>Sample table used in all basics notes</h2>
-<pre><code class="language-sql">CREATE TABLE employees (
-    id          INT PRIMARY KEY,
-    name        VARCHAR(50) NOT NULL,
-    department  VARCHAR(30),
-    salary      INT,
-    city        VARCHAR(30),
-    bonus       INT
-);
-
-INSERT INTO employees VALUES
-(1, 'Asha',  'IT',    70000, 'Pune',   5000),
-(2, 'Ravi',  'HR',    45000, 'Mumbai', NULL),
-(3, 'Neha',  'IT',    90000, 'Pune',   0),
-(4, 'Imran', 'Sales', 55000, 'Delhi',  3000),
-(5, 'Sara',  NULL,    60000, 'Pune',   NULL);
-</code></pre>
-<ul>
-<li><code>CREATE TABLE</code> defines columns and types. <code>INT</code> is a whole number; <code>VARCHAR(50)</code> is text up to 50 characters.</li>
-<li><code>PRIMARY KEY</code> and <code>NOT NULL</code> are <strong>constraints</strong>: rules the database enforces.</li>
-<li><code>INSERT INTO</code> adds rows, with values in column order.</li>
-</ul>
-<pre><code class="language-sql">SELECT * FROM employees;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> id | name  | department | salary |  city  | bonus 
-----+-------+------------+--------+--------+-------
-  1 | Asha  | IT         |  70000 | Pune   |  5000
-  2 | Ravi  | HR         |  45000 | Mumbai |  NULL
-  3 | Neha  | IT         |  90000 | Pune   |     0
-  4 | Imran | Sales      |  55000 | Delhi  |  3000
-  5 | Sara  | NULL       |  60000 | Pune   |  NULL
-</code></pre>
-<h2>Explain it to someone</h2>
-<blockquote>
-<p>"A database stores data in tables, like spreadsheets with strict rules. SQL is how I ask it questions or change the data. I describe the result I want and the database works out how to fetch it."</p>
-</blockquote>
-<h2>Interview questions</h2>
-<p><strong>DBMS vs RDBMS?</strong> A DBMS manages data. An RDBMS organises it in related tables and enforces keys and constraints.</p>
-<p><strong>SQL vs NoSQL?</strong> SQL has a fixed schema, joins and strong transactions; good for orders and payments. NoSQL has flexible models (document, key-value, graph, wide-column), often chosen for flexible data or horizontal scaling. Many NoSQL databases also support transactions, so don't say they never do.</p>
-<p><strong>DELETE vs TRUNCATE vs DROP?</strong> DELETE removes chosen rows (can use WHERE). TRUNCATE empties the whole table quickly. DROP removes the table itself.</p>
-<div class="pager"><a href="/sql/">← Course</a><a href="/sql/select/">SELECT →</a></div>
+<p><a href="/sql/">SQL course</a></p>
+<div id="content" data-page="introduction"><p>Loading…</p></div>
+<noscript><p>Turn on JavaScript, or <a href="https://github.com/iKirtesh/SQL">read the notes on GitHub</a>.</p></noscript>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script src="/sql/course.js"></script>
 </body>
 </html>

@@ -69,6 +69,7 @@ section ul{padding-left:0;list-style:none;color:var(--fg)}
 header a{white-space:nowrap}header{gap:18px}
 main section h2{margin-top:0}
 main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
+#content>ul,#content>ol{padding-left:24px}main pre{padding:14px}#content>:not(pre){margin-left:4px;margin-right:4px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
@@ -92,104 +93,12 @@ main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 5 of 5</p>
-<h1>NULL handling</h1>
-<h2>What is NULL?</h2>
-<p>NULL means <strong>unknown or missing</strong>. Neha's bonus is <code>0</code> (known: nothing). Ravi's is NULL (we don't know). It is also not an empty string (Oracle is an exception and treats <code>''</code> as NULL).</p>
-<h2>Three-valued logic</h2>
-<p>A condition can be TRUE, FALSE or <strong>UNKNOWN</strong>. Comparing anything with NULL gives UNKNOWN, and WHERE keeps only TRUE.</p>
-<p>This returns no rows:</p>
-<pre><code class="language-sql">SELECT name FROM employees WHERE bonus = NULL;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name 
-------
-</code></pre>
-<p>Correct way:</p>
-<pre><code class="language-sql">SELECT name FROM employees WHERE bonus IS NULL;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name 
-------
- Ravi
- Sara
-</code></pre>
-<h2>NULL in calculations</h2>
-<p>Anything plus unknown is unknown. <code>COALESCE(a, b, ...)</code> returns the first value that is not NULL.</p>
-<pre><code class="language-sql">SELECT name, salary + bonus AS wrong_total,
-       salary + COALESCE(bonus, 0) AS right_total
-FROM employees;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | wrong_total | right_total 
--------+-------------+-------------
- Asha  |       75000 |       75000
- Ravi  |        NULL |       45000
- Neha  |       90000 |       90000
- Imran |       58000 |       58000
- Sara  |        NULL |       60000
-</code></pre>
-<h2>NULL with not-equal (common bug)</h2>
-<pre><code class="language-sql">SELECT name, department FROM employees WHERE department &lt;&gt; 'IT';
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | department 
--------+------------
- Ravi  | HR
- Imran | Sales
-</code></pre>
-<p>Sara is missing, because <code>NULL &lt;&gt; 'IT'</code> is UNKNOWN. To include her:</p>
-<pre><code class="language-sql">SELECT name, department FROM employees
-WHERE department &lt;&gt; 'IT' OR department IS NULL;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | department 
--------+------------
- Ravi  | HR
- Imran | Sales
- Sara  | NULL
-</code></pre>
-<h2>NULL with aggregates</h2>
-<p><code>COUNT(*)</code> counts rows. <code>COUNT(column)</code> skips NULLs. <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> also ignore NULLs.</p>
-<pre><code class="language-sql">SELECT COUNT(*) AS all_rows, COUNT(bonus) AS with_bonus,
-       ROUND(AVG(bonus)) AS avg_known,
-       ROUND(AVG(COALESCE(bonus, 0))) AS avg_all
-FROM employees;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> all_rows | with_bonus | avg_known | avg_all 
-----------+------------+-----------+---------
-        5 |          3 |      2667 |    1600
-</code></pre>
-<h2>NOT IN trap</h2>
-<p>If the list contains NULL, <code>NOT IN</code> returns nothing:</p>
-<pre><code class="language-sql">SELECT name FROM employees WHERE city NOT IN ('Pune', NULL);
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name 
-------
-</code></pre>
-<h2>NULLIF</h2>
-<p><code>NULLIF(a, b)</code> returns NULL if a equals b. Useful to avoid divide-by-zero: <code>salary / NULLIF(bonus, 0)</code>.</p>
-<h2>Explain it to someone</h2>
-<blockquote>
-<p>"NULL means we don't know the value. You can't say an unknown equals anything, even another unknown, so we check with IS NULL."</p>
-</blockquote>
-<h2>Interview questions</h2>
-<p><strong>Does NULL = NULL?</strong> No, the result is UNKNOWN.</p>
-<p><strong>Where do NULLs sort?</strong> In PostgreSQL, last in ASC and first in DESC; MySQL does the opposite. PostgreSQL allows <code>NULLS FIRST</code> / <code>NULLS LAST</code>.</p>
-<h2>Practice</h2>
-<ol>
-<li>Employees with no department.</li>
-<li>Show 'Not assigned' where department is NULL.</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<pre><code class="language-sql">SELECT * FROM employees WHERE department IS NULL;
-SELECT name, COALESCE(department, 'Not assigned') FROM employees;
-</code></pre>
-</details>
-<div class="pager"><a href="/sql/order-by/">← ORDER BY, LIMIT, DISTINCT</a><a href="/sql/practice/">Practice →</a></div>
+<p><a href="/sql/">SQL course</a></p>
+<div id="content" data-page="null"><p>Loading…</p></div>
+<noscript><p>Turn on JavaScript, or <a href="https://github.com/iKirtesh/SQL">read the notes on GitHub</a>.</p></noscript>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script src="/sql/course.js"></script>
 </body>
 </html>

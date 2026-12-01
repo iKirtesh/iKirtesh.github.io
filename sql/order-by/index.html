@@ -69,6 +69,7 @@ section ul{padding-left:0;list-style:none;color:var(--fg)}
 header a{white-space:nowrap}header{gap:18px}
 main section h2{margin-top:0}
 main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
+#content>ul,#content>ol{padding-left:24px}main pre{padding:14px}#content>:not(pre){margin-left:4px;margin-right:4px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
@@ -92,104 +93,12 @@ main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 4 of 5</p>
-<h1>ORDER BY, LIMIT, DISTINCT</h1>
-<h2>ORDER BY</h2>
-<p>Sorts the result. <code>ASC</code> (default) is low to high; <code>DESC</code> is high to low. <strong>Without ORDER BY the row order is not guaranteed</strong>, even if it looks stable.</p>
-<pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | salary 
--------+--------
- Neha  |  90000
- Asha  |  70000
- Sara  |  60000
- Imran |  55000
- Ravi  |  45000
-</code></pre>
-<p>With two columns, the second only breaks ties in the first:</p>
-<pre><code class="language-sql">SELECT name, city, salary FROM employees ORDER BY city, salary DESC;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  |  city  | salary 
--------+--------+--------
- Imran | Delhi  |  55000
- Ravi  | Mumbai |  45000
- Neha  | Pune   |  90000
- Asha  | Pune   |  70000
- Sara  | Pune   |  60000
-</code></pre>
-<h2>LIMIT and OFFSET</h2>
-<p><code>LIMIT n</code> returns at most n rows. <code>OFFSET m</code> skips m rows first. Used for pagination: page p of size s is <code>LIMIT s OFFSET (p-1)*s</code>.</p>
-<pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2 OFFSET 2;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> name  | salary 
--------+--------
- Sara  |  60000
- Imran |  55000
-</code></pre>
-<p>SQL Server uses <code>TOP</code> or <code>OFFSET ... FETCH</code>. Large offsets are slow because skipped rows are still read.</p>
-<h2>DISTINCT</h2>
-<p>Removes duplicate result rows.</p>
-<pre><code class="language-sql">SELECT DISTINCT city FROM employees ORDER BY city;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text">  city  
---------
- Delhi
- Mumbai
- Pune
-</code></pre>
-<p>It applies to the <strong>whole selected row</strong>: <code>SELECT DISTINCT city, department</code> keeps each unique pair.</p>
-<h2>Logical execution order</h2>
-<p>You write SELECT first, but the database logically processes:</p>
-<ol>
-<li>FROM - pick the table</li>
-<li>WHERE - filter rows</li>
-<li>GROUP BY - group</li>
-<li>HAVING - filter groups</li>
-<li>SELECT - pick columns, create aliases</li>
-<li>DISTINCT - remove duplicates</li>
-<li>ORDER BY - sort</li>
-<li>LIMIT - cut</li>
-</ol>
-<p>So an alias works in ORDER BY but <strong>not</strong> in WHERE, because WHERE runs before the alias exists.</p>
-<h2>Second highest salary (very common)</h2>
-<p>Remove duplicates, sort high to low, skip one, take one:</p>
-<pre><code class="language-sql">SELECT DISTINCT salary FROM employees
-ORDER BY salary DESC LIMIT 1 OFFSET 1;
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> salary 
---------
-  70000
-</code></pre>
-<p>Without DISTINCT, two people sharing the top salary would make this return the highest again. If there is no second salary, it returns no rows. To get NULL instead:</p>
-<pre><code class="language-sql">SELECT MAX(salary) AS second_highest FROM employees
-WHERE salary &lt; (SELECT MAX(salary) FROM employees);
-</code></pre>
-<p>Output:</p>
-<pre><code class="language-text"> second_highest 
-----------------
-          70000
-</code></pre>
-<h2>Explain it to someone</h2>
-<blockquote>
-<p>"ORDER BY sorts, LIMIT cuts the list short, DISTINCT removes repeats. For top 3, sort first and then limit."</p>
-</blockquote>
-<h2>Practice</h2>
-<ol>
-<li>The lowest paid employee.</li>
-<li>The third highest salary.</li>
-</ol>
-<details>
-<summary>Answers</summary>
-<pre><code class="language-sql">SELECT * FROM employees ORDER BY salary LIMIT 1;
-SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
-</code></pre>
-</details>
-<div class="pager"><a href="/sql/where/">← WHERE and operators</a><a href="/sql/null/">NULL handling →</a></div>
+<p><a href="/sql/">SQL course</a></p>
+<div id="content" data-page="order-by"><p>Loading…</p></div>
+<noscript><p>Turn on JavaScript, or <a href="https://github.com/iKirtesh/SQL">read the notes on GitHub</a>.</p></noscript>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
+<script src="/sql/course.js"></script>
 </body>
 </html>
