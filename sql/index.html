@@ -59,16 +59,15 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
 
 h1{margin-top:16px}main h2{margin-top:36px}main h3{font-size:1rem;margin:28px 0 10px}
 main p,main ul,main ol,main table,main pre,details,blockquote{margin-top:12px}
-main ul,main ol{padding-left:20px;color:var(--muted)}main ul{list-style:disc}main li{margin-top:6px}
+main ul,main ol{color:var(--muted)}main ul{list-style:disc}main li{margin-top:6px}
+main>ul,main>ol{padding-left:24px!important}details ul,details ol{padding-left:20px}
 code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;line-height:1.45}
+pre{border:1px solid var(--line);border-radius:12px;overflow-x:auto;line-height:1.45}main pre{padding:14px!important}
 .tw{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;white-space:nowrap}
 blockquote{border-left:3px solid var(--line);padding-left:14px}summary{cursor:pointer;font-weight:600}
 .pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
-section ul{padding-left:0;list-style:none;color:var(--fg)}
+main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var(--fg)}
 header a{white-space:nowrap}header{gap:18px}
-main section h2{margin-top:0}
-main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
@@ -93,11 +92,12 @@ main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 </script>
 <main>
 <h1>SQL course: beginner to advanced</h1>
-<p>Notes I'm writing while learning SQL and preparing for interviews. The basics are ready; more modules will follow.</p>
-<nav><a href="/sql/introduction/">Start lesson 1</a><a href="https://github.com/iKirtesh/SQL">GitHub</a></nav>
+<p>Notes I'm writing while learning SQL and preparing for interviews. More modules will follow.</p>
+<nav><a href="/sql/introduction/">Start lesson 1</a></nav>
 <section><h2>Basics</h2><ul><li><a href="/sql/introduction/">1. Introduction to SQL</a></li><li><a href="/sql/select/">2. SELECT</a></li><li><a href="/sql/where/">3. WHERE and operators</a></li><li><a href="/sql/order-by/">4. ORDER BY, LIMIT, DISTINCT</a></li><li><a href="/sql/null/">5. NULL handling</a></li></ul></section>
+<section><h2>Database design</h2><ul><li><a href="/sql/data-types/">6. Data types</a></li><li><a href="/sql/ddl-create-alter-drop/">7. CREATE, ALTER, DROP</a></li><li><a href="/sql/dml-insert-update-delete/">8. INSERT, UPDATE, DELETE</a></li><li><a href="/sql/constraints-and-keys/">9. Constraints and keys</a></li><li><a href="/sql/relationships-er-diagrams/">10. Relationships and ER diagrams</a></li><li><a href="/sql/normalization/">11. Normalization</a></li></ul></section>
 <section><h2>Practice</h2><ul><li><a href="/sql/practice/">Questions with answers</a></li><li><a href="/sql/practice_db.sql" download>Download practice database (PostgreSQL)</a></li></ul></section>
-<section><h2>Roadmap</h2><ul><li><strong>Database design</strong><p>Design a small schema. Coming soon.</p></li><li><strong>Functions and aggregation</strong><p>Summarise data into reports. Coming soon.</p></li><li><strong>Joins and sets</strong><p>Combine tables correctly. Coming soon.</p></li><li><strong>Subqueries and ctes</strong><p>Break hard problems into steps. Coming soon.</p></li><li><strong>Window functions</strong><p>Analyse rows without collapsing them. Coming soon.</p></li><li><strong>Advanced objects</strong><p>Put logic in the database. Coming soon.</p></li><li><strong>Transactions and concurrency</strong><p>Keep data correct under concurrent use. Coming soon.</p></li><li><strong>Performance</strong><p>Find and fix slow queries. Coming soon.</p></li><li><strong>Interview prep</strong><p>Solve out loud, against a timer. Coming soon.</p></li><li><strong>Projects</strong><p>Apply it end to end. Coming soon.</p></li></ul></section>
+<section><h2>Roadmap</h2><ul><li><strong>Functions and aggregation</strong><p>Summarise data into reports. Coming soon.</p></li><li><strong>Joins and sets</strong><p>Combine tables correctly. Coming soon.</p></li><li><strong>Subqueries and ctes</strong><p>Break hard problems into steps. Coming soon.</p></li><li><strong>Window functions</strong><p>Analyse rows without collapsing them. Coming soon.</p></li><li><strong>Advanced objects</strong><p>Put logic in the database. Coming soon.</p></li><li><strong>Transactions and concurrency</strong><p>Keep data correct under concurrent use. Coming soon.</p></li><li><strong>Performance</strong><p>Find and fix slow queries. Coming soon.</p></li><li><strong>Interview prep</strong><p>Solve out loud, against a timer. Coming soon.</p></li><li><strong>Projects</strong><p>Apply it end to end. Coming soon.</p></li></ul></section>
 </main>
 </body>
 </html>

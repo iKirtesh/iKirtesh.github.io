@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORDER BY, LIMIT, DISTINCT | SQL course — Kirtesh Admute</title>
-<meta name="description" content="SQL basics lesson: ORDER BY, LIMIT, DISTINCT, with examples and interview questions.">
+<meta name="description" content="SQL lesson: ORDER BY, LIMIT, DISTINCT, with examples and interview questions.">
 <link rel="canonical" href="https://ikirtesh.github.io/sql/order-by/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="ORDER BY, LIMIT, DISTINCT | SQL course">
-<meta property="og:description" content="SQL basics lesson: ORDER BY, LIMIT, DISTINCT, with examples and interview questions.">
+<meta property="og:description" content="SQL lesson: ORDER BY, LIMIT, DISTINCT, with examples and interview questions.">
 <meta property="og:url" content="https://ikirtesh.github.io/sql/order-by/">
 <meta property="og:image" content="https://ikirtesh.github.io/og.png">
 <style>
@@ -59,16 +59,15 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
 
 h1{margin-top:16px}main h2{margin-top:36px}main h3{font-size:1rem;margin:28px 0 10px}
 main p,main ul,main ol,main table,main pre,details,blockquote{margin-top:12px}
-main ul,main ol{padding-left:20px;color:var(--muted)}main ul{list-style:disc}main li{margin-top:6px}
+main ul,main ol{color:var(--muted)}main ul{list-style:disc}main li{margin-top:6px}
+main>ul,main>ol{padding-left:24px!important}details ul,details ol{padding-left:20px}
 code{font:.86em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-pre{border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;line-height:1.45}
+pre{border:1px solid var(--line);border-radius:12px;overflow-x:auto;line-height:1.45}main pre{padding:14px!important}
 .tw{overflow-x:auto}table{border-collapse:collapse;font-size:.85rem}th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;white-space:nowrap}
 blockquote{border-left:3px solid var(--line);padding-left:14px}summary{cursor:pointer;font-weight:600}
 .pager{display:flex;justify-content:space-between;gap:16px;margin-top:40px}
-section ul{padding-left:0;list-style:none;color:var(--fg)}
+main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var(--fg)}
 header a{white-space:nowrap}header{gap:18px}
-main section h2{margin-top:0}
-main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 </head>
@@ -92,7 +91,7 @@ main>ul,main>ol{padding-left:24px!important}main pre{padding:14px!important}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 4 of 5</p>
+<p><a href="/sql/">SQL course</a> · Lesson 4 of 11</p>
 <h1>ORDER BY, LIMIT, DISTINCT</h1>
 <h2>ORDER BY</h2>
 <p>Sorts the result. <code>ASC</code> (default) is low to high; <code>DESC</code> is high to low. <strong>Without ORDER BY the row order is not guaranteed</strong>, even if it looks stable.</p>
