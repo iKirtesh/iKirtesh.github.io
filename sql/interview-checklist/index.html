@@ -217,24 +217,64 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 </tbody>
 </table></div>
-<h2>Must-answer interview questions</h2>
-<ol>
-<li>WHERE vs HAVING?</li>
-<li>DELETE vs TRUNCATE vs DROP?</li>
-<li>Explain three-valued logic and NULL handling.</li>
-<li>Write second highest salary (two ways).</li>
-<li>Logical order of execution of a SELECT?</li>
-<li>COUNT(*) vs COUNT(column)?</li>
-<li>Primary key vs Unique key vs Foreign key?</li>
-<li>Why avoid SELECT * in production?</li>
-<li>What happens when you mix AND and OR without parentheses?</li>
-<li>Does BETWEEN include the endpoints? LIKE '%a' meaning?</li>
-<li>Can you use an alias in WHERE?</li>
-<li>Difference between <code>=</code> and <code>IS</code> with NULL?</li>
-<li>SQL vs NoSQL?</li>
-<li>Five categories of SQL commands?</li>
-<li>How to find duplicate records? (<code>GROUP BY</code> + <code>HAVING COUNT(*) &gt; 1</code>)</li>
-</ol>
+<h2>Must-answer interview questions (with answers)</h2>
+<p><strong>1. WHERE vs HAVING?</strong><br />
+<code>WHERE</code> filters individual rows <strong>before</strong> grouping (cannot use aggregates).<br />
+<code>HAVING</code> filters groups <strong>after</strong> <code>GROUP BY</code> (can use aggregates such as <code>COUNT</code>, <code>SUM</code>).</p>
+<p><strong>2. DELETE vs TRUNCATE vs DROP?</strong>  </p>
+<ul>
+<li><code>DELETE</code>: removes rows (can use <code>WHERE</code>), logs each row, can be rolled back, fires triggers.  </li>
+<li><code>TRUNCATE</code>: removes all rows quickly, usually resets identity, minimal logging, often not rollbackable, no triggers.  </li>
+<li><code>DROP</code>: removes the entire table (structure + data).</li>
+</ul>
+<p><strong>3. Explain three-valued logic and NULL handling.</strong><br />
+NULL means unknown/missing. Comparisons with NULL produce UNKNOWN. <code>WHERE</code> only keeps TRUE.<br />
+Use <code>IS NULL</code> / <code>IS NOT NULL</code>. Use <code>COALESCE</code> for defaults. Arithmetic with NULL yields NULL.<br />
+<code>NOT IN</code> with a NULL in the list returns no rows.</p>
+<p><strong>4. Write second highest salary (two ways).</strong>  </p>
+<pre><code class="language-sql">-- Method 1
+SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC LIMIT 1 OFFSET 1;
+
+-- Method 2 (handles ties, returns NULL if none)
+SELECT MAX(salary) FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+</code></pre>
+<p><strong>5. Logical order of execution of a SELECT?</strong><br />
+FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT / OFFSET.</p>
+<p><strong>6. COUNT(*) vs COUNT(column)?</strong><br />
+<code>COUNT(*)</code> counts all rows.<br />
+<code>COUNT(column)</code> counts only non-NULL values in that column.<br />
+<code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> also ignore NULLs.</p>
+<p><strong>7. Primary key vs Unique key vs Foreign key?</strong>  </p>
+<ul>
+<li>Primary key: unique + NOT NULL, exactly one per table.  </li>
+<li>Unique: no duplicates (usually allows one NULL), multiple allowed.  </li>
+<li>Foreign key: references a primary/unique key in another table, enforces referential integrity.</li>
+</ul>
+<p><strong>8. Why avoid SELECT * in production?</strong><br />
+Transfers unnecessary data, can prevent covering-index usage, and breaks when columns are added, removed or reordered.</p>
+<p><strong>9. What happens when you mix AND and OR without parentheses?</strong><br />
+<code>AND</code> has higher precedence than <code>OR</code>. The expression is evaluated as <code>(A OR (B AND C))</code> instead of <code>((A OR B) AND C)</code>. Always use parentheses.</p>
+<p><strong>10. Does BETWEEN include the endpoints? What does LIKE '%a' mean?</strong><br />
+<code>BETWEEN</code> is inclusive on both ends.<br />
+<code>LIKE '%a'</code> matches any string that ends with the letter <code>a</code>.</p>
+<p><strong>11. Can you use an alias in WHERE?</strong><br />
+No. Aliases are created in the SELECT phase, which runs after WHERE. They are available in ORDER BY.</p>
+<p><strong>12. Difference between <code>=</code> and <code>IS</code> with NULL?</strong><br />
+<code>column = NULL</code> always evaluates to UNKNOWN (never matches).<br />
+<code>column IS NULL</code> correctly tests for NULL.</p>
+<p><strong>13. SQL vs NoSQL?</strong><br />
+SQL: fixed schema, joins, strong ACID consistency — good for structured transactional data.<br />
+NoSQL: flexible models (document, key-value, graph), often chosen for horizontal scaling or rapidly changing data. Many NoSQL systems now support transactions.</p>
+<p><strong>14. Five categories of SQL commands?</strong><br />
+DDL (structure), DML (data changes), DQL (queries), DCL (permissions), TCL (transactions).</p>
+<p><strong>15. How to find duplicate records?</strong>  </p>
+<pre><code class="language-sql">SELECT email, COUNT(*)
+FROM employees
+GROUP BY email
+HAVING COUNT(*) &gt; 1;
+</code></pre>
 <h2>Sample data for practice</h2>
 <pre><code class="language-sql">CREATE TABLE employees (
     id          INT PRIMARY KEY,
@@ -266,7 +306,7 @@ INSERT INTO employees VALUES
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p>Be ready to answer every question in the list above with a clear explanation and a short example.</p>
+<p>All 15 questions above now include clear answers and examples. Practice explaining them out loud.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
