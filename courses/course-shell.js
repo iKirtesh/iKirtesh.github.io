@@ -50,13 +50,4 @@
   toggle.addEventListener("click", () => { const open = document.body.classList.toggle("topics-open"); toggle.setAttribute("aria-expanded",String(open)); });
   backdrop.addEventListener("click", close); sidebar.addEventListener("click", e => { if (e.target.closest("a")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  const install = document.createElement("button"); install.className = "course-install"; install.type = "button"; install.textContent = "Install app";
-  install.hidden = !(/iphone|ipad|ipod/i.test(navigator.userAgent)); if (header) header.append(install);
-  let promptEvent;
-  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); promptEvent = e; install.hidden = false; });
-  install.addEventListener("click", async () => {
-    if (promptEvent) { promptEvent.prompt(); await promptEvent.userChoice; promptEvent = null; install.hidden = true; }
-    else alert("To install: open the browser menu and choose Add to Home Screen.");
-  });
-  window.addEventListener("appinstalled", () => { install.hidden = true; });
 })();
