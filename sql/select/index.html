@@ -98,16 +98,16 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>SELECT</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>SELECT only reads. It never changes the stored table.</p>
+<p>SELECT only reads data. It never changes the stored table.</p>
 </div>
 <h2>What it does</h2>
-<p><code>SELECT</code> reads data. It never changes the table. The result is itself a temporary table.</p>
-<pre><code>SELECT columns   -- what to show
-FROM table;      -- where it lives
+<p><code>SELECT</code> retrieves data. The result set is itself a temporary table.</p>
+<pre><code class="language-sql">SELECT columns          -- what to return
+FROM table_name;        -- where the data lives
 </code></pre>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Name your columns instead of using <code>*</code> in application code.</p>
+<p>Prefer named columns over <code>SELECT *</code> in application code.</p>
 </div>
 <h2>All columns</h2>
 <pre><code class="language-sql">SELECT * FROM employees;
@@ -122,7 +122,7 @@ FROM table;      -- where it lives
   5 | Sara  | NULL       |  60000 | Pune   |  NULL
 </code></pre>
 <h2>Chosen columns</h2>
-<p>Order in the result follows the order you write.</p>
+<p>The order of columns in the result follows the order you write them.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees;
 </code></pre>
 <p>Output:</p>
@@ -135,7 +135,7 @@ FROM table;      -- where it lives
  Sara  |  60000
 </code></pre>
 <h2>Expressions and aliases</h2>
-<p>You can calculate per row. <code>AS</code> gives the result column a name (an <strong>alias</strong>). The stored salary does not change.</p>
+<p>You can calculate values per row. <code>AS</code> gives the result column a name (an <strong>alias</strong>). The original table is unchanged.</p>
 <pre><code class="language-sql">SELECT name, salary * 12 AS yearly_salary FROM employees;
 </code></pre>
 <p>Output:</p>
@@ -147,8 +147,12 @@ FROM table;      -- where it lives
  Imran |        660000
  Sara  |        720000
 </code></pre>
-<h2>Joining text</h2>
-<p><code>||</code> joins text in PostgreSQL. MySQL uses <code>CONCAT()</code>. With <code>||</code>, a NULL part makes the whole result NULL (see Sara).</p>
+<h2>String concatenation</h2>
+<ul>
+<li>PostgreSQL: <code>||</code></li>
+<li>MySQL: <code>CONCAT()</code></li>
+</ul>
+<p>With <code>||</code>, if any part is NULL the whole result becomes NULL.</p>
 <pre><code class="language-sql">SELECT name || ' - ' || department AS label FROM employees;
 </code></pre>
 <p>Output:</p>
@@ -161,7 +165,7 @@ FROM table;      -- where it lives
  NULL
 </code></pre>
 <h2>Integer division trap</h2>
-<p>Dividing two integers drops the decimals.</p>
+<p>Dividing two integers truncates the decimal part.</p>
 <pre><code class="language-sql">SELECT 7 / 2 AS whole, 7 / 2.0 AS decimal_result;
 </code></pre>
 <p>Output:</p>
@@ -171,29 +175,37 @@ FROM table;      -- where it lives
 </code></pre>
 <h2>Quotes</h2>
 <ul>
-<li><code>'Pune'</code> single quotes: a text value.</li>
-<li><code>"Name"</code> double quotes: a column or table name (standard SQL and PostgreSQL).</li>
+<li>Single quotes <code>'Pune'</code> → string literal</li>
+<li>Double quotes <code>"Name"</code> → identifier (column/table name) in standard SQL and PostgreSQL</li>
 </ul>
-<h2>Why avoid SELECT * in applications?</h2>
-<p>It reads and sends more data than needed, can stop the database answering from an index alone, and your code can break when columns are added or reordered.</p>
+<h2>Why avoid SELECT * in application code?</h2>
+<ul>
+<li>Transfers more data than needed</li>
+<li>Can prevent the use of a covering index</li>
+<li>Breaks when columns are added, removed or reordered</li>
+</ul>
+<p><strong>Can SELECT run without FROM?</strong><br />
+Yes in PostgreSQL and MySQL: <code>SELECT 1 + 1;</code> or <code>SELECT NOW();</code></p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Dividing two integers drops the decimals in PostgreSQL.</p>
+<p>Integer division drops the decimals. Cast or use a decimal literal if you need the fractional part.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"SELECT is a question to the database: show me these columns from this table. It only reads."</p>
+<p>"SELECT is how I ask the database to show me specific columns (or calculations) from a table. It only reads; it never changes the stored data."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>Does an alias rename the column?</strong> No, only in that query's output.</p>
-<p><strong>Can SELECT run without FROM?</strong> Yes in PostgreSQL and MySQL: <code>SELECT 1 + 1;</code></p>
+<p><strong>Does an alias permanently rename the column?</strong><br />
+No. It only renames the column in that query's result set.</p>
+<p><strong>Why is SELECT * discouraged in production?</strong><br />
+Performance, index usage and fragility to schema changes.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>For a raise, multiply the column by a number and give the result an alias.</p>
+<p>To show a 10% raise: <code>salary * 1.10 AS new_salary</code>.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
