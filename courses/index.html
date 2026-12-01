@@ -80,6 +80,7 @@ main .chero h1{margin:0 0 8px;font-size:2rem}main .chero p{margin:0}
 main a.cc{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:16px;text-decoration:none;color:var(--fg);border:1px solid color-mix(in srgb,var(--c) 28%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg));transition:transform .15s,box-shadow .15s}
 main a.cc:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 22%,transparent)}
 main a.cc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.cc-top{justify-content:flex-start!important}
 .cc-top,.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .cc-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--bg);font-size:23px;box-shadow:0 1px 5px #0000001a}
 .cc-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:var(--bg)}
@@ -87,6 +88,10 @@ main a.cc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .cc-foot{font-size:12px;color:var(--muted);border-top:1px solid color-mix(in srgb,var(--c) 22%,transparent);padding-top:10px;margin-top:6px}
 .cc-go{color:var(--fg);font-weight:700;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){main a.cc{transition:none}main a.cc:hover{transform:none}}
+.cc-img{display:block;width:calc(100% + 36px);max-width:none;height:auto;margin:-18px -18px 4px;border-radius:15px 15px 0 0}
+main a.cc{overflow:hidden}
+.cc-icon svg{width:25px;height:25px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chero{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.chero>div{flex:1 1 240px}.chero>img{flex:0 1 280px;max-width:100%;height:auto;margin:0 auto}
 </style>
 </head>
 <body>
@@ -109,34 +114,42 @@ main a.cc:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 })();
 </script>
 <main>
-<div class="chero"><h1>Courses</h1><p>Free, practical notes and roadmaps for software developers. Start with a course that is ready, or preview what comes next.</p></div>
+<div class="chero"><div><h1>Courses</h1><p>Free, practical notes and roadmaps for software developers. Start with a course that is ready, or preview what comes next.</p></div><img src="/courses/img/hero.svg" alt="" width="384" height="216"></div>
 <p><a href="/playground/">▶ SQL playground</a> &nbsp; <a href="/interview/">🎯 Interview revision</a></p>
 <h2>Start learning</h2>
 <div class="cgrid"><a class="cc" style="--c:#2563eb" href="/sql/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🗄️</span><span class="cc-badge">Available</span></span>
+<img class="cc-img" src="/courses/img/sql.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Available</span></span>
 <strong>SQL</strong><span class="cc-text">Beginner to advanced SQL, with a practice database.</span>
 <span class="cc-foot"><span><span data-count="/sql/">19 lessons</span> · Practice</span><span class="cc-go">Start →</span></span></a><a class="cc" style="--c:#9333ea" href="/microservices/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🧩</span><span class="cc-badge">Available</span></span>
+<img class="cc-img" src="/courses/img/microservices.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Available</span></span>
 <strong>Microservices</strong><span class="cc-text">Microservices architecture with Java and Spring Boot.</span>
 <span class="cc-foot"><span data-count="/microservices/">6 lessons</span><span class="cc-go">Start →</span></span></a></div>
 <h2>Roadmaps · lessons coming soon</h2>
 <div class="cgrid"><a class="cc" style="--c:#ea580c" href="/java-spring-boot/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">☕</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/java-spring-boot.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>Java &amp; Spring Boot</strong><span class="cc-text">Core Java, Spring Boot, REST APIs, security and backend testing.</span>
 <span class="cc-foot"><span>19 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#0891b2" href="/system-design/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🏗️</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/system-design.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>System Design</strong><span class="cc-text">Scalable architecture, distributed systems, caching and reliability.</span>
 <span class="cc-foot"><span>17 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#db2777" href="/dsa/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🧠</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/dsa.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>Data Structures &amp; Algorithms</strong><span class="cc-text">Problem-solving patterns, data structures and coding interview practice.</span>
 <span class="cc-foot"><span>18 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#16a34a" href="/git-github/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🌿</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/git-github.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>Git &amp; GitHub</strong><span class="cc-text">Version control, collaboration, branching and GitHub Actions.</span>
 <span class="cc-foot"><span>16 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#0d9488" href="/devops-cloud/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">☁️</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/devops-cloud.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>DevOps &amp; Cloud</strong><span class="cc-text">Linux, Docker, CI/CD, cloud fundamentals and deployment.</span>
 <span class="cc-foot"><span>15 planned topics</span><span class="cc-go">Roadmap →</span></span></a><a class="cc" style="--c:#ca8a04" href="/agentic-ai/">
-<span class="cc-top"><span class="cc-icon" aria-hidden="true">🤖</span><span class="cc-badge">Coming soon</span></span>
+<img class="cc-img" src="/courses/img/agentic-ai.svg" alt="" width="600" height="220">
+<span class="cc-top"><span class="cc-badge">Coming soon</span></span>
 <strong>Agentic AI</strong><span class="cc-text">LLMs, RAG, tool calling, agents, MCP and multi-agent workflows.</span>
 <span class="cc-foot"><span>14 planned topics</span><span class="cc-go">Roadmap →</span></span></a></div>
 </main>
