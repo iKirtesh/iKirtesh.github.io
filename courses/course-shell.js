@@ -1,53 +1,21 @@
 (() => {
-  const micro = [
-    {title:"Start here",items:[["Overview","/microservices/"]]},
-    {title:"Fundamentals",items:[["Monolith vs microservices","/microservices/monolith-vs-microservices/"],["When to use microservices","/microservices/when-to-use/"],["Service boundaries","/microservices/service-boundaries/"]]},
-    {title:"Communication",items:[["REST between services","/microservices/rest-between-services/"],["Your first two services","/microservices/first-spring-boot-services/"],["Sync vs async communication","/microservices/sync-vs-async/"]]},
-    {title:"Coming next",items:[["Infrastructure","#"],["Data consistency","#"],["Resilience","#"],["Security","#"],["Observability","#"],["Testing & deployment","#"],["Interview prep","#"]]}
-  ];
-  const sql = [
-    {title:"Start here",items:[["Overview","/sql/"]]},
-    {title:"SQL fundamentals",items:[["Introduction","/sql/introduction/"],["SELECT","/sql/select/"],["WHERE and operators","/sql/where/"],["ORDER BY, LIMIT, DISTINCT","/sql/order-by/"],["NULL handling","/sql/null/"],["Data types","/sql/data-types/"]]},
-    {title:"Database design",items:[["Constraints and keys","/sql/constraints-and-keys/"],["Relationships & ER diagrams","/sql/relationships-er-diagrams/"],["Normalization","/sql/normalization/"]]},
-    {title:"Data changes",items:[["INSERT, UPDATE, DELETE","/sql/dml-insert-update-delete/"],["CREATE, ALTER, DROP","/sql/ddl-create-alter-drop/"]]},
-    {title:"Practice",items:[["SQL practice","/sql/practice/"]]}
-  ];
-  const path = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
-  const isMicro = path === "/microservices" || path.startsWith("/microservices/");
-  const isSql = path === "/sql" || path.startsWith("/sql/");
-  if (!isMicro && !isSql) return;
-  const groups = isMicro ? micro : sql;
-  const courseName = isMicro ? "Microservices" : "SQL";
-  document.body.classList.add("course-page");
-  const header = document.querySelector("body > header");
-  const main = document.querySelector("body > main");
-  if (!main) return;
-  const wrap = document.createElement("div"); wrap.className = "course-layout";
-  const sidebar = document.createElement("aside"); sidebar.className = "course-sidebar"; sidebar.id = "course-sidebar"; sidebar.setAttribute("aria-label", courseName + " topics");
-  const heading = document.createElement("a"); heading.className = "side-title"; heading.href = isMicro ? "/microservices/" : "/sql/"; heading.textContent = courseName + " course"; sidebar.append(heading);
-  const kicker = document.createElement("div"); kicker.className = "side-kicker"; kicker.textContent = "Topics and lessons"; sidebar.append(kicker);
-  groups.forEach(group => {
-    const section = document.createElement("section"); section.className = "side-group";
-    const title = document.createElement("div"); title.className = "side-kicker"; title.textContent = group.title; section.append(title);
-    const list = document.createElement("ul");
-    group.items.forEach(([label, href]) => {
-      const li = document.createElement("li"); const a = document.createElement("a");
-      a.className = "side-link"; a.href = href; a.textContent = label;
-      if (href.replace(/\/$/, "") === path) a.setAttribute("aria-current", "page");
-      if (href === "#") { a.style.opacity = ".45"; a.addEventListener("click", e => e.preventDefault()); }
-      li.append(a); list.append(li);
-    });
-    section.append(list); sidebar.append(section);
-  });
-  const toolbar = document.createElement("div"); toolbar.className = "course-toolbar";
-  const toggle = document.createElement("button"); toggle.className = "course-menu-toggle"; toggle.type = "button"; toggle.textContent = "☰  Topics"; toggle.setAttribute("aria-controls","course-sidebar"); toggle.setAttribute("aria-expanded","false"); toolbar.append(toggle);
-  const label = document.createElement("span"); label.textContent = courseName + " course"; label.style.cssText = "font-size:12px;color:var(--muted)"; toolbar.append(label);
-  const backdrop = document.createElement("div"); backdrop.className = "course-sidebar-backdrop"; backdrop.setAttribute("aria-hidden","true");
-  wrap.append(sidebar, main);
-  if (header) header.insertAdjacentElement("afterend", toolbar); else document.body.insertBefore(toolbar, document.body.firstChild);
-  toolbar.insertAdjacentElement("afterend", wrap); document.body.append(backdrop);
-  const close = () => { document.body.classList.remove("topics-open"); toggle.setAttribute("aria-expanded","false"); };
-  toggle.addEventListener("click", () => { const open = document.body.classList.toggle("topics-open"); toggle.setAttribute("aria-expanded",String(open)); });
-  backdrop.addEventListener("click", close); sidebar.addEventListener("click", e => { if (e.target.closest("a")) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+const courseData={"microservices":{"name":"Microservices","groups":[{"title":"Start here","items":[["Overview","/microservices/"]]},{"title":"Fundamentals","items":[["Monolith vs microservices","/microservices/monolith-vs-microservices/"],["When to use microservices","/microservices/when-to-use/"],["Service boundaries","/microservices/service-boundaries/"]]},{"title":"Communication","items":[["REST between services","/microservices/rest-between-services/"],["Your first two services","/microservices/first-spring-boot-services/"],["Sync vs async communication","/microservices/sync-vs-async/"]]},{"title":"Coming next","items":[["Infrastructure","#"],["Data consistency","#"],["Resilience","#"],["Security","#"],["Observability","#"],["Testing & deployment","#"],["Interview prep","#"]]}]},"sql":{"name":"SQL","groups":[{"title":"Start here","items":[["Overview","/sql/"]]},{"title":"SQL fundamentals","items":[["Introduction","/sql/introduction/"],["SELECT","/sql/select/"],["WHERE and operators","/sql/where/"],["ORDER BY, LIMIT, DISTINCT","/sql/order-by/"],["NULL handling","/sql/null/"],["Data types","/sql/data-types/"]]},{"title":"Database design","items":[["Constraints and keys","/sql/constraints-and-keys/"],["Relationships & ER diagrams","/sql/relationships-er-diagrams/"],["Normalization","/sql/normalization/"]]},{"title":"Data changes","items":[["INSERT, UPDATE, DELETE","/sql/dml-insert-update-delete/"],["CREATE, ALTER, DROP","/sql/ddl-create-alter-drop/"]]},{"title":"Practice","items":[["SQL practice","/sql/practice/"]]}]},"java-spring-boot":{"name":"Java & Spring Boot","groups":[{"title":"Start here","items":[["Course overview","/java-spring-boot/"]]},{"title":"Core Java","items":[["Java basics and syntax","#"],["OOP principles","#"],["Strings and arrays","#"],["Collections Framework","#"],["Generics and exceptions","#"],["Streams and lambda expressions","#"],["Multithreading and concurrency","#"]]},{"title":"Spring Framework","items":[["Dependency injection","#"],["Spring Boot project structure","#"],["Configuration and profiles","#"],["REST APIs and validation","#"],["Spring Data JPA and Hibernate","#"],["Spring Security and JWT","#"]]},{"title":"Production backend","items":[["JUnit and Mockito","#"],["Redis caching","#"],["Kafka messaging","#"],["Docker and deployment","#"],["Monitoring","#"],["Interview preparation","#"]]}]},"system-design":{"name":"System Design","groups":[{"title":"Start here","items":[["Course overview","/system-design/"]]},{"title":"Foundations","items":[["Requirements","#"],["Capacity estimation","#"],["Latency and availability","#"],["Monoliths and microservices","#"]]},{"title":"Building blocks","items":[["Load balancing","#"],["Caching","#"],["CDNs","#"],["Database scaling","#"],["Sharding","#"],["Queues and event-driven systems","#"],["API design and rate limiting","#"]]},{"title":"Distributed systems","items":[["Consistency and CAP","#"],["Saga transactions","#"],["Idempotency and retries","#"],["Resilience","#"],["Observability and security","#"],["Interview practice","#"]]}]},"dsa":{"name":"Data Structures & Algorithms","groups":[{"title":"Start here","items":[["Course overview","/dsa/"]]},{"title":"Foundations","items":[["Big O","#"],["Arrays and strings","#"],["Hash maps and sets","#"],["Two pointers","#"],["Sliding window","#"],["Prefix sums","#"]]},{"title":"Data structures","items":[["Linked lists","#"],["Stacks and queues","#"],["Binary search","#"],["Trees","#"],["Heaps","#"],["Graphs","#"]]},{"title":"Algorithms","items":[["Recursion and backtracking","#"],["Sorting","#"],["Greedy","#"],["Dynamic programming","#"],["BFS and DFS","#"],["Interview patterns","#"]]}]},"git-github":{"name":"Git & GitHub","groups":[{"title":"Start here","items":[["Course overview","/git-github/"]]},{"title":"Git fundamentals","items":[["Git basics","#"],["Configuration","#"],["Repositories and commits","#"],["Status, diff and log","#"],["Branches and merging","#"]]},{"title":"Collaboration","items":[["Remote repositories","#"],["Push, pull and fetch","#"],["Pull requests","#"],["Merge conflicts","#"],["Rebase and cherry-pick","#"],["Tags and releases","#"]]},{"title":"Automation","items":[["GitHub Actions","#"],["CI workflows","#"],["Branch protection","#"],["Release automation","#"],["Team workflows","#"]]}]},"devops-cloud":{"name":"DevOps & Cloud","groups":[{"title":"Start here","items":[["Course overview","/devops-cloud/"]]},{"title":"Foundations","items":[["Linux and shell","#"],["Networking","#"],["Processes and permissions","#"],["Environment variables and secrets","#"]]},{"title":"Containers and CI/CD","items":[["Docker images and containers","#"],["Docker Compose","#"],["Build pipelines","#"],["GitHub Actions","#"],["Container registries","#"]]},{"title":"Cloud and operations","items":[["Cloud fundamentals","#"],["Backend deployment","#"],["Kubernetes concepts","#"],["Logs and monitoring","#"],["Infrastructure as code","#"],["Security and reliability","#"]]}]},"agentic-ai":{"name":"Agentic AI","groups":[{"title":"Start here","items":[["Course overview","/agentic-ai/"]]},{"title":"LLM foundations","items":[["LLM applications","#"],["Prompting and structured output","#"],["Embeddings and vector search","#"],["RAG","#"]]},{"title":"Building agents","items":[["Tool calling","#"],["Agent loops and state","#"],["Memory and context","#"],["LangChain and LangGraph","#"],["Model Context Protocol","#"]]},{"title":"Reliable AI systems","items":[["Multi-agent workflows","#"],["Guardrails and human approval","#"],["Evaluation and tracing","#"],["Prompt injection security","#"],["Deployment","#"]]}]}};
+const path=location.pathname.replace(/index\.html$/,"").replace(/\/$/,"")||"/";
+const slug=path.split("/")[1],config=courseData[slug];if(!config)return;
+document.body.classList.add("course-page");
+const header=document.querySelector("body > header"),main=document.querySelector("body > main");if(!main)return;
+const wrap=document.createElement("div");wrap.className="course-layout";
+const sidebar=document.createElement("aside");sidebar.className="course-sidebar";sidebar.id="course-sidebar";sidebar.setAttribute("aria-label",config.name+" topics");
+const heading=document.createElement("a");heading.className="side-title";heading.href="/"+slug+"/";heading.textContent=config.name+" course";sidebar.append(heading);
+const kicker=document.createElement("div");kicker.className="side-kicker";kicker.textContent="Topics and lessons";sidebar.append(kicker);
+config.groups.forEach(group=>{const section=document.createElement("section");section.className="side-group";const title=document.createElement("div");title.className="side-kicker";title.textContent=group.title;section.append(title);const list=document.createElement("ul");
+group.items.forEach(([label,href])=>{const li=document.createElement("li"),a=document.createElement("a");a.className="side-link";a.href=href;a.textContent=label;if(href.replace(/\/$/,"")===path)a.setAttribute("aria-current","page");if(href==="#"){a.style.opacity=".45";a.title="Lesson coming soon";a.addEventListener("click",e=>e.preventDefault())}li.append(a);list.append(li)});section.append(list);sidebar.append(section)});
+const toolbar=document.createElement("div");toolbar.className="course-toolbar";const toggle=document.createElement("button");toggle.className="course-menu-toggle";toggle.type="button";toggle.textContent="☰  Topics";toggle.setAttribute("aria-controls","course-sidebar");toggle.setAttribute("aria-expanded","false");toolbar.append(toggle);
+const label=document.createElement("span");label.textContent=config.name+" course";label.style.cssText="font-size:12px;color:var(--muted)";toolbar.append(label);
+const backdrop=document.createElement("div");backdrop.className="course-sidebar-backdrop";backdrop.setAttribute("aria-hidden","true");wrap.append(sidebar,main);
+if(header)header.insertAdjacentElement("afterend",toolbar);else document.body.insertBefore(toolbar,document.body.firstChild);
+toolbar.insertAdjacentElement("afterend",wrap);document.body.append(backdrop);
+const close=()=>{document.body.classList.remove("topics-open");toggle.setAttribute("aria-expanded","false")};
+toggle.addEventListener("click",()=>{const open=document.body.classList.toggle("topics-open");toggle.setAttribute("aria-expanded",String(open))});
+backdrop.addEventListener("click",close);sidebar.addEventListener("click",e=>{if(e.target.closest("a"))close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 })();
