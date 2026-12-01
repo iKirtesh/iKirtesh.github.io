@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
-<title>Data types | SQL course — Kirtesh Admute</title>
-<meta name="description" content="SQL lesson: Data types, with examples and interview questions.">
+<title>Data Types | SQL course — Kirtesh Admute</title>
+<meta name="description" content="SQL lesson: Data Types, with examples and interview questions.">
 <link rel="canonical" href="https://ikirtesh.github.io/sql/data-types/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Data types | SQL course">
-<meta property="og:description" content="SQL lesson: Data types, with examples and interview questions.">
+<meta property="og:title" content="Data Types | SQL course">
+<meta property="og:description" content="SQL lesson: Data Types, with examples and interview questions.">
 <meta property="og:url" content="https://ikirtesh.github.io/sql/data-types/">
 <meta property="og:image" content="https://ikirtesh.github.io/og.png">
 <style>
@@ -95,16 +95,16 @@ header a{white-space:nowrap}header{gap:18px}
 </script>
 <main>
 <p><a href="/sql/">SQL course</a> · Lesson 7 of 20</p>
-<h1>Data types</h1>
+<h1>Data Types</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>The type decides what a column can hold and how it behaves.</p>
+<p>The data type decides what a column can store, how much space it uses, and which operations are valid.</p>
 </div>
-<h2>Why they matter</h2>
-<p>Every column has a type. It decides what can be stored, how much space it uses and which operations work. A wrong type causes bad data and slow queries.</p>
+<h2>Why data types matter</h2>
+<p>Every column has a type. Choosing the wrong type leads to bad data, unexpected behaviour, or poor performance.</p>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Pick the type that matches the meaning, not just the look of the value.</p>
+<p>Choose the type that matches the meaning of the data, not just how it looks.</p>
 </div>
 <h2>Common types (PostgreSQL)</h2>
 <div class="tw"><table>
@@ -112,62 +112,83 @@ header a{white-space:nowrap}header{gap:18px}
 <tr>
 <th>Type</th>
 <th>Use for</th>
+<th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>INTEGER, BIGINT</td>
-<td>whole numbers; BIGINT for very large counts and IDs</td>
+<td><code>INTEGER</code> / <code>BIGINT</code></td>
+<td>Whole numbers</td>
+<td>Use BIGINT for large IDs or counts</td>
 </tr>
 <tr>
-<td>NUMERIC(p,s)</td>
-<td>exact decimals such as money; p total digits, s after the point</td>
+<td><code>NUMERIC(p,s)</code></td>
+<td>Exact decimals (money)</td>
+<td>p = total digits, s = digits after decimal</td>
 </tr>
 <tr>
-<td>REAL, DOUBLE PRECISION</td>
-<td>approximate decimals for measurements</td>
+<td><code>REAL</code> / <code>DOUBLE PRECISION</code></td>
+<td>Approximate decimals</td>
+<td>Measurements; never money</td>
 </tr>
 <tr>
-<td>CHAR(n)</td>
-<td>fixed length, padded with spaces</td>
+<td><code>CHAR(n)</code></td>
+<td>Fixed-length text</td>
+<td>Padded with spaces</td>
 </tr>
 <tr>
-<td>VARCHAR(n)</td>
-<td>text up to n characters</td>
+<td><code>VARCHAR(n)</code></td>
+<td>Variable-length text</td>
+<td>Up to n characters</td>
 </tr>
 <tr>
-<td>TEXT</td>
-<td>text with no declared limit</td>
+<td><code>TEXT</code></td>
+<td>Unlimited text</td>
+<td>No declared length limit</td>
 </tr>
 <tr>
-<td>BOOLEAN</td>
-<td>true or false</td>
+<td><code>BOOLEAN</code></td>
+<td>True / false</td>
+<td></td>
 </tr>
 <tr>
-<td>DATE, TIME, TIMESTAMP</td>
-<td>date, time of day, both</td>
+<td><code>DATE</code></td>
+<td>Date only</td>
+<td></td>
 </tr>
 <tr>
-<td>TIMESTAMPTZ</td>
-<td>a moment in time, shown in the session's time zone</td>
+<td><code>TIME</code></td>
+<td>Time of day</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TIMESTAMP</code></td>
+<td>Date + time</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TIMESTAMPTZ</code></td>
+<td>Timestamp with time zone</td>
+<td>Preferred for most applications</td>
 </tr>
 </tbody>
 </table></div>
-<p>MySQL and others differ in some names and limits.</p>
+<p>MySQL and SQL Server have similar but not identical names and limits.</p>
 <h2>Never use floating point for money</h2>
 <pre><code class="language-sql">SELECT 0.1::float8 + 0.2::float8 AS float_sum,
        0.1::numeric + 0.2::numeric AS numeric_sum;
 </code></pre>
-<p>Result:</p>
+<p>Output:</p>
 <pre><code class="language-text">      float_sum      | numeric_sum 
 ---------------------+-------------
  0.30000000000000004 |         0.3
 </code></pre>
-<p>Floating point stores values in binary, so some decimals are only approximate.</p>
-<h2>Converting types</h2>
-<pre><code class="language-sql">SELECT CAST('42' AS INTEGER) + 1 AS a, '2026-01-15'::date + 10 AS b;
+<p>Floating-point types store values in binary, so many decimals are only approximate.</p>
+<h2>Type conversion</h2>
+<pre><code class="language-sql">SELECT CAST('42' AS INTEGER) + 1 AS a,
+       '2026-01-15'::date + 10 AS b;
 </code></pre>
-<p>Result:</p>
+<p>Output:</p>
 <pre><code class="language-text"> a  |     b      
 ----+------------
  43 | 2026-01-25
@@ -175,29 +196,33 @@ header a{white-space:nowrap}header{gap:18px}
 <p><code>CAST</code> is standard SQL; <code>::</code> is PostgreSQL shorthand.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Never store money in floating point types.</p>
+<p>Never store money or any value that must be exact in a floating-point type.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"A data type is a promise about what a column holds, so the database can reject wrong values."</p>
+<p>"A data type is a promise about what a column holds. The database uses that promise to reject invalid values and to choose efficient storage."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>CHAR vs VARCHAR?</strong> CHAR is padded to a fixed length; VARCHAR stores only what you give, up to the limit.</p>
-<p><strong>How would you store a phone number?</strong> As text. You never add phone numbers, and leading zeros or <code>+</code> must be kept.</p>
+<p><strong>CHAR vs VARCHAR?</strong><br />
+<code>CHAR(n)</code> is fixed length and pads with spaces. <code>VARCHAR(n)</code> stores only the characters you supply (up to the limit).</p>
+<p><strong>How would you store a phone number or a postal code?</strong><br />
+As text (<code>VARCHAR</code> or <code>TEXT</code>). You never perform arithmetic on them, and leading zeros or <code>+</code> must be preserved.</p>
+<p><strong>Why not use FLOAT for money?</strong><br />
+Floating-point arithmetic is approximate. Use <code>NUMERIC</code> / <code>DECIMAL</code> for exact decimal values.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Ask whether you will calculate with the value. If not, text may be right.</p>
+<p>Ask: will I calculate with this value? If not, a text type is often safer.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
-<p>Choose types for: product price, birth date, is_active, order created time.</p>
+<p>Choose appropriate types for: product price, birth date, is_active flag, order creation timestamp.</p>
 <details>
 <p><summary>Answers</summary></p>
-<p>NUMERIC(10,2), DATE, BOOLEAN, TIMESTAMPTZ.</p>
+<p><code>NUMERIC(10,2)</code>, <code>DATE</code>, <code>BOOLEAN</code>, <code>TIMESTAMPTZ</code>.</p>
 </details>
 </div>
 <div class="pager"><a href="/sql/interview-checklist/">← Interview Checklist (Basics)</a><a href="/sql/ddl-create-alter-drop/">CREATE, ALTER, DROP →</a></div>
