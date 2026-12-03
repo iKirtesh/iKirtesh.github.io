@@ -45,4 +45,4 @@ results.addEventListener("keydown",e=>{const links=[...results.querySelectorAll(
 document.addEventListener("click",e=>{if(!searchWrap.contains(e.target)){results.hidden=true;search.setAttribute("aria-expanded","false")}});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"||(e.key==="/"&&!document.activeElement.matches("input,textarea,select,[contenteditable=true]"))){e.preventDefault();search.focus()}if(e.key==="Escape")close(true)});
 })();
-;(()=>{const f=document.createElement("script");f.src="/courses/features.js?v=7";document.body.append(f)})();
+;(()=>{const f=document.createElement("script");f.src="/courses/features.js?v=8";document.body.append(f)})();
