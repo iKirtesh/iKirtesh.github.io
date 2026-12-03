@@ -1,6 +1,6 @@
-// Loads lesson notes live from github.com/iKirtesh/SQL
+// Loads lesson notes from public course assets
 (async () => {
-  const RAW = 'https://raw.githubusercontent.com/iKirtesh/SQL/main/';
+  const RAW = '/sql/content/';
   const lessons = [
     ['introduction', 'Introduction to SQL', '01-basics/01-setup-and-intro/notes.md'],
     ['select', 'SELECT', '01-basics/02-select/notes.md'],
@@ -31,6 +31,6 @@
       el.insertAdjacentHTML('beforeend', '<div class="pager">' + prev + next + '</div>');
     }
   } catch (e) {
-    el.innerHTML = '<p>Could not load this page. <a href="https://github.com/iKirtesh/SQL/blob/main/' + path + '">Read it on GitHub</a>.</p>';
+    el.innerHTML = '<p>Could not load this page. <a href="' + RAW + path + '">Read the original notes</a>.</p>';
   }
 })();
