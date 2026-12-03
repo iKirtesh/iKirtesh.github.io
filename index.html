@@ -66,9 +66,11 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
 <link rel="canonical" href="https://ikirtesh.github.io/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kirtesh Admute", "url": "https://ikirtesh.github.io/", "jobTitle": "Full-Stack Developer", "address": {"@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN"}, "sameAs": ["https://github.com/iKirtesh", "https://linkedin.com/in/ikirtesh", "https://instagram.com/ikirtesh"]}</script>
-<style id="refresh">@media(min-width:800px){main,header{max-width:760px}#projects ul,#courses ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#projects li,#courses li{border-top:0!important;margin-top:20px!important;padding-top:0!important}}</style>
+<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/home.css?v=1">
 </head>
-<body>
+<body class="home">
+<a class="skip-link" href="#main-content">Skip to content</a>
 <header><a href="/">Kirtesh</a><a href="#projects">Projects</a><a href="/courses/">Courses</a><a href="#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
 <script>
 (() => {
@@ -88,23 +90,28 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
 })();
 </script>
 
-<main>
-  <img class="avatar" src="https://github.com/iKirtesh.png?size=200" alt="Kirtesh Admute" width="88" height="88" onerror="this.onerror=null;this.src='/favicon.svg'">
-  <h1>I build software, end to end</h1>
-  <p>I'm Kirtesh Admute, a full-stack developer in Pune, India. I work with Java and Spring Boot on the backend, React and Next.js for the web, React Native for mobile and Tauri for desktop.</p>
-  <nav><a href="mailto:kirteshadmute@gmail.com">Email me</a><a href="https://github.com/iKirtesh">GitHub</a><a href="https://linkedin.com/in/ikirtesh">LinkedIn</a><a href="/connect/">All links</a></nav>
+<main id="main-content" tabindex="-1">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Full-stack developer · Pune, India</p>
+      <h1>I build software,<br> end to end.</h1>
+      <p>I'm Kirtesh Admute. I work with Java and Spring Boot on the backend, React and Next.js for the web, React Native for mobile and Tauri for desktop.</p>
+      <nav class="hero-actions" aria-label="Get started"><a class="button primary" href="mailto:kirteshadmute@gmail.com">Get in touch ↗</a><a class="button" href="/courses/">Explore courses →</a></nav>
+      <nav class="social" aria-label="Social links"><a href="https://github.com/iKirtesh">GitHub</a><a href="https://linkedin.com/in/ikirtesh">LinkedIn</a><a href="/connect/">All links</a></nav>
+    </div>
+    <img class="avatar" src="https://github.com/iKirtesh.png?size=200" alt="Kirtesh Admute" width="144" height="144" onerror="this.onerror=null;this.src='/favicon.svg'">
+  </div>
 
   <section id="projects">
-  <h2>Selected projects</h2>
-  <ul>
-    <li><a href="https://github.com/iKirtesh/ShopVerse-Backend">ShopVerse</a><p>Event-driven e-commerce platform with 11 microservices.</p><p><a class="go" href="/shopverse/">Case study</a> &nbsp; <a class="go" href="https://shopverse-docs.vercel.app">Docs</a></p></li>
-    <li><a href="https://github.com/iKirtesh/CaptionSoft">CaptionSoft</a><p>Upload a video and generate captions in different styles.</p></li>
-    <li><a href="https://github.com/iKirtesh/OnePlay">OnePlay</a><p>Media player for desktop and mobile, with desktop playback powered by mpv and FFmpeg.</p></li>
-    <li><a href="https://github.com/iKirtesh/RAG-Engine">RAG Engine</a><p>Ask questions about your documents, using Flask, LangChain and Gemini.</p></li>
+  <div class="section-head"><div><p class="section-kicker">01 / Work</p><h2>Selected projects</h2></div><a class="go" href="https://github.com/iKirtesh?tab=repositories">All projects</a></div>
+  <ul class="project-grid">
+    <li><span class="project-no">PROJECT 01</span><a href="https://github.com/iKirtesh/ShopVerse-Backend">ShopVerse</a><p>Event-driven e-commerce platform with 11 microservices.</p><p class="project-links"><a class="go" href="/shopverse/">Case study</a> <a class="go" href="https://shopverse-docs.vercel.app">Docs</a></p></li>
+    <li><span class="project-no">PROJECT 02</span><a href="https://github.com/iKirtesh/CaptionSoft">CaptionSoft</a><p>Upload a video and generate captions in different styles.</p></li>
+    <li><span class="project-no">PROJECT 03</span><a href="https://github.com/iKirtesh/OnePlay">OnePlay</a><p>Media player for desktop and mobile, with desktop playback powered by mpv and FFmpeg.</p></li>
+    <li><span class="project-no">PROJECT 04</span><a href="https://github.com/iKirtesh/RAG-Engine">RAG Engine</a><p>Ask questions about your documents, using Flask, LangChain and Gemini.</p></li>
   </ul>
-  <p style="margin-top:18px"><a class="go" href="https://github.com/iKirtesh?tab=repositories">All projects on GitHub</a></p>
   </section>
-  <section>
+  <section id="indiefounder">
   <h2 class="brand"><img src="/indiefounder.svg" alt="" width="28" height="28">IndieFounder.me</h2>
   <ul class="two">
     <li><a href="https://indiefounder.me/products/"><span data-count="products">51</span> products</a></li>
@@ -115,27 +122,27 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
   <p style="margin-top:14px"><a class="go" href="https://indiefounder.me/">Try it out</a></p>
   </section>
   <section id="about">
-  <h2>Services</h2>
-  <ul>
+  <div class="section-head"><div><p class="section-kicker">02 / Expertise</p><h2>Services</h2></div></div>
+  <ul class="service-grid">
     <li><strong>Business websites</strong><p>Fast, mobile-friendly sites for your business.</p></li>
     <li><strong>Web, mobile and desktop apps</strong><p>Applications built with React, Next.js, React Native or Tauri.</p></li>
     <li><strong>APIs and backends</strong><p>APIs and services with Java, Spring Boot or Node.js.</p></li>
   </ul>
   </section>
   <section id="courses">
-  <h2>Courses</h2><ul>
-    <li><a href="/sql/">SQL</a><p>Beginner to advanced, with practice questions.</p></li>
-    <li><a href="/microservices/">Microservices</a><p>With Java and Spring Boot, starting from the basics.</p></li>
-    <li><a href="/java-spring-boot/">Java & Spring Boot</a><p>Core Java, Spring Boot, REST APIs, security and backend testing.</p></li>
-    <li><a href="/system-design/">System Design</a><p>Scalable architecture, distributed systems, caching and reliability.</p></li>
-    <li><a href="/dsa/">Data Structures & Algorithms</a><p>Problem-solving patterns, data structures and coding interview practice.</p></li>
-    <li><a href="/git-github/">Git & GitHub</a><p>Version control, collaboration, branching and GitHub Actions.</p></li>
-    <li><a href="/devops-cloud/">DevOps & Cloud</a><p>Linux, Docker, CI/CD, cloud fundamentals and deployment.</p></li>
-    <li><a href="/agentic-ai/">Agentic AI</a><p>LLMs, RAG, tool calling, agents, MCP and multi-agent workflows.</p></li>
-  </ul><p style="margin-top:18px"><a class="go" href="/courses/">All courses</a></p></section>
+  <div class="section-head"><div><p class="section-kicker">03 / Learn</p><h2>Developer courses</h2></div><a href="/courses/">Browse all courses →</a></div><ul class="course-grid">
+    <li><span class="course-status available">Available</span><a href="/sql/">SQL</a><p>Beginner to advanced, with practice questions.</p></li>
+    <li><span class="course-status available">Available</span><a href="/microservices/">Microservices</a><p>With Java and Spring Boot, starting from the basics.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/java-spring-boot/">Java & Spring Boot</a><p>Core Java, Spring Boot, REST APIs, security and backend testing.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/system-design/">System Design</a><p>Scalable architecture, distributed systems, caching and reliability.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/dsa/">Data Structures & Algorithms</a><p>Problem-solving patterns, data structures and coding interview practice.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/git-github/">Git & GitHub</a><p>Version control, collaboration, branching and GitHub Actions.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/devops-cloud/">DevOps & Cloud</a><p>Linux, Docker, CI/CD, cloud fundamentals and deployment.</p></li>
+    <li><span class="course-status">Roadmap</span><a href="/agentic-ai/">Agentic AI</a><p>LLMs, RAG, tool calling, agents, MCP and multi-agent workflows.</p></li>
+  </ul></section>
   <section id="skills">
-  <h2>Skills</h2>
-  <ul>
+  <div class="section-head"><div><p class="section-kicker">04 / Toolkit</p><h2>Skills</h2></div></div>
+  <ul class="skill-grid">
     <li><strong>Languages</strong><p>Java, TypeScript, Python</p></li>
     <li><strong>Backend</strong><p>Spring Boot, Spring Cloud, Node.js, Express, Flask</p></li>
     <li><strong>Frontend</strong><p>React, Next.js, Tailwind CSS</p></li>
@@ -146,10 +153,10 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
   </ul>
   </section>
   <section id="contact">
-  <h2>Freelance</h2>
-  <p>I take on freelance work. <a class="go" href="mailto:kirteshadmute@gmail.com">Email me</a></p>
+  <div><h2>Have a project in mind?</h2><p>I take on freelance work.</p></div><a class="button primary" href="mailto:kirteshadmute@gmail.com">Email me ↗</a>
   </section>
 </main>
+<footer class="site-footer"><span>Kirtesh Admute · Full-stack developer</span><a href="/connect/">Connect →</a></footer>
 <script>
 fetch('https://indiefounder.me/counts.json', {cache: 'no-cache'})
   .then(r => r.ok ? r.json() : Promise.reject())
