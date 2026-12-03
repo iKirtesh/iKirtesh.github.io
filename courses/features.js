@@ -7,16 +7,20 @@ const main=document.querySelector("main"); if(!main)return;
 if (document.body.dataset.view === "lesson") {
   const highlightText = (element, tone) => {
     if (!element || !element.textContent.trim() || element.querySelector("mark") ||
-        element.closest("mark, pre, details, nav, .pager")) return;
+        element.closest("mark, pre, details, nav, .pager") ||
+        element.querySelector("pre, details, ul, ol, p, div, table, h2, h3")) return;
     const marker = document.createElement("mark");
     marker.className = "study-highlight highlight-" + tone;
     while (element.firstChild) marker.append(element.firstChild);
     element.append(marker);
   };
-  const firstText = box => box.querySelector(":scope > p:not(.co-title), :scope > blockquote > p, :scope > ul > li");
+  const firstText = box => box.querySelector(":scope > p:not(.co-title), :scope > blockquote > p, :scope > ul > li, :scope > ol > li");
   const types = [
     [".co-learn", "mint"],
-    [".co-tip, .co-hint, .co-explain", "blue"],
+    [".co-tip", "yellow"],
+    [".co-hint", "rose"],
+    [".co-explain", "teal"],
+    [".co-practice", "periwinkle"],
     [".co-alert", "peach"]
   ];
   for (const [selector, tone] of types) {
