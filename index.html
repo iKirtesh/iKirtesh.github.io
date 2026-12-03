@@ -51,7 +51,7 @@ section>nav{margin-top:20px}
 body{padding:0 16px}
 header,main>:not(section):not(.avatar){padding-left:4px;padding-right:4px}
 .avatar{margin-left:4px}
-.name{font-size:1.15rem;font-weight:700;margin:0 0 4px;padding-left:4px}
+.who{display:flex;align-items:center;gap:16px}.who .avatar{margin:16px 0}.name{font-size:1.25rem;font-weight:700;margin:0;padding:0}
 section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -92,8 +92,10 @@ section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padd
 </script>
 
 <main id="main-content" tabindex="-1">
+  <div class="who">
   <img class="avatar" src="https://github.com/iKirtesh.png?size=200" alt="Kirtesh Admute" width="88" height="88" onerror="this.onerror=null;this.src='/favicon.svg'">
   <p class="name">Kirtesh Admute</p>
+  </div>
   <h1>I build software, end to end</h1>
   <p>I'm Kirtesh Admute, a full-stack developer in Pune, India. I work with Java and Spring Boot on the backend, React and Next.js for the web, React Native for mobile and Tauri for desktop.</p>
   <nav><a href="mailto:kirteshadmute@gmail.com">Email me</a><a href="https://github.com/iKirtesh">GitHub</a><a href="https://linkedin.com/in/ikirtesh">LinkedIn</a><a href="/connect/">All links</a></nav>
