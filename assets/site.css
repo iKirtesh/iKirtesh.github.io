@@ -137,3 +137,41 @@ main a.cc:hover {border-color: var(--accent);}
  body.topics-open .course-sidebar {visibility:visible;}
 }
 main[tabindex="-1"]:focus {outline:none;}
+
+/* Pastel study markers: meaningful emphasis, not full-width callout fills. */
+:root {
+  --marker-mint: #b4ead0;
+  --marker-blue: #b8ddf1;
+  --marker-lilac: #dfc9ec;
+  --marker-peach: #f7c5b9;
+}
+:root[data-theme="dark"] {
+  --marker-mint: #285444;
+  --marker-blue: #294c65;
+  --marker-lilac: #514063;
+  --marker-peach: #633e39;
+}
+.study-highlight {
+  --marker-color: var(--marker-blue);
+  color: var(--fg);
+  background: transparent;
+  background-image: linear-gradient(178deg, transparent 10%, var(--marker-color) 11%, var(--marker-color) 88%, transparent 89%);
+  padding: 0 .12em;
+  margin-inline: -.04em;
+  border-radius: .14em .2em .12em .18em / .2em .12em .18em .1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  font: inherit;
+}
+.study-highlight.highlight-mint {--marker-color: var(--marker-mint);}
+.study-highlight.highlight-blue {--marker-color: var(--marker-blue);}
+.study-highlight.highlight-lilac {--marker-color: var(--marker-lilac);}
+.study-highlight.highlight-peach {--marker-color: var(--marker-peach);}
+.study-highlight code {color: inherit; background: transparent;}
+.co .study-highlight {line-height: 1.8;}
+@media (forced-colors: active) {
+  .study-highlight {background: Highlight; color: HighlightText;}
+}
+@media print {
+  .study-highlight {-webkit-print-color-adjust: exact; print-color-adjust: exact;}
+}
