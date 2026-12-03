@@ -72,7 +72,7 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=6">
+<link rel="stylesheet" href="/courses/course-shell.css?v=8">
 <style id="courses-design">
 .chero h1{margin:0 0 8px}.chero p{margin:0}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px;margin-top:4px}
@@ -137,7 +137,7 @@ main a.cc:hover{border-color:var(--muted)}main a.cc:focus-visible{outline:2px so
 <strong>Agentic AI</strong><span class="cc-text">LLMs, RAG, tool calling, agents, MCP and multi-agent workflows.</span>
 <span class="cc-foot"><span>14 planned topics</span><span class="cc-go">Roadmap →</span></span></a></div>
 </main>
-<script src="/courses/course-shell.js?v=6" defer></script>
+<script src="/courses/course-shell.js?v=8" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 <script>document.querySelectorAll("[data-count]").forEach(async el=>{try{const c=el.dataset.count,d=new DOMParser().parseFromString(await (await fetch(c)).text(),"text/html");const n=new Set([...d.querySelectorAll("main section a")].map(a=>a.getAttribute("href")).filter(h=>h.startsWith(c)&&h.endsWith("/")&&!h.includes("practice"))).size;if(n)el.textContent=n+" lessons"}catch(e){}});</script>
 </body>

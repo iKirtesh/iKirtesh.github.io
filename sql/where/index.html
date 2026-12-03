@@ -72,7 +72,7 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=10">
+<link rel="stylesheet" href="/courses/course-shell.css?v=8">
 </head>
 <body>
 <header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a><a href="/#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
@@ -94,20 +94,20 @@ header a{white-space:nowrap}header{gap:18px}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 3 of 59</p>
+<p><a href="/sql/">SQL course</a> · Lesson 3 of 19</p>
 <h1>WHERE and operators</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>WHERE keeps only the rows for which the condition evaluates to TRUE.</p>
+<p>WHERE keeps only rows whose condition is true.</p>
 </div>
 <h2>How WHERE works</h2>
-<p>The engine evaluates the condition for <strong>every row</strong>. Only rows that produce TRUE are returned. (Remember three-valued logic: TRUE / FALSE / UNKNOWN.)</p>
+<p><code>WHERE</code> filters rows. The database checks the condition for <strong>each row</strong> and keeps the row only if the result is <strong>true</strong>.</p>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Always use parentheses when mixing <code>AND</code> and <code>OR</code>.</p>
+<p>Use brackets whenever you mix <code>AND</code> and <code>OR</code>.</p>
 </div>
-<h2>Comparison operators</h2>
-<p><code>=</code>  <code>&lt;&gt;</code> (or <code>!=</code>)  <code>&gt;</code>  <code>&lt;</code>  <code>&gt;=</code>  <code>&lt;=</code></p>
+<h2>Comparison</h2>
+<p><code>=</code> <code>&lt;&gt;</code> (not equal) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary &gt; 55000;
 </code></pre>
 <p>Output:</p>
@@ -117,13 +117,14 @@ header a{white-space:nowrap}header{gap:18px}
  Neha |  90000
  Sara |  60000
 </code></pre>
-<h2>Logical operators</h2>
+<p>55000 itself is excluded; use <code>&gt;=</code> to include it.</p>
+<h2>AND, OR, NOT</h2>
 <ul>
-<li><code>AND</code> — both conditions must be true</li>
-<li><code>OR</code> — at least one must be true</li>
-<li><code>NOT</code> — reverses a condition</li>
+<li><code>AND</code>: both must be true.</li>
+<li><code>OR</code>: at least one.</li>
+<li><code>NOT</code>: reverses a condition.</li>
 </ul>
-<p><strong>Precedence</strong>: <code>AND</code> is evaluated before <code>OR</code>. The two queries below look similar but return different results:</p>
+<p><strong>AND is evaluated before OR.</strong> These two look similar but differ:</p>
 <pre><code class="language-sql">SELECT name, city, salary FROM employees
 WHERE city = 'Delhi' OR city = 'Pune' AND salary &gt; 65000;
 </code></pre>
@@ -143,9 +144,9 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Asha | Pune |  70000
  Neha | Pune |  90000
 </code></pre>
-<p>Always add parentheses when mixing operators.</p>
+<p>The first means "anyone in Delhi, or Pune people above 65000", so Imran appears. Always use brackets when mixing.</p>
 <h2>IN</h2>
-<p>Shorthand for a series of <code>OR</code>s.</p>
+<p>A short form for many ORs.</p>
 <pre><code class="language-sql">SELECT name, city FROM employees WHERE city IN ('Mumbai', 'Delhi');
 </code></pre>
 <p>Output:</p>
@@ -155,7 +156,7 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Imran | Delhi
 </code></pre>
 <h2>BETWEEN</h2>
-<p><strong>Inclusive</strong> on both ends.</p>
+<p>Includes <strong>both</strong> ends.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary BETWEEN 45000 AND 60000;
 </code></pre>
 <p>Output:</p>
@@ -167,8 +168,8 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </code></pre>
 <h2>LIKE (pattern matching)</h2>
 <ul>
-<li><code>%</code> — any sequence of characters (including empty)</li>
-<li><code>_</code> — exactly one character</li>
+<li><code>%</code> any number of characters, including none</li>
+<li><code>_</code> exactly one character</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -188,11 +189,11 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </tr>
 <tr>
 <td><code>'%ra%'</code></td>
-<td>contains "ra"</td>
+<td>contains ra</td>
 </tr>
 <tr>
 <td><code>'_a%'</code></td>
-<td>second character is a</td>
+<td>second letter is a</td>
 </tr>
 </tbody>
 </table></div>
@@ -204,41 +205,35 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Ravi
  Sara
 </code></pre>
-<ul>
-<li>PostgreSQL: <code>LIKE</code> is case-sensitive (<code>ILIKE</code> for case-insensitive)</li>
-<li>MySQL: usually case-insensitive by default</li>
-<li>A leading <code>%</code> often prevents a normal index from being used</li>
-</ul>
+<p>LIKE is case-sensitive in PostgreSQL (use <code>ILIKE</code> to ignore case). MySQL is usually case-insensitive by default. A leading <code>%</code> usually stops a normal index being used, so it can be slow.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>BETWEEN</code> includes both endpoints. <code>NOT BETWEEN</code> excludes them.</p>
+<p><code>BETWEEN</code> includes both ends.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"WHERE is a filter. The database tests the condition on every row and only keeps the ones where the condition is true."</p>
+<p>"WHERE is a filter. Each row is tested, and only rows where the condition is true come out."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>WHERE vs HAVING?</strong><br />
-<code>WHERE</code> filters rows <strong>before</strong> grouping. <code>HAVING</code> filters groups <strong>after</strong> <code>GROUP BY</code> (and can use aggregate functions).</p>
-<p><strong>Can WHERE be used with UPDATE and DELETE?</strong><br />
-Yes. Forgetting the <code>WHERE</code> clause affects every row in the table.</p>
+<p><strong>WHERE vs HAVING?</strong> WHERE filters rows before grouping; HAVING filters groups after GROUP BY.</p>
+<p><strong>Can WHERE be used with UPDATE and DELETE?</strong> Yes, and forgetting it affects every row.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>To match names ending with "a" write <code>name LIKE '%a'</code>.</p>
+<p>For 'ends with', put <code>%</code> before the letter.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>Employees in Pune earning more than 65000.</li>
-<li>Names ending with the letter <code>a</code>.</li>
-<li>Salaries that are <strong>not</strong> between 50000 and 80000.</li>
+<li>Pune employees earning above 65000.</li>
+<li>Names ending in <code>a</code>.</li>
+<li>Salary not between 50000 and 80000.</li>
 </ol>
 <details>
-<p><summary>Answers</summary></p>
+<summary>Answers</summary>
 <pre><code class="language-sql">SELECT * FROM employees WHERE city = 'Pune' AND salary &gt; 65000;
 SELECT * FROM employees WHERE name LIKE '%a';
 SELECT * FROM employees WHERE salary NOT BETWEEN 50000 AND 80000;
@@ -247,7 +242,7 @@ SELECT * FROM employees WHERE salary NOT BETWEEN 50000 AND 80000;
 </div>
 <div class="pager"><a href="/sql/select/">← SELECT</a><a href="/sql/order-by/">ORDER BY, LIMIT, DISTINCT →</a></div>
 </main>
-<script src="/courses/course-shell.js?v=10" defer></script>
+<script src="/courses/course-shell.js?v=8" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 </body>
 </html>

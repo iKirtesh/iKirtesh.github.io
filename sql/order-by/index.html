@@ -72,7 +72,7 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=10">
+<link rel="stylesheet" href="/courses/course-shell.css?v=8">
 </head>
 <body>
 <header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a><a href="/#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
@@ -94,15 +94,14 @@ header a{white-space:nowrap}header{gap:18px}
 })();
 </script>
 <main>
-<p><a href="/sql/">SQL course</a> · Lesson 4 of 59</p>
+<p><a href="/sql/">SQL course</a> · Lesson 4 of 19</p>
 <h1>ORDER BY, LIMIT, DISTINCT</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Always sort with ORDER BY first, then limit the rows.</p>
+<p>Sort with ORDER BY first, then cut with LIMIT.</p>
 </div>
 <h2>ORDER BY</h2>
-<p>Sorts the result set. Default is <code>ASC</code> (low to high); use <code>DESC</code> for high to low.</p>
-<p><strong>Without ORDER BY the row order is not guaranteed</strong>, even if it appears stable.</p>
+<p>Sorts the result. <code>ASC</code> (default) is low to high; <code>DESC</code> is high to low. <strong>Without ORDER BY the row order is not guaranteed</strong>, even if it looks stable.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC;
 </code></pre>
 <p>Output:</p>
@@ -114,7 +113,7 @@ header a{white-space:nowrap}header{gap:18px}
  Imran |  55000
  Ravi  |  45000
 </code></pre>
-<p>Multiple columns: later columns only break ties in earlier ones.</p>
+<p>With two columns, the second only breaks ties in the first:</p>
 <pre><code class="language-sql">SELECT name, city, salary FROM employees ORDER BY city, salary DESC;
 </code></pre>
 <p>Output:</p>
@@ -128,14 +127,10 @@ header a{white-space:nowrap}header{gap:18px}
 </code></pre>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Add a second sort column when you need deterministic tie-breaking.</p>
+<p>Add a second sort column to break ties predictably.</p>
 </div>
 <h2>LIMIT and OFFSET</h2>
-<ul>
-<li><code>LIMIT n</code> returns at most <em>n</em> rows</li>
-<li><code>OFFSET m</code> skips the first <em>m</em> rows</li>
-</ul>
-<p>Pagination formula: page <em>p</em> of size <em>s</em> → <code>LIMIT s OFFSET (p-1)*s</code></p>
+<p><code>LIMIT n</code> returns at most n rows. <code>OFFSET m</code> skips m rows first. Used for pagination: page p of size s is <code>LIMIT s OFFSET (p-1)*s</code>.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC LIMIT 2 OFFSET 2;
 </code></pre>
 <p>Output:</p>
@@ -144,12 +139,9 @@ header a{white-space:nowrap}header{gap:18px}
  Sara  |  60000
  Imran |  55000
 </code></pre>
-<ul>
-<li>SQL Server uses <code>TOP</code> or <code>OFFSET … FETCH</code></li>
-<li>Large offsets are slow because the skipped rows are still read</li>
-</ul>
+<p>SQL Server uses <code>TOP</code> or <code>OFFSET ... FETCH</code>. Large offsets are slow because skipped rows are still read.</p>
 <h2>DISTINCT</h2>
-<p>Removes duplicate <strong>result rows</strong> (the whole selected tuple must match).</p>
+<p>Removes duplicate result rows.</p>
 <pre><code class="language-sql">SELECT DISTINCT city FROM employees ORDER BY city;
 </code></pre>
 <p>Output:</p>
@@ -159,35 +151,32 @@ header a{white-space:nowrap}header{gap:18px}
  Mumbai
  Pune
 </code></pre>
-<p><code>SELECT DISTINCT city, department</code> keeps unique pairs.</p>
-<h2>Logical query processing order</h2>
-<p>You write <code>SELECT</code> first, but the engine processes the clauses in this order:</p>
+<p>It applies to the <strong>whole selected row</strong>: <code>SELECT DISTINCT city, department</code> keeps each unique pair.</p>
+<h2>Logical execution order</h2>
+<p>You write SELECT first, but the database logically processes:</p>
 <ol>
-<li>FROM / JOIN</li>
-<li>WHERE</li>
-<li>GROUP BY</li>
-<li>HAVING</li>
-<li>SELECT (aliases are created here)</li>
-<li>DISTINCT</li>
-<li>ORDER BY (aliases are available)</li>
-<li>LIMIT / OFFSET</li>
+<li>FROM - pick the table</li>
+<li>WHERE - filter rows</li>
+<li>GROUP BY - group</li>
+<li>HAVING - filter groups</li>
+<li>SELECT - pick columns, create aliases</li>
+<li>DISTINCT - remove duplicates</li>
+<li>ORDER BY - sort</li>
+<li>LIMIT - cut</li>
 </ol>
-<p>That is why an alias works in <code>ORDER BY</code> but <strong>not</strong> in <code>WHERE</code>.</p>
-<h2>Second highest salary (classic interview question)</h2>
-<p>Method 1 — DISTINCT + LIMIT/OFFSET:</p>
-<pre><code class="language-sql">SELECT DISTINCT salary
-FROM employees
-ORDER BY salary DESC
-LIMIT 1 OFFSET 1;
+<p>So an alias works in ORDER BY but <strong>not</strong> in WHERE, because WHERE runs before the alias exists.</p>
+<h2>Second highest salary (very common)</h2>
+<p>Remove duplicates, sort high to low, skip one, take one:</p>
+<pre><code class="language-sql">SELECT DISTINCT salary FROM employees
+ORDER BY salary DESC LIMIT 1 OFFSET 1;
 </code></pre>
 <p>Output:</p>
 <pre><code class="language-text"> salary 
 --------
   70000
 </code></pre>
-<p>Method 2 — subquery (handles ties better and returns NULL if no second value exists):</p>
-<pre><code class="language-sql">SELECT MAX(salary) AS second_highest
-FROM employees
+<p>Without DISTINCT, two people sharing the top salary would make this return the highest again. If there is no second salary, it returns no rows. To get NULL instead:</p>
+<pre><code class="language-sql">SELECT MAX(salary) AS second_highest FROM employees
 WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 </code></pre>
 <p>Output:</p>
@@ -197,33 +186,26 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 </code></pre>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Without ORDER BY the order of rows is never guaranteed.</p>
+<p>Without ORDER BY, row order is never guaranteed.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"ORDER BY sorts the rows, LIMIT cuts the list short, and DISTINCT removes duplicate results. For the top 3 I sort first and then limit."</p>
+<p>"ORDER BY sorts, LIMIT cuts the list short, DISTINCT removes repeats. For top 3, sort first and then limit."</p>
 </blockquote>
-</div>
-<div class="co co-interview">
-<p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>What is the logical order of execution of a SELECT query?</strong><br />
-FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT.</p>
-<p><strong>Why can't I use a column alias in the WHERE clause?</strong><br />
-Because WHERE is evaluated before SELECT (where the alias is created).</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Use OFFSET to skip the ranks above the one you want (e.g. third highest = LIMIT 1 OFFSET 2).</p>
+<p>Use OFFSET to skip the rows ranked above the one you want.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>The lowest-paid employee.</li>
-<li>The third-highest salary.</li>
+<li>The lowest paid employee.</li>
+<li>The third highest salary.</li>
 </ol>
 <details>
-<p><summary>Answers</summary></p>
+<summary>Answers</summary>
 <pre><code class="language-sql">SELECT * FROM employees ORDER BY salary LIMIT 1;
 SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
 </code></pre>
@@ -231,7 +213,7 @@ SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
 </div>
 <div class="pager"><a href="/sql/where/">← WHERE and operators</a><a href="/sql/null/">NULL handling →</a></div>
 </main>
-<script src="/courses/course-shell.js?v=10" defer></script>
+<script src="/courses/course-shell.js?v=8" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 </body>
 </html>

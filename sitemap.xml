@@ -6,72 +6,66 @@
   <url><loc>https://ikirtesh.github.io/courses/</loc></url>
   <url><loc>https://ikirtesh.github.io/playground/</loc></url>
   <url><loc>https://ikirtesh.github.io/interview/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/monolith-vs-microservices/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/when-to-use/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/service-boundaries/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/rest-between-services/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/first-spring-boot-services/</loc></url>
-  <url><loc>https://ikirtesh.github.io/microservices/sync-vs-async/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/introduction/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/select/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/where/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/order-by/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/null/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/interview-checklist/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/data-types/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/ddl-create-alter-drop/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/dml-insert-update-delete/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/constraints-and-keys/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/relationships-er-diagrams/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/normalization/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/database-design-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/string-functions/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/numeric-and-date-functions/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/aggregate-functions/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/group-by-having/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/case-expressions/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/functions-and-aggregation-interview-checklist/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/inner-join/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/outer-joins/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/self-and-cross-join/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/union-intersect-except/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/joins-and-sets-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/subqueries/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/correlated-subqueries/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/exists-in-any-all/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/ctes/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/recursive-ctes/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/subqueries-and-ctes-interview-checklist/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/over-partition-by/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/ranking-functions/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/lead-lag/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/running-totals-and-frames/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/window-functions-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/views/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/stored-procedures/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/user-defined-functions/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/triggers/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/advanced-objects-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/acid/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/commit-rollback-savepoint/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/isolation-levels/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/locks-and-deadlocks/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/transactions-and-concurrency-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/indexes/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/explain-plans/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/query-optimization/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/partitioning/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/performance-interview-checklist/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/common-patterns/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/schema-design-practice/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/quick-reference/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/practice-bank/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/role-specific-prep/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/common-traps/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/library-management/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/ecommerce-database/</loc></url>
-  <url><loc>https://ikirtesh.github.io/sql/analytics-reports/</loc></url>
   <url><loc>https://ikirtesh.github.io/sql/practice/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/roadmap/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/monolith-vs-microservices/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/when-to-use/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/service-boundaries/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/rest-between-services/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/first-spring-boot-services/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/sync-vs-async/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/openfeign/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/grpc/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/kafka-events/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/rabbitmq/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/api-versioning/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/service-discovery/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/api-gateway/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/central-config/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/load-balancing/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/database-per-service/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/saga/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/outbox/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/cqrs-event-sourcing/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/idempotency/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/consistency-and-caching/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/timeouts-retries/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/circuit-breaker/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/bulkhead-rate-limit/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/health-and-shutdown/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/jwt-oauth2/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/service-to-service/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/secrets-and-api-security/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/logging/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/metrics/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/distributed-tracing/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/alerting-and-slos/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/contract-testing/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/docker/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/kubernetes/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/ci-cd/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/theory-questions/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/system-design/</loc></url>
+  <url><loc>https://ikirtesh.github.io/microservices/explain-your-project/</loc></url>
 </urlset>
