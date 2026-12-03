@@ -144,12 +144,20 @@ main[tabindex="-1"]:focus {outline:none;}
   --marker-blue: #b8ddf1;
   --marker-lilac: #dfc9ec;
   --marker-peach: #f7c5b9;
+  --marker-yellow: #f7e6a0;
+  --marker-rose: #f5c9dc;
+  --marker-teal: #b8e8e7;
+  --marker-periwinkle: #c8d1f8;
 }
 :root[data-theme="dark"] {
   --marker-mint: #285444;
   --marker-blue: #294c65;
   --marker-lilac: #514063;
   --marker-peach: #633e39;
+  --marker-yellow: #594b26;
+  --marker-rose: #5e354e;
+  --marker-teal: #234e50;
+  --marker-periwinkle: #3c466e;
 }
 .study-highlight {
   --marker-color: var(--marker-blue);
@@ -167,6 +175,10 @@ main[tabindex="-1"]:focus {outline:none;}
 .study-highlight.highlight-blue {--marker-color: var(--marker-blue);}
 .study-highlight.highlight-lilac {--marker-color: var(--marker-lilac);}
 .study-highlight.highlight-peach {--marker-color: var(--marker-peach);}
+.study-highlight.highlight-yellow {--marker-color: var(--marker-yellow);}
+.study-highlight.highlight-rose {--marker-color: var(--marker-rose);}
+.study-highlight.highlight-teal {--marker-color: var(--marker-teal);}
+.study-highlight.highlight-periwinkle {--marker-color: var(--marker-periwinkle);}
 .study-highlight code {color: inherit; background: transparent;}
 .co .study-highlight {line-height: 1.8;}
 @media (forced-colors: active) {
