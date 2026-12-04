@@ -125,7 +125,7 @@ header a{white-space:nowrap}header{gap:18px}
 <tr>
 <td><code>NUMERIC(p,s)</code></td>
 <td>Exact decimals (money)</td>
-<td>p = total digits, s = digits after decimal</td>
+<td>For ordinary scales: p = total significant digits, s = digits after decimal</td>
 </tr>
 <tr>
 <td><code>REAL</code> / <code>DOUBLE PRECISION</code></td>
@@ -144,7 +144,7 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 <tr>
 <td><code>TEXT</code></td>
-<td>Unlimited text</td>
+<td>Text without declared limit</td>
 <td>No declared length limit</td>
 </tr>
 <tr>
@@ -170,7 +170,7 @@ header a{white-space:nowrap}header{gap:18px}
 <tr>
 <td><code>TIMESTAMPTZ</code></td>
 <td>Timestamp with time zone</td>
-<td>Preferred for most applications</td>
+<td>Useful for absolute event times</td>
 </tr>
 </tbody>
 </table></div>
@@ -225,7 +225,152 @@ Floating-point arithmetic is approximate. Use <code>NUMERIC</code> / <code>DECIM
 <p><summary>Answers</summary></p>
 <p><code>NUMERIC(10,2)</code>, <code>DATE</code>, <code>BOOLEAN</code>, <code>TIMESTAMPTZ</code>.</p>
 </details>
+<hr />
 </div>
+<h2>Data types — practical interview preparation</h2>
+<h3>Select the right type for ShopVerse</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>PostgreSQL type</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>product_id</td>
+<td>BIGINT</td>
+<td>Large integer identifier</td>
+</tr>
+<tr>
+<td>product_name</td>
+<td>VARCHAR(150)</td>
+<td>Bounded text</td>
+</tr>
+<tr>
+<td>price</td>
+<td>NUMERIC(12,2)</td>
+<td>Exact decimal</td>
+</tr>
+<tr>
+<td>stock</td>
+<td>INTEGER</td>
+<td>Whole units</td>
+</tr>
+<tr>
+<td>sku</td>
+<td>VARCHAR(40)</td>
+<td>May include letters or leading zeros</td>
+</tr>
+<tr>
+<td>is_active</td>
+<td>BOOLEAN</td>
+<td>True or false</td>
+</tr>
+<tr>
+<td>created_at</td>
+<td>TIMESTAMPTZ</td>
+<td>An instant in time</td>
+</tr>
+<tr>
+<td>description</td>
+<td>TEXT</td>
+<td>Long text without a declared length limit</td>
+</tr>
+</tbody>
+</table></div>
+<p>TIMESTAMPTZ stores an instant; PostgreSQL displays it in the session time zone. It does not preserve the original zone name. Use DATE for a calendar date such as a birthday; use TIMESTAMP for a local wall-clock time when no instant is intended.</p>
+<h3>Precision and scale</h3>
+<p>NUMERIC(8,2) permits six digits before the decimal point and two after it. 999999.99 fits; 1000000.00 exceeds the precision. Excess fractional digits may be rounded; explicitly validate if rounding is unacceptable.</p>
+<h3>Practice dataset</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_products (
+    product_id BIGINT PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    sku VARCHAR(40) UNIQUE NOT NULL,
+    price NUMERIC(12,2) NOT NULL CHECK (price &gt;= 0),
+    stock INT NOT NULL CHECK (stock &gt;= 0),
+    is_active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO demo_products (product_id, name, sku, price, stock)
+VALUES (1, 'Pen', '001-A', 12.50, 20),
+       (2, 'Book', '002-B', 125.75, 5),
+       (3, 'Bag', '003-C', 899.99, 2);
+
+SELECT name, price * stock AS inventory_value
+FROM demo_products ORDER BY product_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">inventory_value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pen</td>
+<td style="text-align: right;">250.00</td>
+</tr>
+<tr>
+<td>Book</td>
+<td style="text-align: right;">628.75</td>
+</tr>
+<tr>
+<td>Bag</td>
+<td style="text-align: right;">1799.98</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Conversion traps</h3>
+<pre><code class="language-sql">SELECT CAST('42' AS INTEGER) AS quantity,
+       CAST(7 AS NUMERIC) / 2 AS ratio;
+</code></pre>
+<p>Expected: 42 and 3.5. Casting invalid text such as 'abc' to INTEGER raises an error.</p>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>A data type is not a substitute for validation. An INTEGER permits negative numbers unless a CHECK constraint prohibits them.</p>
+</div>
+<h3>Role-specific applications</h3>
+<ul>
+<li><strong>Analyst:</strong> Use exact amounts for revenue and ratios with fractional division.</li>
+<li><strong>Scientist:</strong> Distinguish numeric measurements from identifiers; validate parsed dates and missing values.</li>
+<li><strong>SDE:</strong> Choose appropriate key types, money precision, constraints and timestamps consistently across services.</li>
+</ul>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Choose types for a phone number, SKU, price, quantity, birthday and payment timestamp.</li>
+<li>Explain why NUMERIC(8,2) cannot hold 1000000.00.</li>
+<li>Calculate inventory value for each product.</li>
+<li>Return only products with positive stock and an active status.</li>
+<li>Convert the string '123' to an integer.</li>
+<li>Explain the difference between TIMESTAMP and TIMESTAMPTZ.</li>
+</ol>
+<details>
+<p><summary>Solutions</summary></p>
+<ol>
+<li>VARCHAR, VARCHAR, NUMERIC, INTEGER, DATE, TIMESTAMPTZ.</li>
+<li>Six integer digits are allowed, not seven.</li>
+</ol>
+<pre><code class="language-sql">SELECT name, price * stock AS inventory_value FROM demo_products;
+SELECT name FROM demo_products WHERE stock &gt; 0 AND is_active = TRUE;
+SELECT CAST('123' AS INTEGER);
+</code></pre>
+<ol start="6">
+<li>TIMESTAMP (without time zone) represents a local date/time; TIMESTAMPTZ represents an instant.</li>
+</ol>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>What is precision versus scale? Total significant decimal digits versus fractional digits for ordinary nonnegative scale.</li>
+<li>Why not store numeric identifiers as integers? Identifiers such as postal codes may include formatting and leading zeros.</li>
+<li>Why avoid FLOAT for exact monetary values? Binary approximations can introduce rounding errors.</li>
+<li>CAST versus ::? Standard syntax versus PostgreSQL shorthand.</li>
+<li>INT versus BIGINT? Different integer ranges and storage sizes.</li>
+<li>Does VARCHAR(n) enforce valid email formatting? No; length is not semantic validation.</li>
+</ul>
+<p>Next: <a href="../02-ddl-create-alter-drop/notes.md">CREATE, ALTER, DROP</a>.</p>
 <div class="pager"><a href="/sql/interview-checklist/">← Interview Checklist (Basics)</a><a href="/sql/ddl-create-alter-drop/">CREATE, ALTER, DROP (DDL) →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
