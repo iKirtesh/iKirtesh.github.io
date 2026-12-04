@@ -57,6 +57,7 @@ section>nav{margin-top:20px}
 body{padding:0 16px}
 header,main>:not(section):not(.avatar){padding-left:4px;padding-right:4px}
 .avatar{margin-left:4px}
+.who{display:flex;align-items:center;gap:16px}.who .avatar{margin:16px 0}.name{font-size:1.6rem;font-weight:700;margin:0;padding:0}
 section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 
 h1{margin-top:16px}main h2{margin-top:36px}main h3{font-size:1rem;margin:28px 0 10px}
@@ -137,7 +138,7 @@ void create(@Valid @RequestBody CreateOrder body) { service.create(body); }
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <p>Does CORS stop a script run from a server?</p>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <p>No.</p>
 </details>
 </div>
