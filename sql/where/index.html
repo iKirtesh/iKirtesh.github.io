@@ -57,6 +57,7 @@ section>nav{margin-top:20px}
 body{padding:0 16px}
 header,main>:not(section):not(.avatar){padding-left:4px;padding-right:4px}
 .avatar{margin-left:4px}
+.who{display:flex;align-items:center;gap:16px}.who .avatar{margin:16px 0}.name{font-size:1.6rem;font-weight:700;margin:0;padding:0}
 section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 
 h1{margin-top:16px}main h2{margin-top:36px}main h3{font-size:1rem;margin:28px 0 10px}
@@ -72,11 +73,9 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=8">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/courses/course-shell.css?v=10">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
 <header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a><a href="/#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
 <script>
 (() => {
@@ -95,21 +94,21 @@ header a{white-space:nowrap}header{gap:18px}
   });
 })();
 </script>
-<main id="main-content" tabindex="-1">
-<p><a href="/sql/">SQL course</a> · Lesson 3 of 19</p>
+<main>
+<p><a href="/sql/">SQL course</a> · Lesson 3 of 59</p>
 <h1>WHERE and operators</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>WHERE keeps only rows whose condition is true.</p>
+<p>WHERE keeps only the rows for which the condition evaluates to TRUE.</p>
 </div>
 <h2>How WHERE works</h2>
-<p><code>WHERE</code> filters rows. The database checks the condition for <strong>each row</strong> and keeps the row only if the result is <strong>true</strong>.</p>
+<p>The engine evaluates the condition for <strong>every row</strong>. Only rows that produce TRUE are returned. (Remember three-valued logic: TRUE / FALSE / UNKNOWN.)</p>
 <div class="co co-tip">
 <p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
-<p>Use brackets whenever you mix <code>AND</code> and <code>OR</code>.</p>
+<p>Always use parentheses when mixing <code>AND</code> and <code>OR</code>.</p>
 </div>
-<h2>Comparison</h2>
-<p><code>=</code> <code>&lt;&gt;</code> (not equal) <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code></p>
+<h2>Comparison operators</h2>
+<p><code>=</code>  <code>&lt;&gt;</code> (or <code>!=</code>)  <code>&gt;</code>  <code>&lt;</code>  <code>&gt;=</code>  <code>&lt;=</code></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary &gt; 55000;
 </code></pre>
 <p>Output:</p>
@@ -119,14 +118,13 @@ header a{white-space:nowrap}header{gap:18px}
  Neha |  90000
  Sara |  60000
 </code></pre>
-<p>55000 itself is excluded; use <code>&gt;=</code> to include it.</p>
-<h2>AND, OR, NOT</h2>
+<h2>Logical operators</h2>
 <ul>
-<li><code>AND</code>: both must be true.</li>
-<li><code>OR</code>: at least one.</li>
-<li><code>NOT</code>: reverses a condition.</li>
+<li><code>AND</code> — both conditions must be true</li>
+<li><code>OR</code> — at least one must be true</li>
+<li><code>NOT</code> — reverses a condition</li>
 </ul>
-<p><strong>AND is evaluated before OR.</strong> These two look similar but differ:</p>
+<p><strong>Precedence</strong>: <code>AND</code> is evaluated before <code>OR</code>. The two queries below look similar but return different results:</p>
 <pre><code class="language-sql">SELECT name, city, salary FROM employees
 WHERE city = 'Delhi' OR city = 'Pune' AND salary &gt; 65000;
 </code></pre>
@@ -146,9 +144,9 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Asha | Pune |  70000
  Neha | Pune |  90000
 </code></pre>
-<p>The first means "anyone in Delhi, or Pune people above 65000", so Imran appears. Always use brackets when mixing.</p>
+<p>Always add parentheses when mixing operators.</p>
 <h2>IN</h2>
-<p>A short form for many ORs.</p>
+<p>Shorthand for a series of <code>OR</code>s.</p>
 <pre><code class="language-sql">SELECT name, city FROM employees WHERE city IN ('Mumbai', 'Delhi');
 </code></pre>
 <p>Output:</p>
@@ -158,7 +156,7 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Imran | Delhi
 </code></pre>
 <h2>BETWEEN</h2>
-<p>Includes <strong>both</strong> ends.</p>
+<p><strong>Inclusive</strong> on both ends.</p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary BETWEEN 45000 AND 60000;
 </code></pre>
 <p>Output:</p>
@@ -170,8 +168,8 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </code></pre>
 <h2>LIKE (pattern matching)</h2>
 <ul>
-<li><code>%</code> any number of characters, including none</li>
-<li><code>_</code> exactly one character</li>
+<li><code>%</code> — any sequence of characters (including empty)</li>
+<li><code>_</code> — exactly one character</li>
 </ul>
 <div class="tw"><table>
 <thead>
@@ -191,11 +189,11 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
 </tr>
 <tr>
 <td><code>'%ra%'</code></td>
-<td>contains ra</td>
+<td>contains "ra"</td>
 </tr>
 <tr>
 <td><code>'_a%'</code></td>
-<td>second letter is a</td>
+<td>second character is a</td>
 </tr>
 </tbody>
 </table></div>
@@ -207,44 +205,243 @@ WHERE (city = 'Delhi' OR city = 'Pune') AND salary &gt; 65000;
  Ravi
  Sara
 </code></pre>
-<p>LIKE is case-sensitive in PostgreSQL (use <code>ILIKE</code> to ignore case). MySQL is usually case-insensitive by default. A leading <code>%</code> usually stops a normal index being used, so it can be slow.</p>
+<ul>
+<li>PostgreSQL: <code>LIKE</code> is case-sensitive (<code>ILIKE</code> for case-insensitive)</li>
+<li>MySQL: usually case-insensitive by default</li>
+<li>A leading <code>%</code> often prevents a normal index from being used</li>
+</ul>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>BETWEEN</code> includes both ends.</p>
+<p><code>BETWEEN</code> includes both endpoints. <code>NOT BETWEEN</code> excludes them.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"WHERE is a filter. Each row is tested, and only rows where the condition is true come out."</p>
+<p>"WHERE is a filter. The database tests the condition on every row and only keeps the ones where the condition is true."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
-<p><strong>WHERE vs HAVING?</strong> WHERE filters rows before grouping; HAVING filters groups after GROUP BY.</p>
-<p><strong>Can WHERE be used with UPDATE and DELETE?</strong> Yes, and forgetting it affects every row.</p>
+<p><strong>WHERE vs HAVING?</strong><br />
+<code>WHERE</code> filters rows <strong>before</strong> grouping. <code>HAVING</code> filters groups <strong>after</strong> <code>GROUP BY</code> (and can use aggregate functions).</p>
+<p><strong>Can WHERE be used with UPDATE and DELETE?</strong><br />
+Yes. Forgetting the <code>WHERE</code> clause affects every row in the table.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>For 'ends with', put <code>%</code> before the letter.</p>
+<p>To match names ending with "a" write <code>name LIKE '%a'</code>.</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
 <ol>
-<li>Pune employees earning above 65000.</li>
-<li>Names ending in <code>a</code>.</li>
-<li>Salary not between 50000 and 80000.</li>
+<li>Employees in Pune earning more than 65000.</li>
+<li>Names ending with the letter <code>a</code>.</li>
+<li>Salaries that are <strong>not</strong> between 50000 and 80000.</li>
 </ol>
 <details>
-<summary>Answers</summary>
+<p><summary>Answers</summary></p>
 <pre><code class="language-sql">SELECT * FROM employees WHERE city = 'Pune' AND salary &gt; 65000;
 SELECT * FROM employees WHERE name LIKE '%a';
 SELECT * FROM employees WHERE salary NOT BETWEEN 50000 AND 80000;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>Day 2 — Filtering revision and interview practice</h2>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>The following exercises use a separate six-row learning dataset. The examples above continue to use the repository's existing database.</p>
+</div>
+<h3>Practice dataset (PostgreSQL)</h3>
+<p>Run this in a fresh session. The temporary table does not modify the repository's existing <code>employees</code> table.</p>
+<pre><code class="language-sql">CREATE TEMP TABLE day2_employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10, 2),
+    city VARCHAR(50)
+);
+
+INSERT INTO day2_employees VALUES
+    (1, 'Amit', 'IT', 60000, 'Pune'),
+    (2, 'Priya', 'HR', 45000, 'Mumbai'),
+    (3, 'Rahul', 'IT', 75000, 'Pune'),
+    (4, 'Sneha', 'Finance', 55000, 'Hyderabad'),
+    (5, 'Neha', 'IT', 65000, 'Hyderabad'),
+    (6, 'Rohit', 'HR', 40000, 'Pune');
+</code></pre>
+<h3>Common mistakes to avoid</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Correct syntax</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT names</code></td>
+<td><code>SELECT name</code> — use the actual schema column</td>
+</tr>
+<tr>
+<td><code>BETWEEN(50000, 70000)</code></td>
+<td><code>BETWEEN 50000 AND 70000</code></td>
+</tr>
+<tr>
+<td><code>IN (Pune, Hyderabad)</code></td>
+<td><code>IN ('Pune', 'Hyderabad')</code></td>
+</tr>
+<tr>
+<td>Missing closing quote</td>
+<td><code>city = 'Pune'</code></td>
+</tr>
+<tr>
+<td><code>department = 'HR'</code> when excluding HR</td>
+<td><code>department &lt;&gt; 'HR'</code></td>
+</tr>
+<tr>
+<td><code>name LIKE 'R%e'</code> when either pattern is required</td>
+<td><code>name LIKE 'R%' OR name LIKE '%a'</code> (starts R or ends a)</td>
+</tr>
+<tr>
+<td><code>salary = NULL</code></td>
+<td><code>salary IS NULL</code></td>
+</tr>
+<tr>
+<td><code>&amp;</code> instead of logical AND</td>
+<td><code>AND</code></td>
+</tr>
+</tbody>
+</table></div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p><strong>BETWEEN is inclusive.</strong> For salary at least 55000 but strictly below 75000, use <code>salary &gt;= 55000 AND salary &lt; 75000</code>.</p>
+</div>
+<h3>Six worked interview problems</h3>
+<h4>1. Salary range with an exclusive upper boundary</h4>
+<pre><code class="language-sql">SELECT name, salary
+FROM day2_employees
+WHERE salary &gt;= 55000
+  AND salary &lt; 75000;
+</code></pre>
+<p>Expected matches: Amit (60000), Sneha (55000), Neha (65000).</p>
+<h4>2. Exclude HR and select Pune employees</h4>
+<pre><code class="language-sql">SELECT name, department, city
+FROM day2_employees
+WHERE department &lt;&gt; 'HR'
+  AND city = 'Pune';
+</code></pre>
+<p>Expected matches: Amit and Rahul (IT, Pune).</p>
+<h4>3. Combine a city list with an inclusive salary range</h4>
+<pre><code class="language-sql">SELECT name, department, city
+FROM day2_employees
+WHERE city IN ('Pune', 'Hyderabad')
+  AND salary BETWEEN 50000 AND 70000;
+</code></pre>
+<p>Expected matches: Amit (IT, Pune), Sneha (Finance, Hyderabad), Neha (IT, Hyderabad).</p>
+<h4>4. Match either name pattern while excluding HR</h4>
+<pre><code class="language-sql">SELECT name, department
+FROM day2_employees
+WHERE (name LIKE 'R%' OR name LIKE '%a')
+  AND department &lt;&gt; 'HR';
+</code></pre>
+<p>Expected matches: Rahul, Sneha, Neha.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p><code>LIKE 'R%e'</code> means starts with R and ends with e. It does not represent two independent alternatives. Use separate predicates joined by OR.</p>
+</div>
+<h4>5. Calculate annual salary and filter it</h4>
+<pre><code class="language-sql">SELECT name, department, salary * 12 AS annual_salary
+FROM day2_employees
+WHERE salary * 12 &gt; 600000;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>name</th>
+<th>department</th>
+<th style="text-align: right;">annual_salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amit</td>
+<td>IT</td>
+<td style="text-align: right;">720000</td>
+</tr>
+<tr>
+<td>Rahul</td>
+<td>IT</td>
+<td style="text-align: right;">900000</td>
+</tr>
+<tr>
+<td>Sneha</td>
+<td>Finance</td>
+<td style="text-align: right;">660000</td>
+</tr>
+<tr>
+<td>Neha</td>
+<td>IT</td>
+<td style="text-align: right;">780000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Equivalent filter: <code>WHERE salary &gt; 50000</code>. This can make an ordinary salary index more useful because the column is compared directly to a constant.</p>
+<h4>6. Combine two business conditions and exclude missing salary</h4>
+<ul>
+<li>A: IT employees earning at least 65000.</li>
+<li>B: Finance employees outside Pune.</li>
+<li>C: Salary is not missing.</li>
+</ul>
+<pre><code class="language-sql">SELECT name, department, salary
+FROM day2_employees
+WHERE (
+    (department = 'IT' AND salary &gt;= 65000)
+    OR
+    (department = 'Finance' AND city &lt;&gt; 'Pune')
+)
+AND salary IS NOT NULL;
+</code></pre>
+<p>Expected matches: Rahul (75000), Sneha (55000), Neha (65000).</p>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>Result order is not guaranteed without ORDER BY.</p>
+</div>
+<h3>Interview quick revision</h3>
+<p><strong>What is the order of logical operators?</strong><br />
+NOT, then AND, then OR. Parentheses override grouping; this is precedence, not a guarantee of physical evaluation order.</p>
+<p><strong>What is the logical processing order of a basic SELECT?</strong><br />
+FROM → WHERE → SELECT → DISTINCT (when specified). This is not necessarily the physical execution plan.</p>
+<p><strong>Why can't I use a SELECT alias in WHERE?</strong><br />
+WHERE logically precedes SELECT. Repeat the expression or use a subquery/CTE.</p>
+<p><strong>Why does WHERE salary = NULL fail to find missing salary?</strong><br />
+Ordinary comparisons with NULL produce UNKNOWN; WHERE keeps only TRUE. Use IS NULL or IS NOT NULL.</p>
+<p><strong>What happens with NOT IN containing NULL?</strong><br />
+<code>department NOT IN ('IT', NULL)</code> returns no rows in this dataset: matching IT rows evaluate to FALSE, remaining rows to UNKNOWN.</p>
+<p><strong>How do I use LIKE?</strong><br />
+<code>%</code> matches zero or more characters; <code>_</code> matches exactly one. PostgreSQL supports ILIKE for case-insensitive pattern matching. MySQL behavior depends on collation.</p>
+<p><strong>How should an SDE implement search filters safely?</strong><br />
+Use bound parameters instead of concatenating user input. For example, Spring's NamedParameterJdbcTemplate supports named parameters such as <code>:department</code> and <code>:minSalary</code>.</p>
+<h3>Retest — solve without looking at the answers above</h3>
+<ol>
+<li>Find employee names and salaries with salary greater than 45000 and less than or equal to 65000.</li>
+<li>Find IT or HR employees living in Pune or Mumbai.</li>
+<li>Find names starting with A or ending with t, excluding HR employees.</li>
+<li>Display names and annual salaries between 600000 and 800000, inclusive.</li>
+<li>Find employees who either belong to IT and earn more than 60000, or belong to Finance and live in Hyderabad. Exclude missing salaries.</li>
+</ol>
+<h3>Interview readiness checklist</h3>
+<ul>
+<li>[ ] Verify exact column names against the schema.</li>
+<li>[ ] Check paired single quotes and parentheses.</li>
+<li>[ ] Match inclusive/exclusive boundaries to the question.</li>
+<li>[ ] Group AND/OR predicates to reflect the business requirement.</li>
+<li>[ ] Handle NULL explicitly when needed.</li>
+<li>[ ] Run the query and compare results with expected matches.</li>
+</ul>
 <div class="pager"><a href="/sql/select/">← SELECT</a><a href="/sql/order-by/">ORDER BY, LIMIT, DISTINCT →</a></div>
 </main>
-<script src="/courses/course-shell.js?v=12" defer></script>
+<script src="/courses/course-shell.js?v=10" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 </body>
 </html>

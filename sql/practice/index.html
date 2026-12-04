@@ -57,6 +57,7 @@ section>nav{margin-top:20px}
 body{padding:0 16px}
 header,main>:not(section):not(.avatar){padding-left:4px;padding-right:4px}
 .avatar{margin-left:4px}
+.who{display:flex;align-items:center;gap:16px}.who .avatar{margin:16px 0}.name{font-size:1.6rem;font-weight:700;margin:0;padding:0}
 section ul:not(.two) li+li{border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
 
 h1{margin-top:16px}main h2{margin-top:36px}main h3{font-size:1rem;margin:28px 0 10px}
@@ -72,11 +73,9 @@ main section h2{margin-top:0}section ul{padding-left:0;list-style:none;color:var
 header a{white-space:nowrap}header{gap:18px}
 </style>
 <script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
-<link rel="stylesheet" href="/courses/course-shell.css?v=8">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/courses/course-shell.css?v=10">
 </head>
 <body>
-<a class="skip-link" href="#main-content">Skip to content</a>
 <header><a href="/">Kirtesh</a><a href="/#projects">Projects</a><a href="/courses/">Courses</a><a href="/#about">About</a><button id="theme" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></header>
 <script>
 (() => {
@@ -95,7 +94,7 @@ header a{white-space:nowrap}header{gap:18px}
   });
 })();
 </script>
-<main id="main-content" tabindex="-1">
+<main>
 <p><a href="/sql/">SQL course</a></p>
 <h1>Basics: questions and answers</h1>
 <p>Load the <a href="/sql/practice_db.sql">practice database</a> first. Write your own query before opening the answer.
@@ -719,7 +718,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 <h2>SELECT</h2>
 <h3>Q1. Show all departments.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT * FROM departments;
 </code></pre>
 <pre><code class="language-text"> dept_id | dept_name | location 
@@ -732,7 +731,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q2. Show each employee's name and salary.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees;
 </code></pre>
 <pre><code class="language-text">  name  | salary 
@@ -751,7 +750,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q3. Show yearly salary for each employee.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, salary * 12 AS yearly_salary FROM employees;
 </code></pre>
 <pre><code class="language-text">  name  | yearly_salary 
@@ -770,7 +769,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q4. Show product name, price and price with 18% tax.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, price, ROUND(price * 1.18, 2) AS price_with_tax FROM products;
 </code></pre>
 <pre><code class="language-text">     name     |  price   | price_with_tax 
@@ -787,7 +786,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 <h2>WHERE and operators</h2>
 <h3>Q5. Employees earning more than 60000.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees WHERE salary &gt; 60000;
 </code></pre>
 <pre><code class="language-text">  name  | salary 
@@ -800,7 +799,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q6. IT employees (dept_id 10) living in Pune.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE dept_id = 10 AND city = 'Pune';
 </code></pre>
 <pre><code class="language-text"> name  
@@ -812,7 +811,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q7. Customers from Pune or Mumbai.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, city FROM customers WHERE city IN ('Pune', 'Mumbai');
 </code></pre>
 <pre><code class="language-text">    name     |  city  
@@ -824,7 +823,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q8. Products priced from 500 to 8000.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, price FROM products WHERE price BETWEEN 500 AND 8000;
 </code></pre>
 <pre><code class="language-text">     name     |  price  
@@ -836,7 +835,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q9. Employees whose name ends with 'a'.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE name LIKE '%a';
 </code></pre>
 <pre><code class="language-text"> name  
@@ -850,7 +849,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q10. Employees hired in 2023 or later.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, hire_date FROM employees WHERE hire_date &gt;= '2023-01-01';
 </code></pre>
 <pre><code class="language-text"> name  | hire_date  
@@ -863,7 +862,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q11. Products that are out of stock.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name FROM products WHERE stock = 0;
 </code></pre>
 <pre><code class="language-text">   name   
@@ -873,7 +872,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q12. Orders that are neither Delivered nor Cancelled.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT order_id, status FROM orders WHERE status NOT IN ('Delivered', 'Cancelled');
 </code></pre>
 <pre><code class="language-text"> order_id | status  
@@ -885,7 +884,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 <h2>ORDER BY, LIMIT, DISTINCT</h2>
 <h3>Q13. Employees from highest to lowest salary, ties by name.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, salary FROM employees ORDER BY salary DESC, name;
 </code></pre>
 <pre><code class="language-text">  name  | salary 
@@ -904,7 +903,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q14. The 3 most expensive products.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, price FROM products ORDER BY price DESC LIMIT 3;
 </code></pre>
 <pre><code class="language-text">     name     |  price   
@@ -916,7 +915,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q15. Second highest salary.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;
 </code></pre>
 <pre><code class="language-text"> salary 
@@ -926,7 +925,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q16. List the different product categories.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT DISTINCT category FROM products ORDER BY category;
 </code></pre>
 <pre><code class="language-text">  category   
@@ -938,7 +937,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q17. The most recently hired employee.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, hire_date FROM employees ORDER BY hire_date DESC LIMIT 1;
 </code></pre>
 <pre><code class="language-text"> name  | hire_date  
@@ -948,7 +947,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q18. Page 2 of products, 3 per page, ordered by id.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT product_id, name FROM products ORDER BY product_id LIMIT 3 OFFSET 3;
 </code></pre>
 <pre><code class="language-text"> product_id |     name     
@@ -961,7 +960,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 <h2>NULL handling</h2>
 <h3>Q19. Employees without a department.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE dept_id IS NULL;
 </code></pre>
 <pre><code class="language-text"> name 
@@ -971,7 +970,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q20. Customers with no email.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name FROM customers WHERE email IS NULL;
 </code></pre>
 <pre><code class="language-text">    name     
@@ -981,7 +980,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q21. Total pay (salary + bonus), treating missing bonus as 0.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, salary + COALESCE(bonus, 0) AS total_pay FROM employees;
 </code></pre>
 <pre><code class="language-text">  name  | total_pay 
@@ -1000,7 +999,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q22. Show 'Unknown' when an employee has no city.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, COALESCE(city, 'Unknown') AS city FROM employees;
 </code></pre>
 <pre><code class="language-text">  name  |  city   
@@ -1019,7 +1018,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q23. Employees not living in Pune, including unknown city.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT name, city FROM employees WHERE city &lt;&gt; 'Pune' OR city IS NULL;
 </code></pre>
 <pre><code class="language-text">  name  |  city  
@@ -1034,7 +1033,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </details>
 <h3>Q24. Count all employees and those with a bonus recorded.</h3>
 <details>
-<summary>Answer</summary>
+<p><summary>Answer</summary></p>
 <pre><code class="language-sql">SELECT COUNT(*) AS total, COUNT(bonus) AS with_bonus FROM employees;
 </code></pre>
 <pre><code class="language-text"> total | with_bonus 
@@ -1043,7 +1042,7 @@ Outputs are from PostgreSQL. Without ORDER BY, your row order may differ.</p>
 </code></pre>
 </details>
 </main>
-<script src="/courses/course-shell.js?v=12" defer></script>
+<script src="/courses/course-shell.js?v=10" defer></script>
 <script>if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>
 </body>
 </html>
