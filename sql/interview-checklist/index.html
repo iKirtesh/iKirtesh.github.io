@@ -99,7 +99,7 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>Interview Checklist (Basics)</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Master every item on this checklist and you will not miss any basic SQL interview question.</p>
+<p>Use this checklist to build confidence with common SQL fundamentals before moving to intermediate interview topics.</p>
 </div>
 <h2>Core concepts you must know cold</h2>
 <h3>Database / DBMS / RDBMS / SQL</h3>
@@ -157,7 +157,7 @@ header a{white-space:nowrap}header{gap:18px}
 <li>Named columns preferred over <code>*</code></li>
 <li>Aliases (<code>AS</code>) only affect the result set</li>
 <li>Expressions evaluated per row</li>
-<li>Integer division truncates</li>
+<li>Integer division with / truncates in PostgreSQL when both operands are integers; MySQL uses DIV for integer division</li>
 <li>Can run without FROM in PostgreSQL/MySQL</li>
 </ul>
 <h2>WHERE &amp; operators</h2>
@@ -202,7 +202,7 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 <tr>
 <td>UNIQUE</td>
-<td>No duplicates (usually allows one NULL)</td>
+<td>No duplicate non-NULL key combinations; NULL rules vary (PostgreSQL/MySQL normally allow multiple NULLs)</td>
 </tr>
 <tr>
 <td>NOT NULL</td>
@@ -210,11 +210,11 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 <tr>
 <td>CHECK</td>
-<td>Custom condition</td>
+<td>Custom condition; FALSE violates it, UNKNOWN is normally allowed</td>
 </tr>
 <tr>
 <td>DEFAULT</td>
-<td>Value used when none supplied</td>
+<td>Value used when omitted or DEFAULT is specified; does not automatically replace explicit NULL</td>
 </tr>
 </tbody>
 </table></div>
@@ -224,17 +224,18 @@ header a{white-space:nowrap}header{gap:18px}
 <code>HAVING</code> filters groups <strong>after</strong> <code>GROUP BY</code> (can use aggregates such as <code>COUNT</code>, <code>SUM</code>).</p>
 <p><strong>2. DELETE vs TRUNCATE vs DROP?</strong>  </p>
 <ul>
-<li><code>DELETE</code>: removes rows (can use <code>WHERE</code>), logs each row, can be rolled back, fires triggers.  </li>
-<li><code>TRUNCATE</code>: removes all rows quickly, usually resets identity, minimal logging, often not rollbackable, no triggers.  </li>
-<li><code>DROP</code>: removes the entire table (structure + data).</li>
+<li><code>DELETE</code>: removes rows (optionally with <code>WHERE</code>); normal transactional rollback is possible when the database/table supports it; row-level DELETE triggers can fire.</li>
+<li><code>TRUNCATE</code>: removes all rows without a WHERE clause. PostgreSQL supports transactional rollback and defaults to CONTINUE IDENTITY unless RESTART IDENTITY is requested; it fires TRUNCATE triggers, not row-level DELETE triggers. MySQL normally causes an implicit commit and resets AUTO_INCREMENT.</li>
+<li><code>DROP TABLE</code>: removes the table definition and data. Transaction and dependency behavior differs by database.</li>
 </ul>
 <p><strong>3. Explain three-valued logic and NULL handling.</strong><br />
-NULL means unknown/missing. Comparisons with NULL produce UNKNOWN. <code>WHERE</code> only keeps TRUE.<br />
+NULL means unknown/missing. Ordinary comparisons with NULL produce UNKNOWN. <code>WHERE</code> only keeps TRUE.<br />
 Use <code>IS NULL</code> / <code>IS NOT NULL</code>. Use <code>COALESCE</code> for defaults. Arithmetic with NULL yields NULL.<br />
 <code>NOT IN</code> with a NULL in the list returns no rows.</p>
 <p><strong>4. Write second highest salary (two ways).</strong>  </p>
 <pre><code class="language-sql">-- Method 1
 SELECT DISTINCT salary FROM employees
+WHERE salary IS NOT NULL
 ORDER BY salary DESC LIMIT 1 OFFSET 1;
 
 -- Method 2 (handles ties, returns NULL if none)
@@ -249,14 +250,14 @@ FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER 
 <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code> also ignore NULLs.</p>
 <p><strong>7. Primary key vs Unique key vs Foreign key?</strong>  </p>
 <ul>
-<li>Primary key: unique + NOT NULL, exactly one per table.  </li>
-<li>Unique: no duplicates (usually allows one NULL), multiple allowed.  </li>
+<li>Primary key: unique + NOT NULL, at most one primary-key constraint per table; it may cover multiple columns.  </li>
+<li>Unique: prevents duplicate non-NULL key combinations; multiple constraints allowed. NULL handling varies by database.  </li>
 <li>Foreign key: references a primary/unique key in another table, enforces referential integrity.</li>
 </ul>
 <p><strong>8. Why avoid SELECT * in production?</strong><br />
-Transfers unnecessary data, can prevent covering-index usage, and breaks when columns are added, removed or reordered.</p>
+Transfers unnecessary data, can prevent covering-index usage, and can break consumers that depend on a fixed result shape when columns are added, removed or reordered.</p>
 <p><strong>9. What happens when you mix AND and OR without parentheses?</strong><br />
-<code>AND</code> has higher precedence than <code>OR</code>. The expression is evaluated as <code>(A OR (B AND C))</code> instead of <code>((A OR B) AND C)</code>. Always use parentheses.</p>
+<code>AND</code> has higher precedence than <code>OR</code>. The expression A OR B AND C is grouped as <code>(A OR (B AND C))</code> instead of <code>((A OR B) AND C)</code>. Always use parentheses.</p>
 <p><strong>10. Does BETWEEN include the endpoints? What does LIKE '%a' mean?</strong><br />
 <code>BETWEEN</code> is inclusive on both ends.<br />
 <code>LIKE '%a'</code> matches any string that ends with the letter <code>a</code>.</p>
@@ -266,14 +267,13 @@ No. Aliases are created in the SELECT phase, which runs after WHERE. They are av
 <code>column = NULL</code> always evaluates to UNKNOWN (never matches).<br />
 <code>column IS NULL</code> correctly tests for NULL.</p>
 <p><strong>13. SQL vs NoSQL?</strong><br />
-SQL: fixed schema, joins, strong ACID consistency — good for structured transactional data.<br />
-NoSQL: flexible models (document, key-value, graph), often chosen for horizontal scaling or rapidly changing data. Many NoSQL systems now support transactions.</p>
+Relational systems use the relational model, keys, constraints and joins. NoSQL systems include document, key-value, graph and wide-column models. Consistency, transactions, schema enforcement and scaling differ by product.</p>
 <p><strong>14. Five categories of SQL commands?</strong><br />
 DDL (structure), DML (data changes), DQL (queries), DCL (permissions), TCL (transactions).</p>
-<p><strong>15. How to find duplicate records?</strong>  </p>
-<pre><code class="language-sql">SELECT email, COUNT(*)
+<p><strong>15. How to find repeated department/city combinations?</strong>  </p>
+<pre><code class="language-sql">SELECT department, city, COUNT(*) AS occurrences
 FROM employees
-GROUP BY email
+GROUP BY department, city
 HAVING COUNT(*) &gt; 1;
 </code></pre>
 <h2>Sample data for practice</h2>
@@ -326,7 +326,210 @@ WHERE salary &lt; (SELECT MAX(salary) FROM employees);
 SELECT name, salary + COALESCE(bonus, 0) AS total_pay FROM employees;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>SQL Basics — Final revision and mock interview</h2>
+<p>Use the five-row employees table above for all answers in this section. The Day 1–3 lessons contain additional independent practice datasets; do not confuse their column names or outputs with this fixture.</p>
+<h3>Study notes index</h3>
+<ol>
+<li><a href="../01-setup-and-intro/notes.md">Introduction and database setup</a></li>
+<li><a href="../02-select/notes.md">SELECT, expressions and aliases</a></li>
+<li><a href="../03-where-and-operators/notes.md">WHERE and operators</a></li>
+<li><a href="../04-order-by-limit-distinct/notes.md">ORDER BY, LIMIT, DISTINCT and pagination</a></li>
+<li><a href="../05-null-handling/notes.md">NULL handling</a></li>
+</ol>
+<h3>Common mistakes to avoid</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Correct approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SELECT names</td>
+<td>Check the schema: SELECT name</td>
+</tr>
+<tr>
+<td>WHERE city = "Pune"</td>
+<td>Use single quotes for values: city = 'Pune'</td>
+</tr>
+<tr>
+<td>BETWEEN(50000, 70000)</td>
+<td>BETWEEN 50000 AND 70000</td>
+</tr>
+<tr>
+<td>IN (Pune, Mumbai)</td>
+<td>IN ('Pune', 'Mumbai')</td>
+</tr>
+<tr>
+<td>WHERE salary DESC</td>
+<td>ORDER BY salary DESC</td>
+</tr>
+<tr>
+<td>Combining patterns as LIKE 'R%e'</td>
+<td>Use separate LIKE predicates linked by OR when either pattern should match</td>
+</tr>
+<tr>
+<td>Mixing AND and OR without parentheses</td>
+<td>Group the intended business conditions</td>
+</tr>
+<tr>
+<td>BETWEEN for an exclusive boundary</td>
+<td>Use &gt;= lower AND &lt; upper</td>
+</tr>
+<tr>
+<td>salary = NULL</td>
+<td>salary IS NULL</td>
+</tr>
+<tr>
+<td>NOT IN with NULL</td>
+<td>Consider NOT EXISTS or filter NULL values where appropriate</td>
+</tr>
+<tr>
+<td>LIMIT without deterministic sorting</td>
+<td>Include ORDER BY and a unique tie-breaker</td>
+</tr>
+<tr>
+<td>Second-highest salary without handling ties</td>
+<td>DISTINCT salary and exclude NULL</td>
+</tr>
+<tr>
+<td>Treating every missing value as zero</td>
+<td>Decide according to the business meaning</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Role-specific interview checklist</h3>
+<p><strong>Data Analyst</strong></p>
+<ul>
+<li>[ ] Select and filter fields needed for a report.</li>
+<li>[ ] Explain DISTINCT on one column versus a combination.</li>
+<li>[ ] Find top-N values and explain ties.</li>
+<li>[ ] Explain COUNT(*) vs COUNT(column).</li>
+<li>[ ] Explain how missing values affect averages.</li>
+</ul>
+<p><strong>Data Scientist</strong></p>
+<ul>
+<li>[ ] Select potential features and a target.</li>
+<li>[ ] Detect missing data with IS NULL.</li>
+<li>[ ] Distinguish zero, NULL and empty strings.</li>
+<li>[ ] Explain COALESCE and NULLIF.</li>
+<li>[ ] Explain why an arbitrary LIMIT is not a random, representative sample.</li>
+<li>[ ] Inspect missingness before selecting an imputation strategy.</li>
+</ul>
+<p><strong>Software Engineer</strong></p>
+<ul>
+<li>[ ] Explain relational keys, constraints and exact data types.</li>
+<li>[ ] Explain SELECT projection and why unnecessary columns should be avoided.</li>
+<li>[ ] Write correct WHERE predicates and parameterized queries.</li>
+<li>[ ] Explain stable pagination, tie-breakers and large OFFSET costs.</li>
+<li>[ ] Explain SQL dialect differences (PostgreSQL vs MySQL).</li>
+<li>[ ] Discuss transaction behavior of DELETE/TRUNCATE/DROP by database.</li>
+</ul>
+<h3>Mock interview — 100 marks</h3>
+<p>Recommended time: 35 minutes. Attempt without notes, then compare results.</p>
+<p><strong>Theory round — 40 marks (5 each)</strong></p>
+<ol>
+<li>Explain DBMS vs RDBMS vs SQL.</li>
+<li>Explain primary, foreign and unique keys.</li>
+<li>Explain DECIMAL vs FLOAT.</li>
+<li>Explain SELECT DISTINCT and column aliases.</li>
+<li>Explain AND/OR precedence and inclusive/exclusive boundaries.</li>
+<li>Explain SQL three-valued logic.</li>
+<li>Explain ORDER BY, LIMIT and OFFSET.</li>
+<li>Explain COUNT(*) vs COUNT(bonus), COALESCE and NULLIF.</li>
+</ol>
+<p><strong>Practical round — 60 marks (10 each)</strong></p>
+<ol>
+<li>Return names and salaries for employees earning at least 55000 but less than 90000.</li>
+<li>Find employees in Pune or Mumbai whose salary is between 45000 and 70000 inclusive.</li>
+<li>Find names starting with A or ending with a; exclude HR and unknown departments.</li>
+<li>Calculate annual salaries and return the top three, with a deterministic tie-breaker.</li>
+<li>Find the second-highest distinct known salary and every employee earning it.</li>
+<li>Display names and total pay, assuming missing bonuses are zero, without replacing unknown salaries.</li>
+</ol>
+<details>
+<p><summary>Practical solutions and expected results</summary></p>
+<pre><code class="language-sql">-- 1: Asha, Imran, Sara
+SELECT name, salary FROM employees
+WHERE salary &gt;= 55000 AND salary &lt; 90000;
+
+-- 2: Asha, Ravi, Sara
+SELECT name, city, salary FROM employees
+WHERE city IN ('Pune', 'Mumbai')
+  AND salary BETWEEN 45000 AND 70000;
+
+-- 3: Asha, Neha
+SELECT name, department FROM employees
+WHERE (name LIKE 'A%' OR name LIKE '%a')
+  AND department &lt;&gt; 'HR'
+  AND department IS NOT NULL;
+
+-- 4: Neha (1080000), Asha (840000), Sara (720000)
+SELECT name, salary * 12 AS annual_salary FROM employees
+WHERE salary IS NOT NULL
+ORDER BY annual_salary DESC, id
+LIMIT 3;
+
+-- 5: Asha (70000)
+SELECT name, salary FROM employees
+WHERE salary = (
+    SELECT DISTINCT salary FROM employees
+    WHERE salary IS NOT NULL
+    ORDER BY salary DESC
+    LIMIT 1 OFFSET 1
+);
+
+-- 6: Asha 75000; Ravi 45000; Neha 90000; Imran 58000; Sara 60000
+SELECT name, salary + COALESCE(bonus, 0) AS total_pay
+FROM employees;
+</code></pre>
+<p>Expected rows are unordered unless ORDER BY is used.</p>
+</details>
+<h3>Practical scoring rubric</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Marks per query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valid syntax</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Correct business logic</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>Required output columns</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Readability</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Target: 80/100 or above. If a topic is weak, revise and solve a new question without copying the answer.</p>
+<h3>Final pre-interview checklist</h3>
+<ul>
+<li>[ ] Read the question carefully and identify the exact requested columns.</li>
+<li>[ ] Verify the schema and spelling of every identifier.</li>
+<li>[ ] Use single quotes for strings.</li>
+<li>[ ] Translate business requirements into separate conditions.</li>
+<li>[ ] Check inclusive and exclusive boundaries.</li>
+<li>[ ] Handle missing values and duplicate salaries correctly.</li>
+<li>[ ] Add a deterministic ORDER BY when necessary.</li>
+<li>[ ] Execute the query and verify the expected output.</li>
+<li>[ ] Explain why your query works and one possible edge case.</li>
+<li>[ ] Mention SQL dialect assumptions.</li>
+</ul>
+<p>Next: Database design, relationships, constraints and normalization.</p>
 <div class="pager"><a href="/sql/null/">← NULL handling</a><a href="/sql/data-types/">Data Types →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
