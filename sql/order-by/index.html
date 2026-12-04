@@ -99,7 +99,7 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>ORDER BY, LIMIT, DISTINCT</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>Always sort with ORDER BY first, then limit the rows.</p>
+<p>Use ORDER BY before LIMIT whenever the chosen rows must be predictable.</p>
 </div>
 <h2>ORDER BY</h2>
 <p>Sorts the result set. Default is <code>ASC</code> (low to high); use <code>DESC</code> for high to low.</p>
@@ -147,7 +147,7 @@ header a{white-space:nowrap}header{gap:18px}
 </code></pre>
 <ul>
 <li>SQL Server uses <code>TOP</code> or <code>OFFSET … FETCH</code></li>
-<li>Large offsets are slow because the skipped rows are still read</li>
+<li>Large offsets can be slow because the database generally still has to process skipped rows.</li>
 </ul>
 <h2>DISTINCT</h2>
 <p>Removes duplicate <strong>result rows</strong> (the whole selected tuple must match).</p>
@@ -162,7 +162,7 @@ header a{white-space:nowrap}header{gap:18px}
 </code></pre>
 <p><code>SELECT DISTINCT city, department</code> keeps unique pairs.</p>
 <h2>Logical query processing order</h2>
-<p>You write <code>SELECT</code> first, but the engine processes the clauses in this order:</p>
+<p>You write <code>SELECT</code> first, but the logical processing order is:</p>
 <ol>
 <li>FROM / JOIN</li>
 <li>WHERE</li>
@@ -171,13 +171,14 @@ header a{white-space:nowrap}header{gap:18px}
 <li>SELECT (aliases are created here)</li>
 <li>DISTINCT</li>
 <li>ORDER BY (aliases are available)</li>
-<li>LIMIT / OFFSET</li>
+<li>OFFSET, then LIMIT (skip rows, then restrict the returned count)</li>
 </ol>
 <p>That is why an alias works in <code>ORDER BY</code> but <strong>not</strong> in <code>WHERE</code>.</p>
 <h2>Second highest salary (classic interview question)</h2>
 <p>Method 1 — DISTINCT + LIMIT/OFFSET:</p>
 <pre><code class="language-sql">SELECT DISTINCT salary
 FROM employees
+WHERE salary IS NOT NULL
 ORDER BY salary DESC
 LIMIT 1 OFFSET 1;
 </code></pre>
@@ -186,7 +187,7 @@ LIMIT 1 OFFSET 1;
 --------
   70000
 </code></pre>
-<p>Method 2 — subquery (handles ties better and returns NULL if no second value exists):</p>
+<p>Method 2 — subquery (both methods handle salary ties; this one returns a single NULL if no second distinct non-NULL salary exists):</p>
 <pre><code class="language-sql">SELECT MAX(salary) AS second_highest
 FROM employees
 WHERE salary &lt; (SELECT MAX(salary) FROM employees);
@@ -215,7 +216,7 @@ Because WHERE is evaluated before SELECT (where the alias is created).</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
-<p>Use OFFSET to skip the ranks above the one you want (e.g. third highest = LIMIT 1 OFFSET 2).</p>
+<p>Use DISTINCT and exclude NULL salaries before OFFSET when finding the nth highest distinct salary (e.g. third highest = LIMIT 1 OFFSET 2).</p>
 </div>
 <div class="co co-practice">
 <p class="co-title"><span aria-hidden="true">✏️</span>Practice</p>
@@ -225,11 +226,301 @@ Because WHERE is evaluated before SELECT (where the alias is created).</p>
 </ol>
 <details>
 <p><summary>Answers</summary></p>
-<pre><code class="language-sql">SELECT * FROM employees ORDER BY salary LIMIT 1;
-SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;
+<pre><code class="language-sql">SELECT * FROM employees WHERE salary IS NOT NULL ORDER BY salary, id LIMIT 1;
+SELECT DISTINCT salary FROM employees WHERE salary IS NOT NULL ORDER BY salary DESC LIMIT 1 OFFSET 2;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>Day 3 — Sorting, top-N and pagination</h2>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>This separate six-row dataset matches the Day 1 and Day 2 learning exercises. The original repository examples above remain unchanged.</p>
+</div>
+<h3>Practice dataset (PostgreSQL)</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE day3_employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10, 2),
+    city VARCHAR(50)
+);
+
+INSERT INTO day3_employees VALUES
+    (1, 'Amit', 'IT', 60000, 'Pune'),
+    (2, 'Priya', 'HR', 45000, 'Mumbai'),
+    (3, 'Rahul', 'IT', 75000, 'Pune'),
+    (4, 'Sneha', 'Finance', 55000, 'Hyderabad'),
+    (5, 'Neha', 'IT', 65000, 'Hyderabad'),
+    (6, 'Rohit', 'HR', 40000, 'Pune');
+</code></pre>
+<p>Run the setup in a fresh session. The temporary table does not modify the existing employees table.</p>
+<h3>Syntax and logical order</h3>
+<pre><code class="language-sql">SELECT name, salary
+FROM day3_employees
+WHERE salary &gt;= 50000
+ORDER BY salary DESC, employee_id ASC
+LIMIT 3 OFFSET 0;
+</code></pre>
+<p>Expected names in order: Rahul (75000), Neha (65000), Amit (60000).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Clause</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WHERE</td>
+<td>Filter rows</td>
+</tr>
+<tr>
+<td>ORDER BY</td>
+<td>Sort results</td>
+</tr>
+<tr>
+<td>ASC</td>
+<td>Ascending (default)</td>
+</tr>
+<tr>
+<td>DESC</td>
+<td>Descending</td>
+</tr>
+<tr>
+<td>LIMIT</td>
+<td>Maximum number of rows returned</td>
+</tr>
+<tr>
+<td>OFFSET</td>
+<td>Number of rows skipped</td>
+</tr>
+<tr>
+<td>DISTINCT</td>
+<td>Remove duplicate result rows</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>DESC is not a condition. Write ORDER BY salary DESC, not WHERE salary DESC.</p>
+</div>
+<h3>Worked problems</h3>
+<h4>1. Sort salaries from highest to lowest</h4>
+<pre><code class="language-sql">SELECT name, salary
+FROM day3_employees
+ORDER BY salary DESC, employee_id;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rahul</td>
+<td style="text-align: right;">75000</td>
+</tr>
+<tr>
+<td>Neha</td>
+<td style="text-align: right;">65000</td>
+</tr>
+<tr>
+<td>Amit</td>
+<td style="text-align: right;">60000</td>
+</tr>
+<tr>
+<td>Sneha</td>
+<td style="text-align: right;">55000</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td style="text-align: right;">45000</td>
+</tr>
+<tr>
+<td>Rohit</td>
+<td style="text-align: right;">40000</td>
+</tr>
+</tbody>
+</table></div>
+<h4>2. Sort by city, then salary</h4>
+<pre><code class="language-sql">SELECT name, city, salary
+FROM day3_employees
+ORDER BY city ASC, salary DESC, employee_id;
+</code></pre>
+<p>Expected order: Neha, Sneha, Priya, Rahul, Amit, Rohit (assuming the usual alphabetical ordering of city names).</p>
+<p>Later sort columns break ties in earlier columns. An immutable unique key makes ties deterministic.</p>
+<h4>3. Top three highest-paid employees</h4>
+<pre><code class="language-sql">SELECT name, salary
+FROM day3_employees
+WHERE salary IS NOT NULL
+ORDER BY salary DESC, employee_id
+LIMIT 3;
+</code></pre>
+<p>Expected: Rahul, Neha, Amit.</p>
+<h4>4. Pagination: two employees per page</h4>
+<pre><code class="language-sql">-- Page 1
+SELECT name, salary FROM day3_employees
+ORDER BY salary DESC, employee_id LIMIT 2 OFFSET 0;
+
+-- Page 2
+SELECT name, salary FROM day3_employees
+ORDER BY salary DESC, employee_id LIMIT 2 OFFSET 2;
+
+-- Page 3
+SELECT name, salary FROM day3_employees
+ORDER BY salary DESC, employee_id LIMIT 2 OFFSET 4;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">Page</th>
+<th style="text-align: right;">Offset</th>
+<th>Expected names</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>Rahul, Neha</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td>Amit, Sneha</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+<td>Priya, Rohit</td>
+</tr>
+</tbody>
+</table></div>
+<p>Formula for a one-based page: OFFSET = (page - 1) * page_size.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>For large changing tables, consider keyset pagination. Example: ORDER BY employee_id LIMIT 2 with WHERE employee_id &gt; :last_seen_id on subsequent pages. The named parameter is supplied by application code.</p>
+</div>
+<h4>5. Second-highest distinct salary</h4>
+<pre><code class="language-sql">SELECT DISTINCT salary
+FROM day3_employees
+WHERE salary IS NOT NULL
+ORDER BY salary DESC
+LIMIT 1 OFFSET 1;
+</code></pre>
+<p>Expected: 65000. For the third-highest distinct salary, use OFFSET 2 (60000).</p>
+<p><strong>Ties:</strong> If two employees earn the highest salary, the second result row is not necessarily the second distinct salary. DISTINCT solves this when only the salary value is requested.</p>
+<p>To return every employee tied at the second-highest distinct salary:</p>
+<pre><code class="language-sql">SELECT name, salary
+FROM day3_employees
+WHERE salary = (
+    SELECT DISTINCT salary
+    FROM day3_employees
+    WHERE salary IS NOT NULL
+    ORDER BY salary DESC
+    LIMIT 1 OFFSET 1
+)
+ORDER BY employee_id;
+</code></pre>
+<p>Expected: Neha (65000).</p>
+<h4>6. Sort using a calculated alias</h4>
+<pre><code class="language-sql">SELECT name, salary * 12 AS annual_salary
+FROM day3_employees
+ORDER BY annual_salary DESC, employee_id
+LIMIT 2;
+</code></pre>
+<p>Expected: Rahul (900000), Neha (780000).</p>
+<h3>NULL ordering (PostgreSQL and MySQL)</h3>
+<p>PostgreSQL defaults to NULLS LAST for ASC and NULLS FIRST for DESC. Use explicit NULLS LAST / NULLS FIRST when required.</p>
+<pre><code class="language-sql">SELECT name, salary FROM day3_employees
+ORDER BY salary DESC NULLS LAST, employee_id;
+</code></pre>
+<p>MySQL does not support that NULLS LAST syntax. One alternative is ORDER BY salary IS NULL, salary DESC, employee_id.</p>
+<h3>Role-specific applications</h3>
+<ul>
+<li>Data Analyst: rank high-value customers or top-selling products by a metric.</li>
+<li>Data Scientist: sort observations by timestamp and use LIMIT for data inspection, not as a representative random sample.</li>
+<li>SDE: expose stable paginated API results using a unique tie-breaker; bind limit and offset parameters, and allowlist dynamic sort columns.</li>
+</ul>
+<h3>Common interview mistakes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WHERE salary DESC</td>
+<td>ORDER BY salary DESC</td>
+</tr>
+<tr>
+<td>LIMIT before ORDER BY</td>
+<td>ORDER BY ... LIMIT ...</td>
+</tr>
+<tr>
+<td>LIMIT 3 without sorting</td>
+<td>Sort by the intended metric first</td>
+</tr>
+<tr>
+<td>OFFSET 2 for the second result</td>
+<td>OFFSET 1 (skip one)</td>
+</tr>
+<tr>
+<td>Second-highest salary without DISTINCT</td>
+<td>Deduplicate salary and exclude NULL</td>
+</tr>
+<tr>
+<td>Non-unique sorting with pagination</td>
+<td>Include a unique tie-breaker</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Sort employee names alphabetically.</li>
+<li>Show the lowest three known salaries.</li>
+<li>Show the two highest-paid IT employees.</li>
+<li>Sort by department, then salary descending.</li>
+<li>Show unique cities in alphabetical order.</li>
+<li>Return page 2 of a three-row salary-descending listing.</li>
+<li>Find the third-highest distinct salary.</li>
+<li>Display names and annual salaries, sorted by annual salary descending.</li>
+<li>Find all employees with the second-highest distinct salary.</li>
+<li>Explain why sorting only by salary can cause unstable pagination when salaries tie.</li>
+</ol>
+<details>
+<p><summary>Solutions</summary></p>
+<pre><code class="language-sql">SELECT name FROM day3_employees ORDER BY name, employee_id;
+SELECT name, salary FROM day3_employees WHERE salary IS NOT NULL ORDER BY salary, employee_id LIMIT 3;
+SELECT name, salary FROM day3_employees WHERE department = 'IT' AND salary IS NOT NULL ORDER BY salary DESC, employee_id LIMIT 2;
+SELECT name, department, salary FROM day3_employees ORDER BY department, salary DESC, employee_id;
+SELECT DISTINCT city FROM day3_employees ORDER BY city;
+SELECT name, salary FROM day3_employees ORDER BY salary DESC, employee_id LIMIT 3 OFFSET 3;
+SELECT DISTINCT salary FROM day3_employees WHERE salary IS NOT NULL ORDER BY salary DESC LIMIT 1 OFFSET 2;
+SELECT name, salary * 12 AS annual_salary FROM day3_employees ORDER BY annual_salary DESC, employee_id;
+SELECT name, salary FROM day3_employees WHERE salary = (SELECT DISTINCT salary FROM day3_employees WHERE salary IS NOT NULL ORDER BY salary DESC LIMIT 1 OFFSET 1) ORDER BY employee_id;
+</code></pre>
+<ol start="10">
+<li>If multiple rows tie, their relative order is unspecified without another sort key. Add employee_id to break ties; changes between page requests can still affect offset pagination.</li>
+</ol>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li><strong>ASC vs DESC?</strong> Low to high vs high to low.</li>
+<li><strong>LIMIT vs OFFSET?</strong> Restrict result count vs skip rows.</li>
+<li><strong>Why does ORDER BY work with SELECT aliases?</strong> Aliases are available at that logical stage.</li>
+<li><strong>Second row vs second-highest distinct salary?</strong> Duplicate salaries can make them different.</li>
+<li><strong>What if no second distinct salary exists?</strong> LIMIT/OFFSET returns zero rows; the MAX subquery method returns one row with NULL.</li>
+<li><strong>Why is large OFFSET expensive?</strong> The database generally must process skipped rows.</li>
+<li><strong>Is pagination deterministic without ORDER BY?</strong> No.</li>
+<li><strong>Can an index help sorting?</strong> A matching index may avoid an explicit sort; the optimizer chooses the plan.</li>
+</ul>
+<p>Next: <a href="../05-null-handling/notes.md">NULL handling</a>.</p>
 <div class="pager"><a href="/sql/where/">← WHERE and operators</a><a href="/sql/null/">NULL handling →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
