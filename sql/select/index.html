@@ -99,10 +99,10 @@ header a{white-space:nowrap}header{gap:18px}
 <h1>SELECT</h1>
 <div class="co co-learn">
 <p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
-<p>SELECT only reads data. It never changes the stored table.</p>
+<p>An ordinary SELECT retrieves data without modifying stored rows.</p>
 </div>
 <h2>What it does</h2>
-<p><code>SELECT</code> retrieves data. The result set is itself a temporary table.</p>
+<p><code>SELECT</code> retrieves data. The result set is a set of rows and columns, not a newly stored table.</p>
 <pre><code class="language-sql">SELECT columns          -- what to return
 FROM table_name;        -- where the data lives
 </code></pre>
@@ -166,7 +166,7 @@ FROM table_name;        -- where the data lives
  NULL
 </code></pre>
 <h2>Integer division trap</h2>
-<p>Dividing two integers truncates the decimal part.</p>
+<p>In PostgreSQL, dividing two integers with <code>/</code> truncates the decimal part. In MySQL, <code>/</code> performs fractional division and <code>DIV</code> performs integer division.</p>
 <pre><code class="language-sql">SELECT 7 / 2 AS whole, 7 / 2.0 AS decimal_result;
 </code></pre>
 <p>Output:</p>
@@ -183,18 +183,18 @@ FROM table_name;        -- where the data lives
 <ul>
 <li>Transfers more data than needed</li>
 <li>Can prevent the use of a covering index</li>
-<li>Breaks when columns are added, removed or reordered</li>
+<li>May break consumers that depend on a fixed result shape when columns are added, removed or reordered</li>
 </ul>
 <p><strong>Can SELECT run without FROM?</strong><br />
 Yes in PostgreSQL and MySQL: <code>SELECT 1 + 1;</code> or <code>SELECT NOW();</code></p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p>Integer division drops the decimals. Cast or use a decimal literal if you need the fractional part.</p>
+<p>In PostgreSQL, integer division drops the fractional part. Cast or use a decimal literal if you need it.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
 <blockquote>
-<p>"SELECT is how I ask the database to show me specific columns (or calculations) from a table. It only reads; it never changes the stored data."</p>
+<p>"SELECT is how I ask the database to show me specific columns (or calculations) from a table. An ordinary SELECT reads data without changing the stored rows."</p>
 </blockquote>
 </div>
 <div class="co co-interview">
@@ -220,7 +220,284 @@ Performance, index usage and fragility to schema changes.</p>
 SELECT name, salary * 1.10 AS new_salary FROM employees;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>Day 1 — SELECT revision and interview practice</h2>
+<div class="co co-learn">
+<p class="co-title"><span aria-hidden="true">📘</span>Key learning</p>
+<p>This section uses a separate six-row learning dataset, consistent with the Day 2 filtering exercises. Earlier examples retain the repository's original employee dataset.</p>
+</div>
+<h3>Practice dataset (PostgreSQL)</h3>
+<p>Run in a fresh session. This temporary table leaves the existing <code>employees</code> table untouched.</p>
+<pre><code class="language-sql">CREATE TEMP TABLE day1_employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10, 2),
+    city VARCHAR(50)
+);
+
+INSERT INTO day1_employees VALUES
+    (1, 'Amit', 'IT', 60000, 'Pune'),
+    (2, 'Priya', 'HR', 45000, 'Mumbai'),
+    (3, 'Rahul', 'IT', 75000, 'Pune'),
+    (4, 'Sneha', 'Finance', 55000, 'Hyderabad'),
+    (5, 'Neha', 'IT', 65000, 'Hyderabad'),
+    (6, 'Rohit', 'HR', 40000, 'Pune');
+</code></pre>
+<h3>SELECT essentials</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All columns</td>
+<td><code>SELECT * FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td>Specific columns</td>
+<td><code>SELECT name, salary FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td>Unique values</td>
+<td><code>SELECT DISTINCT department FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td>Unique combinations</td>
+<td><code>SELECT DISTINCT department, city FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td>Rename output column</td>
+<td><code>SELECT name AS employee_name FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td>Calculate a value</td>
+<td><code>SELECT salary * 12 AS annual_salary FROM day1_employees;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>DISTINCT — remove duplicate result rows</h3>
+<pre><code class="language-sql">SELECT DISTINCT department
+FROM day1_employees;
+</code></pre>
+<p>Expected result: IT, HR, Finance (three distinct departments).</p>
+<pre><code class="language-sql">SELECT DISTINCT department, city
+FROM day1_employees;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>department</th>
+<th>city</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IT</td>
+<td>Pune</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Mumbai</td>
+</tr>
+<tr>
+<td>Finance</td>
+<td>Hyderabad</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>Hyderabad</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Pune</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>DISTINCT applies to the entire selected row. It does not delete stored duplicates or independently deduplicate every selected column. Multiple NULL values in the same selected position are treated as duplicates for DISTINCT.</p>
+</div>
+<h3>Column aliases</h3>
+<pre><code class="language-sql">SELECT name AS employee_name,
+       salary AS monthly_salary
+FROM day1_employees;
+</code></pre>
+<p>An alias is a temporary result label. It is not a permanent change to the schema.</p>
+<div class="co co-tip">
+<p class="co-title"><span aria-hidden="true">💡</span>Tip</p>
+<p>Use meaningful names such as <code>annual_salary</code>, <code>monthly_salary</code> and <code>total_compensation</code>.</p>
+</div>
+<h3>Calculations in SQL</h3>
+<pre><code class="language-sql">SELECT name,
+       salary AS monthly_salary,
+       salary * 12 AS annual_salary,
+       salary * 1.10 AS revised_monthly_salary
+FROM day1_employees;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">monthly_salary</th>
+<th style="text-align: right;">annual_salary</th>
+<th style="text-align: right;">revised_monthly_salary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amit</td>
+<td style="text-align: right;">60000</td>
+<td style="text-align: right;">720000</td>
+<td style="text-align: right;">66000</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td style="text-align: right;">45000</td>
+<td style="text-align: right;">540000</td>
+<td style="text-align: right;">49500</td>
+</tr>
+<tr>
+<td>Rahul</td>
+<td style="text-align: right;">75000</td>
+<td style="text-align: right;">900000</td>
+<td style="text-align: right;">82500</td>
+</tr>
+<tr>
+<td>Sneha</td>
+<td style="text-align: right;">55000</td>
+<td style="text-align: right;">660000</td>
+<td style="text-align: right;">60500</td>
+</tr>
+<tr>
+<td>Neha</td>
+<td style="text-align: right;">65000</td>
+<td style="text-align: right;">780000</td>
+<td style="text-align: right;">71500</td>
+</tr>
+<tr>
+<td>Rohit</td>
+<td style="text-align: right;">40000</td>
+<td style="text-align: right;">480000</td>
+<td style="text-align: right;">44000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Assume salary is monthly. Calculated values in an ordinary SELECT do not update the stored salary.</p>
+<h3>Common mistakes</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Incorrect approach</th>
+<th>Correct approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SELECT names FROM day1_employees;</code></td>
+<td>Use the actual column: <code>name</code>.</td>
+</tr>
+<tr>
+<td><code>SELECT department DISTINCT FROM day1_employees;</code></td>
+<td><code>SELECT DISTINCT department FROM day1_employees;</code></td>
+</tr>
+<tr>
+<td><code>SELECT name salary FROM day1_employees;</code> when two columns are needed</td>
+<td>Separate columns with a comma: <code>SELECT name, salary</code>. Without the comma, salary can be interpreted as an alias.</td>
+</tr>
+<tr>
+<td>Assuming DISTINCT modifies data</td>
+<td>It only removes duplicates in the result.</td>
+</tr>
+<tr>
+<td>Assuming a SELECT alias is available in WHERE</td>
+<td>Repeat the expression or use a subquery/CTE.</td>
+</tr>
+<tr>
+<td>Assuming results always return in insertion order</td>
+<td>Use ORDER BY for a guaranteed ordering.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Role-specific examples</h3>
+<p><strong>Data Analyst — identify departmental coverage</strong></p>
+<pre><code class="language-sql">SELECT DISTINCT department, city
+FROM day1_employees;
+</code></pre>
+<p><strong>Data Scientist — choose input variables and the target</strong></p>
+<pre><code class="language-sql">SELECT department, city, salary
+FROM day1_employees;
+</code></pre>
+<p>Department and city are possible input features, salary is the supervised-learning target. More data, encoding and validation would be needed for an actual model.</p>
+<p><strong>Software Engineer — retrieve only the fields needed by an employee-list API</strong></p>
+<pre><code class="language-sql">SELECT employee_id, name, department
+FROM day1_employees;
+</code></pre>
+<p>Avoid exposing unnecessary fields such as salary and avoid relying on SELECT * in application code.</p>
+<h3>Practice questions</h3>
+<ol>
+<li>Display all employee records.</li>
+<li>Display employee names and departments.</li>
+<li>Display employee IDs, names and salaries.</li>
+<li>Find all unique departments.</li>
+<li>Find all unique cities.</li>
+<li>Find unique combinations of department and city.</li>
+<li>Rename name to employee_name and city to location in the result.</li>
+<li>Calculate each employee's annual salary.</li>
+<li>Calculate a 15% one-time bonus based on monthly salary.</li>
+<li>Calculate annual compensation including a one-time bonus of 10000.</li>
+</ol>
+<details>
+<p><summary>Practice solutions</summary></p>
+<pre><code class="language-sql">SELECT * FROM day1_employees;
+SELECT name, department FROM day1_employees;
+SELECT employee_id, name, salary FROM day1_employees;
+SELECT DISTINCT department FROM day1_employees;
+SELECT DISTINCT city FROM day1_employees;
+SELECT DISTINCT department, city FROM day1_employees;
+SELECT name AS employee_name, city AS location FROM day1_employees;
+SELECT name, salary * 12 AS annual_salary FROM day1_employees;
+SELECT name, salary * 0.15 AS bonus FROM day1_employees;
+SELECT name, salary * 12 + 10000 AS total_compensation FROM day1_employees;
+</code></pre>
+<p>Expected distinct departments: IT, HR, Finance.
+Expected distinct cities: Pune, Mumbai, Hyderabad.
+Unique department/city combinations: five.</p>
+</details>
+<h3>Interview questions and answers</h3>
+<p><strong>What is projection in SQL?</strong><br />
+Choosing columns or expressions to return in the result.</p>
+<p><strong>What is the difference between SELECT and SELECT DISTINCT?</strong><br />
+Ordinary SELECT retains duplicate result rows. SELECT DISTINCT removes duplicates across all selected expressions.</p>
+<p><strong>What is the difference between an alias and renaming a column?</strong><br />
+An alias changes a query's output label; renaming changes the schema.</p>
+<p><strong>Why retrieve named columns instead of SELECT *?</strong><br />
+It reduces unnecessary data transfer, limits exposed fields, and makes result shapes more predictable. It can also enable suitable index-only access.</p>
+<p><strong>Can SELECT calculate a value without changing the table?</strong><br />
+Yes. For example, <code>SELECT salary * 12 AS annual_salary FROM day1_employees;</code>.</p>
+<p><strong>Can SELECT work without a FROM clause?</strong><br />
+Yes in PostgreSQL and MySQL, for example <code>SELECT 1 + 1;</code>.</p>
+<p><strong>What is the difference between NULL, zero and an empty string?</strong><br />
+NULL represents missing or unknown information. Zero is a numeric value, and an empty string has zero characters.</p>
+<p><strong>Does SQL guarantee result order?</strong><br />
+No. Use ORDER BY for a guaranteed ordering. The result tables in these notes illustrate matching values, not a guaranteed row sequence.</p>
+<p><strong>What is the logical execution order?</strong><br />
+FROM → WHERE (if present) → SELECT → DISTINCT (if present). The actual execution plan can differ.</p>
+<h3>Interview readiness checklist</h3>
+<ul>
+<li>[ ] Verify all column names against the schema.</li>
+<li>[ ] Separate selected columns with commas.</li>
+<li>[ ] Understand the difference between SELECT and DISTINCT.</li>
+<li>[ ] Write meaningful column aliases.</li>
+<li>[ ] Calculate annual salaries and bonuses.</li>
+<li>[ ] Explain why SELECT * can be problematic in production.</li>
+<li>[ ] Remember that output order is not guaranteed without ORDER BY.</li>
+</ul>
+<p>Next: <a href="../03-where-and-operators/notes.md">WHERE and operators</a>.</p>
 <div class="pager"><a href="/sql/introduction/">← Introduction to SQL</a><a href="/sql/where/">WHERE and operators →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
