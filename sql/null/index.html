@@ -114,10 +114,12 @@ header a{white-space:nowrap}header{gap:18px}
 </div>
 <h2>Three-valued logic</h2>
 <p>A condition can evaluate to TRUE, FALSE or <strong>UNKNOWN</strong>.<br />
-Any comparison involving NULL yields UNKNOWN, and <code>WHERE</code> only keeps rows that are TRUE.</p>
-<p>These return no rows:</p>
+Ordinary comparisons such as =, &lt;&gt; and &gt; involving NULL yield UNKNOWN, and <code>WHERE</code> only keeps rows that are TRUE. NULL predicates such as IS NULL are exceptions.</p>
+<p>This returns no rows:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE bonus = NULL;
-SELECT name FROM employees WHERE bonus &lt;&gt; 0;   -- when bonus is NULL
+</code></pre>
+<p>The following returns Asha and Imran, but excludes NULL bonuses and zero bonuses:</p>
+<pre><code class="language-sql">SELECT name FROM employees WHERE bonus &lt;&gt; 0;
 </code></pre>
 <p>Correct way:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE bonus IS NULL;
@@ -129,7 +131,7 @@ SELECT name FROM employees WHERE bonus &lt;&gt; 0;   -- when bonus is NULL
  Sara
 </code></pre>
 <h2>NULL in calculations</h2>
-<p>Any arithmetic operation with NULL produces NULL.<br />
+<p>Ordinary arithmetic such as addition, subtraction, multiplication and division propagates NULL.<br />
 <code>COALESCE(a, b, c, …)</code> returns the first non-NULL argument.</p>
 <pre><code class="language-sql">SELECT name,
        salary + bonus AS wrong_total,
@@ -172,7 +174,7 @@ FROM employees;
         5 |          3 |      2667 |    1600
 </code></pre>
 <h3>3. NOT IN with NULL returns nothing</h3>
-<p>If the list contains a NULL, <code>NOT IN</code> evaluates to UNKNOWN for every row and returns an empty result:</p>
+<p>If the list contains a NULL, matching non-NULL values evaluate to FALSE; other values evaluate to UNKNOWN. WHERE retains neither, so this query returns no rows:</p>
 <pre><code class="language-sql">SELECT name FROM employees WHERE city NOT IN ('Pune', NULL);
 </code></pre>
 <h3>4. NULLIF</h3>
@@ -192,7 +194,7 @@ FROM employees;
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Does NULL equal NULL?</strong><br />
-No. The result is UNKNOWN.</p>
+An ordinary equality comparison, NULL = NULL, evaluates to UNKNOWN.</p>
 <p><strong>Where do NULLs sort?</strong><br />
 Engine-dependent. In PostgreSQL the default is NULLS LAST for ASC and NULLS FIRST for DESC. You can control it with <code>NULLS FIRST</code> / <code>NULLS LAST</code>.</p>
 <p><strong>What is the difference between COUNT(*) and COUNT(column)?</strong><br />
@@ -214,7 +216,245 @@ Engine-dependent. In PostgreSQL the default is NULLS LAST for ASC and NULLS FIRS
 SELECT name, COALESCE(department, 'Not assigned') AS department FROM employees;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>Day 3 continued — Missing values and data quality</h2>
+<h3>Practice dataset (PostgreSQL)</h3>
+<p>This deliberately modified six-row fixture includes missing salaries, departments and bonuses to teach NULL. The original employee tables remain untouched.</p>
+<pre><code class="language-sql">CREATE TEMP TABLE null_employees (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    department VARCHAR(50),
+    salary DECIMAL(10, 2),
+    bonus DECIMAL(10, 2),
+    city VARCHAR(50)
+);
+
+INSERT INTO null_employees VALUES
+    (1, 'Amit', 'IT', 60000, 5000, 'Pune'),
+    (2, 'Priya', 'HR', 45000, NULL, 'Mumbai'),
+    (3, 'Rahul', 'IT', 75000, 0, 'Pune'),
+    (4, 'Sneha', 'Finance', 55000, 3000, 'Hyderabad'),
+    (5, 'Neha', 'IT', 65000, NULL, 'Hyderabad'),
+    (6, 'Rohit', NULL, NULL, NULL, 'Pune');
+</code></pre>
+<h3>NULL vs zero vs empty string</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NULL</td>
+<td>Unknown, missing or inapplicable</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Known numeric zero</td>
+</tr>
+<tr>
+<td>''</td>
+<td>Known empty text in PostgreSQL and MySQL</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co co-hint">
+<p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
+<p>Do not replace every missing value with zero. An unknown salary is not evidence that an employee earns nothing.</p>
+</div>
+<h3>Three-valued logic</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NULL = NULL</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td>NULL &lt;&gt; 0</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td>NULL &gt; 50000</td>
+<td>UNKNOWN</td>
+</tr>
+<tr>
+<td>NULL IS NULL</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>0 IS NULL</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>TRUE OR UNKNOWN</td>
+<td>TRUE</td>
+</tr>
+<tr>
+<td>FALSE AND UNKNOWN</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>NOT UNKNOWN</td>
+<td>UNKNOWN</td>
+</tr>
+</tbody>
+</table></div>
+<p>WHERE includes only TRUE. This matters when filtering out records with missing values.</p>
+<h3>Worked problems</h3>
+<h4>1. Find missing or known values</h4>
+<pre><code class="language-sql">SELECT name FROM null_employees WHERE salary IS NULL;
+SELECT name FROM null_employees WHERE bonus IS NOT NULL;
+</code></pre>
+<p>Missing salary: Rohit. Known bonus: Amit, Rahul, Sneha (including zero).</p>
+<h4>2. Include employees whose department is not IT, including missing departments</h4>
+<pre><code class="language-sql">SELECT name, department
+FROM null_employees
+WHERE department &lt;&gt; 'IT' OR department IS NULL;
+</code></pre>
+<p>Expected: Priya, Sneha, Rohit.</p>
+<p>PostgreSQL offers a NULL-safe equivalent: WHERE department IS DISTINCT FROM 'IT'. MySQL offers the NULL-safe equality operator &lt;=&gt;.</p>
+<h4>3. Display a bonus default without changing stored records</h4>
+<pre><code class="language-sql">SELECT name, bonus, COALESCE(bonus, 0) AS display_bonus
+FROM null_employees;
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>name</th>
+<th style="text-align: right;">bonus</th>
+<th style="text-align: right;">display_bonus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Amit</td>
+<td style="text-align: right;">5000</td>
+<td style="text-align: right;">5000</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td style="text-align: right;">NULL</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Rahul</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Sneha</td>
+<td style="text-align: right;">3000</td>
+<td style="text-align: right;">3000</td>
+</tr>
+<tr>
+<td>Neha</td>
+<td style="text-align: right;">NULL</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Rohit</td>
+<td style="text-align: right;">NULL</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Only use this default when treating a missing bonus as zero is appropriate for the business requirement. COALESCE changes the output, not the stored value.</p>
+<h4>4. Count complete and missing values</h4>
+<pre><code class="language-sql">SELECT COUNT(*) AS total_employees,
+       COUNT(salary) AS known_salaries,
+       COUNT(*) - COUNT(salary) AS missing_salaries,
+       COUNT(bonus) AS known_bonuses
+FROM null_employees;
+</code></pre>
+<p>Expected: total = 6, known salaries = 5, missing salaries = 1, known bonuses = 3.</p>
+<h4>5. Understand how NULL changes averages</h4>
+<pre><code class="language-sql">SELECT AVG(bonus) AS average_known_bonus,
+       AVG(COALESCE(bonus, 0)) AS average_assuming_zero
+FROM null_employees;
+</code></pre>
+<p>Known-bonus average = 8000 / 3 ≈ 2666.67. Assuming missing bonuses are zero changes the denominator to 6, giving ≈ 1333.33. Neither is automatically the right business metric.</p>
+<h4>6. Avoid divide-by-zero</h4>
+<pre><code class="language-sql">SELECT name, salary / NULLIF(bonus, 0) AS ratio
+FROM null_employees;
+</code></pre>
+<p>Amit: 12; Sneha: approximately 18.33; remaining ratios: NULL.</p>
+<p>NULLIF returns NULL if its two arguments are equal, otherwise its first argument.</p>
+<h4>7. NOT IN with NULL</h4>
+<pre><code class="language-sql">SELECT name FROM null_employees
+WHERE city NOT IN ('Pune', NULL);
+</code></pre>
+<p>Expected: no rows. Matching Pune rows fail the first comparison, and non-Pune rows evaluate to UNKNOWN. When excluding matches from a subquery, consider NOT EXISTS or remove NULLs from the subquery as appropriate.</p>
+<h4>8. Sort missing salaries after known ones</h4>
+<pre><code class="language-sql">SELECT name, salary
+FROM null_employees
+ORDER BY salary DESC NULLS LAST, employee_id;
+</code></pre>
+<p>Expected order: Rahul, Neha, Amit, Sneha, Priya, Rohit.</p>
+<h3>Role-specific examples</h3>
+<ul>
+<li><strong>Data Analyst:</strong> Report missing-value counts alongside averages; distinguish known zero from missing values.</li>
+<li><strong>Data Scientist:</strong> Inspect missingness before choosing an imputation strategy. When fitting an imputer, learn its parameters from training data only to avoid leakage.</li>
+<li><strong>SDE:</strong> Use IS NULL for missing values, map nullable database fields correctly, and define defaults only where the business rules justify them.</li>
+</ul>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Find employees with a missing bonus.</li>
+<li>Find employees with a known zero bonus.</li>
+<li>Find employees with known salaries but missing bonuses.</li>
+<li>Return the text 'Unassigned' for missing departments.</li>
+<li>Count missing bonuses.</li>
+<li>Find employees with departments other than HR, including NULL.</li>
+<li>Calculate total compensation as salary plus bonus, assuming missing bonuses are zero but preserving unknown salaries.</li>
+<li>Return the two highest known salaries.</li>
+<li>Explain what happens with WHERE bonus = NULL.</li>
+<li>Explain COUNT(*) versus COUNT(bonus), and AVG(bonus) versus AVG(COALESCE(bonus, 0)).</li>
+</ol>
+<details>
+<p><summary>Solutions</summary></p>
+<pre><code class="language-sql">SELECT name FROM null_employees WHERE bonus IS NULL;
+SELECT name FROM null_employees WHERE bonus = 0;
+SELECT name FROM null_employees WHERE salary IS NOT NULL AND bonus IS NULL;
+SELECT name, COALESCE(department, 'Unassigned') AS department FROM null_employees;
+SELECT COUNT(*) - COUNT(bonus) AS missing_bonuses FROM null_employees;
+SELECT name FROM null_employees WHERE department &lt;&gt; 'HR' OR department IS NULL;
+SELECT name, salary + COALESCE(bonus, 0) AS compensation FROM null_employees;
+SELECT name, salary FROM null_employees WHERE salary IS NOT NULL ORDER BY salary DESC, employee_id LIMIT 2;
+</code></pre>
+<ol start="9">
+<li>An ordinary comparison with NULL returns UNKNOWN; WHERE excludes those rows. Use IS NULL.</li>
+<li>COUNT(*) = 6, COUNT(bonus) = 3. AVG(bonus) uses the three known bonuses, while AVG(COALESCE(bonus, 0)) uses all six rows with missing bonuses treated as zero.</li>
+</ol>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li><strong>NULL vs zero?</strong> Unknown vs known numeric zero.</li>
+<li><strong>IS NULL vs = NULL?</strong> IS NULL tests missingness; equality with NULL produces UNKNOWN.</li>
+<li><strong>COALESCE vs NULLIF?</strong> First non-NULL argument vs NULL when the two arguments are equal.</li>
+<li><strong>Does COUNT(column) count zero?</strong> Yes; it excludes NULL, not zero.</li>
+<li><strong>Do SUM and AVG ignore NULL?</strong> Yes; if all values are NULL or there are no input rows, these aggregates return NULL.</li>
+<li><strong>Can NULL affect NOT IN?</strong> Yes; it can cause otherwise unmatched rows to evaluate to UNKNOWN.</li>
+<li><strong>Does DISTINCT keep multiple identical NULLs?</strong> No; identical selected result rows containing NULL collapse into one.</li>
+<li><strong>What is NULL-safe equality?</strong> PostgreSQL IS NOT DISTINCT FROM treats two NULLs as equal; MySQL has &lt;=&gt;.</li>
+</ul>
+<h3>Interview readiness checklist</h3>
+<ul>
+<li>[ ] Use IS NULL and IS NOT NULL correctly.</li>
+<li>[ ] Explain SQL three-valued logic.</li>
+<li>[ ] Distinguish unknown values from zero.</li>
+<li>[ ] Use COALESCE and NULLIF appropriately.</li>
+<li>[ ] Explain how missingness changes aggregate denominators.</li>
+<li>[ ] Handle NULLs in sorting and top-N salary questions.</li>
+<li>[ ] Avoid NOT IN with nullable values unless the semantics are intentional.</li>
+</ul>
 <div class="pager"><a href="/sql/order-by/">← ORDER BY, LIMIT, DISTINCT</a><a href="/sql/interview-checklist/">Interview Checklist (Basics) →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
