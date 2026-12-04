@@ -162,22 +162,22 @@ DROP TABLE students;              -- removes the table completely
 </tr>
 <tr>
 <td>Triggers</td>
-<td>Yes</td>
-<td>No</td>
-<td>—</td>
+<td>DELETE triggers</td>
+<td>PostgreSQL TRUNCATE triggers, not row DELETE triggers</td>
+<td>Engine-dependent</td>
 </tr>
 <tr>
 <td>Rollback</td>
-<td>Usually yes</td>
+<td>Transactional engines</td>
 <td>Engine-dependent</td>
-<td>No</td>
+<td>Engine-dependent (PostgreSQL supports ordinary transactional DROP TABLE)</td>
 </tr>
 </tbody>
 </table></div>
 <p>In PostgreSQL, <code>TRUNCATE</code> can be rolled back inside a transaction. In MySQL and Oracle it usually auto-commits.</p>
 <div class="co co-alert">
 <p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
-<p><code>DROP</code> permanently removes the table and all its data. Always confirm you are connected to the correct database.</p>
+<p><code>DROP</code> removes the table and its data when committed. Always confirm you are connected to the correct database.</p>
 </div>
 <div class="co co-explain">
 <p class="co-title"><span aria-hidden="true">🗣️</span>Explain it to someone</p>
@@ -190,7 +190,7 @@ DROP TABLE students;              -- removes the table completely
 <p><strong>What is the difference between DELETE, TRUNCATE and DROP?</strong><br />
 See the table above. DELETE is DML and can filter rows; TRUNCATE and DROP are DDL.</p>
 <p><strong>Is TRUNCATE faster than DELETE?</strong><br />
-Yes, usually, because it deallocates pages instead of deleting rows one by one and does not fire row-level triggers.</p>
+Yes, usually, because it can remove data without processing individual row deletions.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
@@ -208,7 +208,83 @@ Yes, usually, because it deallocates pages instead of deleting rows one by one a
 ALTER TABLE books ADD COLUMN price NUMERIC(8,2);
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>DDL — practical schema evolution</h2>
+<p>Use a fresh PostgreSQL practice session. The following changes are made only to a temporary table.</p>
+<h3>Create a table with named constraints</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_orders (
+    order_id BIGINT PRIMARY KEY,
+    amount NUMERIC(12,2) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    CONSTRAINT amount_nonnegative CHECK (amount &gt;= 0)
+);
+INSERT INTO demo_orders (order_id, amount)
+VALUES (1, 1200), (2, 799);
+</code></pre>
+<h3>Evolve the schema</h3>
+<pre><code class="language-sql">ALTER TABLE demo_orders ADD COLUMN customer_email VARCHAR(150);
+ALTER TABLE demo_orders RENAME COLUMN customer_email TO email;
+ALTER TABLE demo_orders ALTER COLUMN email TYPE VARCHAR(200);
+ALTER TABLE demo_orders ADD CONSTRAINT valid_status
+    CHECK (status IN ('PENDING', 'PAID', 'CANCELLED'));
+SELECT * FROM demo_orders ORDER BY order_id;
+</code></pre>
+<p>Existing records are retained; email is initially NULL. Before adding NOT NULL to a populated column, backfill missing values or otherwise ensure every row has a valid value.</p>
+<h3>Test transaction behavior (PostgreSQL)</h3>
+<pre><code class="language-sql">BEGIN;
+TRUNCATE TABLE demo_orders;
+SELECT COUNT(*) FROM demo_orders; -- 0
+ROLLBACK;
+SELECT COUNT(*) FROM demo_orders; -- 2
+</code></pre>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>DROP and TRUNCATE are destructive when committed. MySQL commonly commits DDL implicitly; do not assume PostgreSQL rollback behavior transfers to another database.</p>
+</div>
+<h3>Schema migrations for SDEs</h3>
+<ol>
+<li>Review the migration and dependencies.</li>
+<li>Add a nullable column or suitable default.</li>
+<li>Backfill and verify existing rows.</li>
+<li>Enforce constraints.</li>
+<li>Update application code and monitor.</li>
+<li>Have a recovery strategy.</li>
+</ol>
+<p>For large production tables consider locking, migration duration, dependent objects and backward compatibility. Never run a destructive migration just to test syntax.</p>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Create a temporary books table with a primary key, title and price.</li>
+<li>Add a nullable ISBN column.</li>
+<li>Rename title to book_title.</li>
+<li>Add a constraint preventing negative prices.</li>
+<li>Explain how to remove all rows but preserve columns.</li>
+<li>Explain why DROP TABLE is dangerous and how PostgreSQL rollback differs from MySQL.</li>
+</ol>
+<details>
+<p><summary>Solutions</summary></p>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_books (
+    id INT PRIMARY KEY, title VARCHAR(100), price NUMERIC(10,2)
+);
+ALTER TABLE demo_books ADD COLUMN isbn VARCHAR(20);
+ALTER TABLE demo_books RENAME COLUMN title TO book_title;
+ALTER TABLE demo_books ADD CONSTRAINT price_nonnegative CHECK (price &gt;= 0);
+-- On intended practice data only:
+TRUNCATE TABLE demo_books;
+</code></pre>
+<p>DROP removes the definition and data. PostgreSQL supports transactional rollback of ordinary table DDL, whereas MySQL commonly implicitly commits DDL.</p>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>CREATE vs ALTER? Define a new object versus modify an existing definition.</li>
+<li>DELETE vs TRUNCATE? Filtered row removal versus whole-table emptying; trigger and transaction behavior differs.</li>
+<li>DROP vs TRUNCATE? Drop removes the definition too.</li>
+<li>Does IF EXISTS protect existing data? No; it only handles a missing object.</li>
+<li>Does changing a type always work? No; conversion and constraints can fail.</li>
+<li>Why version migrations? Reproducible, reviewable schema changes.</li>
+</ul>
+<p><strong>Analyst:</strong> create staging tables. <strong>Scientist:</strong> define durable feature-table schemas. <strong>SDE:</strong> manage migrations and dependencies.</p>
+<p>Next: <a href="../03-dml-insert-update-delete/notes.md">INSERT, UPDATE, DELETE</a>.</p>
 <div class="pager"><a href="/sql/data-types/">← Data Types</a><a href="/sql/dml-insert-update-delete/">INSERT, UPDATE, DELETE (DML) →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>

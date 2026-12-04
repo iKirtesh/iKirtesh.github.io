@@ -116,15 +116,15 @@ header a{white-space:nowrap}header{gap:18px}
 </tr>
 <tr>
 <td><code>UNIQUE</code></td>
-<td>No duplicate values</td>
+<td>No duplicate non-NULL key combinations; NULL rules vary</td>
 </tr>
 <tr>
 <td><code>PRIMARY KEY</code></td>
-<td>Unique + NOT NULL; exactly one per table</td>
+<td>Unique + NOT NULL; at most one primary-key constraint per table</td>
 </tr>
 <tr>
 <td><code>FOREIGN KEY</code></td>
-<td>Value must exist in the referenced table</td>
+<td>Non-NULL references must match the referenced key (ordinary single-column FK)</td>
 </tr>
 <tr>
 <td><code>CHECK</code></td>
@@ -193,7 +193,7 @@ INSERT INTO players VALUES (2, 'b@x.com', 22, 99);  -- foreign key violation
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Primary key vs Unique?</strong><br />
-A table has exactly one primary key and it cannot be NULL. It can have multiple UNIQUE constraints; UNIQUE usually allows one NULL (behaviour varies slightly by engine).</p>
+A table has at most one primary-key constraint, possibly over multiple columns, and its columns cannot be NULL. Multiple UNIQUE constraints are permitted; PostgreSQL and MySQL normally allow multiple NULLs.</p>
 <p><strong>Can a CHECK constraint pass when the value is NULL?</strong><br />
 Yes. A CHECK is satisfied unless the condition evaluates to FALSE. UNKNOWN is allowed.</p>
 <p><strong>What is a composite primary key?</strong><br />
@@ -211,7 +211,147 @@ A primary key made of two or more columns. The combination must be unique, but i
 <pre><code class="language-sql">ALTER TABLE employees ADD CONSTRAINT salary_positive CHECK (salary &gt; 0);
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>Constraints and keys — practical integrity checks</h2>
+<h3>ShopVerse example</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_customers (
+    customer_id BIGINT PRIMARY KEY,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TEMP TABLE demo_orders (
+    order_id BIGINT PRIMARY KEY,
+    customer_id BIGINT NOT NULL REFERENCES demo_customers(customer_id),
+    amount NUMERIC(12,2) NOT NULL CHECK (amount &gt;= 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING'
+);
+
+INSERT INTO demo_customers VALUES (1, 'amit@example.com', 'Amit');
+INSERT INTO demo_orders (order_id, customer_id, amount) VALUES (101, 1, 1200);
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicate customer_id 1</td>
+<td>Primary key violation</td>
+</tr>
+<tr>
+<td>Duplicate email</td>
+<td>UNIQUE violation</td>
+</tr>
+<tr>
+<td>NULL email</td>
+<td>NOT NULL violation</td>
+</tr>
+<tr>
+<td>Customer ID 99 on an order</td>
+<td>Foreign key violation</td>
+</tr>
+<tr>
+<td>Amount -5</td>
+<td>CHECK violation</td>
+</tr>
+<tr>
+<td>Omitted status</td>
+<td>Defaults to PENDING</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Constraints are complementary</h3>
+<p>CHECK (amount &gt;= 0) alone permits NULL because the result is UNKNOWN. Combine with NOT NULL if an amount is required.</p>
+<p>UNIQUE in PostgreSQL normally permits multiple NULLs; other databases can differ. Use UNIQUE NOT NULL for required unique business identifiers.</p>
+<h3>Composite keys</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_order_items (
+    order_id BIGINT REFERENCES demo_orders(order_id),
+    product_id BIGINT,
+    quantity INT NOT NULL CHECK (quantity &gt; 0),
+    PRIMARY KEY (order_id, product_id)
+);
+INSERT INTO demo_order_items VALUES (101, 201, 2), (101, 202, 1);
+</code></pre>
+<p>The pair (order_id, product_id) must be unique. A real product_id should also reference a products table.</p>
+<h3>Foreign-key actions</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Behavior when parent is deleted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NO ACTION</td>
+<td>Reject dangling references at constraint check time</td>
+</tr>
+<tr>
+<td>RESTRICT</td>
+<td>Reject the operation immediately</td>
+</tr>
+<tr>
+<td>CASCADE</td>
+<td>Delete matching child rows</td>
+</tr>
+<tr>
+<td>SET NULL</td>
+<td>Set child reference to NULL, if allowed</td>
+</tr>
+<tr>
+<td>SET DEFAULT</td>
+<td>Assign the default, which must still satisfy the FK</td>
+</tr>
+</tbody>
+</table></div>
+<p>PostgreSQL can defer an appropriately declared NO ACTION constraint; RESTRICT cannot be deferred.</p>
+<div class="co co-alert">
+<p class="co-title"><span aria-hidden="true">⚠️</span>Alert</p>
+<p>Choose cascade only when child records should genuinely have the same lifecycle as their parent. Financial order history often needs retention, not cascading deletion.</p>
+</div>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Create a users table with a unique required email.</li>
+<li>Enforce age &gt;= 18 and require a known age.</li>
+<li>Create a foreign key from orders to users.</li>
+<li>Create a composite primary key for student/course enrollments.</li>
+<li>Explain whether UNIQUE permits NULL in PostgreSQL.</li>
+<li>Explain why a foreign key alone does not make a column required.</li>
+</ol>
+<details>
+<p><summary>Sample solutions</summary></p>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_users (
+    id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    age INT NOT NULL CHECK (age &gt;= 18)
+);
+CREATE TEMP TABLE demo_user_orders (
+    id INT PRIMARY KEY,
+    user_id INT NOT NULL REFERENCES demo_users(id)
+);
+CREATE TEMP TABLE demo_enrollments (
+    student_id INT, course_id INT,
+    PRIMARY KEY (student_id, course_id)
+);
+</code></pre>
+<p>PostgreSQL UNIQUE normally allows multiple NULLs. Foreign keys permit NULL unless NOT NULL is added.</p>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>Primary key vs candidate key? Chosen identifier versus any minimal possible identifier.</li>
+<li>Surrogate vs natural key? Artificial ID versus meaningful business identifier.</li>
+<li>Can a table have multiple primary keys? At most one primary-key constraint, which may cover multiple columns.</li>
+<li>Can UNIQUE and foreign keys span multiple columns? Yes.</li>
+<li>Does a foreign key guarantee one-to-one? Only with uniqueness on the referencing key; optionality depends on NULL and participation constraints.</li>
+<li>Does PostgreSQL automatically index referencing FK columns? Not generally; consider an index for joins and parent updates/deletes.</li>
+</ul>
+<p><strong>Analyst:</strong> understand join integrity. <strong>Scientist:</strong> check valid entity identifiers. <strong>SDE:</strong> enforce invariants even if several services write data.</p>
+<p>Next: <a href="../05-relationships-er-diagrams/notes.md">Relationships and ER diagrams</a>.</p>
 <div class="pager"><a href="/sql/dml-insert-update-delete/">← INSERT, UPDATE, DELETE (DML)</a><a href="/sql/relationships-er-diagrams/">Relationships and ER Diagrams →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>

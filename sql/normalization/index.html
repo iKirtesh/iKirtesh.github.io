@@ -140,10 +140,10 @@ header a{white-space:nowrap}header{gap:18px}
 <p>Each cell contains a single atomic value (no repeating groups or lists).<br />
 Split "Pen, Book" into separate rows. The key becomes <code>(order_id, product)</code>.</p>
 <h3>2NF — Second Normal Form</h3>
-<p>1NF + every non-key column depends on the <strong>whole</strong> primary key (no partial dependency).<br />
+<p>1NF + every non-prime attribute depends on the <strong>whole</strong> of each candidate key (no partial dependency).<br />
 <code>customer</code> and <code>city</code> depend only on <code>order_id</code>, so move them to an <code>orders</code> table.</p>
 <h3>3NF — Third Normal Form</h3>
-<p>2NF + no transitive dependencies (non-key columns do not depend on other non-key columns).<br />
+<p>2NF + no transitive dependencies of non-prime attributes on candidate keys through non-superkeys (see formal definition below).<br />
 <code>city</code> depends on <code>customer</code>, not directly on <code>order_id</code>. Result:</p>
 <ul>
 <li><code>customers(customer_id, name, city)</code></li>
@@ -168,7 +168,7 @@ Split "Pen, Book" into separate rows. The key becomes <code>(order_id, product)<
 <div class="co co-interview">
 <p class="co-title"><span aria-hidden="true">🎯</span>Interview questions</p>
 <p><strong>Why normalize?</strong><br />
-Reduces redundancy and eliminates update, insert and delete anomalies.</p>
+Reduces redundancy and prevents the anomalies caused by the dependencies being normalized.</p>
 <p><strong>What is the downside of normalization?</strong><br />
 More joins, which can hurt read performance.</p>
 <p><strong>Is <code>employees(emp_id, dept_id, dept_name)</code> in 3NF?</strong><br />
@@ -187,7 +187,165 @@ When query performance is critical and you can manage the consistency cost (e.g.
 <p><summary>Answers</summary></p>
 <p>No. <code>dept_name</code> depends on <code>dept_id</code> (a non-key column), violating 3NF. Create a separate <code>departments</code> table.</p>
 </details>
+<hr />
 </div>
+<h2>Normalization — from raw orders to 3NF</h2>
+<h3>Functional dependencies</h3>
+<p>X → Y means each value of X determines exactly one value of Y in the intended business rules. Example: customer_id → customer_name, city. A superkey uniquely identifies rows; a candidate key is a minimal superkey.</p>
+<p>Consider a flat relation with the assumptions: one row per order/product pair, each order has exactly one customer, and each customer has one current city.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align: right;">order_id</th>
+<th style="text-align: right;">product_id</th>
+<th style="text-align: right;">customer_id</th>
+<th>customer_name</th>
+<th>city</th>
+<th>product_name</th>
+<th style="text-align: right;">quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">1</td>
+<td>Amit</td>
+<td>Pune</td>
+<td>Pen</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">202</td>
+<td style="text-align: right;">1</td>
+<td>Amit</td>
+<td>Pune</td>
+<td>Book</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">201</td>
+<td style="text-align: right;">1</td>
+<td>Amit</td>
+<td>Pune</td>
+<td>Pen</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Candidate key: (order_id, product_id).</p>
+<p>Dependencies:</p>
+<ul>
+<li>order_id → customer_id</li>
+<li>customer_id → customer_name, city</li>
+<li>product_id → product_name</li>
+<li>(order_id, product_id) → quantity</li>
+</ul>
+<h3>Step 1: 1NF</h3>
+<p>Each column holds a single value in its domain; no repeating product lists in rows. The flat relation above already satisfies 1NF under the stated assumptions.</p>
+<h3>Step 2: 2NF</h3>
+<p>No non-prime attribute may depend on only part of a candidate key.</p>
+<p>Split the flat relation into:</p>
+<ul>
+<li>orders(order_id, customer_id, customer_name, city)</li>
+<li>products(product_id, product_name)</li>
+<li>order_items(order_id, product_id, quantity)</li>
+</ul>
+<p>Order-level attributes depend on order_id, and product_name depends on product_id. Quantity depends on the whole key.</p>
+<h3>Step 3: 3NF</h3>
+<p>Within orders, customer_id determines customer_name and city. That transitive dependency is removed by creating a customers table:</p>
+<ul>
+<li>customers(customer_id PK, customer_name, city)</li>
+<li>orders(order_id PK, customer_id FK)</li>
+<li>products(product_id PK, product_name)</li>
+<li>order_items(order_id PK/FK, product_id PK/FK, quantity)</li>
+</ul>
+<p>Formal 3NF: for every nontrivial functional dependency X → A, X is a superkey or A is a prime attribute (part of a candidate key).</p>
+<h3>BCNF</h3>
+<p>Every determinant of a nontrivial functional dependency must be a superkey.</p>
+<p>Example: course_students(student, course, instructor) where (student, course) → instructor and instructor → course. Assuming these are the dependencies, candidate keys include (student, course) and (student, instructor). The relation satisfies 3NF but violates BCNF because instructor is not a superkey.</p>
+<p>A lossless BCNF decomposition is instructor_courses(instructor, course) and student_instructors(student, instructor). Check whether all business dependencies remain enforceable after decomposition.</p>
+<h3>Runnable normalized schema</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE norm_customers (
+    customer_id INT PRIMARY KEY, name VARCHAR(100), city VARCHAR(50)
+);
+CREATE TEMP TABLE norm_orders (
+    order_id INT PRIMARY KEY, customer_id INT NOT NULL REFERENCES norm_customers(customer_id)
+);
+CREATE TEMP TABLE norm_products (
+    product_id INT PRIMARY KEY, name VARCHAR(100)
+);
+CREATE TEMP TABLE norm_items (
+    order_id INT REFERENCES norm_orders(order_id),
+    product_id INT REFERENCES norm_products(product_id),
+    quantity INT NOT NULL CHECK (quantity &gt; 0),
+    PRIMARY KEY (order_id, product_id)
+);
+
+INSERT INTO norm_customers VALUES (1, 'Amit', 'Pune');
+INSERT INTO norm_orders VALUES (101, 1), (102, 1);
+INSERT INTO norm_products VALUES (201, 'Pen'), (202, 'Book');
+INSERT INTO norm_items VALUES (101, 201, 3), (101, 202, 2), (102, 201, 1);
+</code></pre>
+<p>With this design, a customer's current city changes in a single row. A historical shipping address is a different fact and may need to be stored with an order.</p>
+<h3>OLTP vs analytical design</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Transactional workload</th>
+<th>Analytics workload</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Usually normalized relational tables</td>
+<td>Often dimensional fact/dimension tables</td>
+</tr>
+<tr>
+<td>Frequent writes and integrity</td>
+<td>Frequent aggregations and reads</td>
+</tr>
+<tr>
+<td>Reduce update anomalies</td>
+<td>Simplify reporting and analytical queries</td>
+</tr>
+</tbody>
+</table></div>
+<p>A star schema may intentionally denormalize dimension attributes. Denormalization is a trade-off, not a universal improvement.</p>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Identify the three anomalies in the raw orders table.</li>
+<li>Identify the composite candidate key and partial dependencies.</li>
+<li>Explain why customer_name depends transitively on order_id.</li>
+<li>Normalize employees(employee_id, department_id, department_name) assuming department_id determines department_name.</li>
+<li>Explain 3NF vs BCNF.</li>
+<li>Explain when a star schema is useful.</li>
+</ol>
+<details>
+<p><summary>Solutions</summary></p>
+<ol>
+<li>Update the same city repeatedly; cannot insert a customer without an order; delete the last order and lose customer information.</li>
+<li>(order_id, product_id); order details depend on order_id and product name on product_id.</li>
+<li>order_id → customer_id → customer_name.</li>
+<li>employees(employee_id PK, department_id FK), departments(department_id PK, department_name).</li>
+<li>BCNF requires every determinant of a nontrivial FD to be a superkey; 3NF permits dependencies whose dependent attribute is prime.</li>
+<li>Analytical queries often benefit from a clearly defined fact grain and easy-to-join descriptive dimensions.</li>
+</ol>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>What is 1NF? Atomic domain values and no repeating groups.</li>
+<li>What is 2NF? 1NF plus no partial dependency of non-prime attributes on a candidate key.</li>
+<li>What is 3NF? For each nontrivial X → A, X is a superkey or A is prime.</li>
+<li>What is BCNF? Every determinant of a nontrivial FD is a superkey.</li>
+<li>What is lossless decomposition? Joining decomposed relations reconstructs the original valid relation without spurious tuples.</li>
+<li>Why normalize? Reduce redundant facts and associated anomalies.</li>
+<li>Can normalization increase joins? Yes; consider actual workload and indexing.</li>
+<li>Should every analytical table be normalized? No; dimensional modeling and intentional denormalization may fit analytical workloads.</li>
+</ul>
+<p>Next: <a href="../07-interview-checklist/notes.md">Database design interview checklist</a>.</p>
 <div class="pager"><a href="/sql/relationships-er-diagrams/">← Relationships and ER Diagrams</a><a href="/sql/database-design-interview-checklist/">Interview Checklist (Database Design) →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>

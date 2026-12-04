@@ -113,7 +113,7 @@ header a{white-space:nowrap}header{gap:18px}
 <tbody>
 <tr>
 <td>One-to-one</td>
-<td>Person ↔ Passport</td>
+<td>User ↔ Profile (at most one)</td>
 <td>Foreign key with UNIQUE on the child</td>
 </tr>
 <tr>
@@ -200,15 +200,137 @@ CREATE TABLE members (
 
 CREATE TABLE loans (
     id          INT PRIMARY KEY,
-    book_id     INT REFERENCES books(id),
-    member_id   INT REFERENCES members(id),
+    book_id     INT NOT NULL REFERENCES books(id),
+    member_id   INT NOT NULL REFERENCES members(id),
     borrowed_on DATE NOT NULL,
     returned_on DATE
 );
 </code></pre>
 <p>Use a separate <code>loan_id</code> because a member may borrow the same book again later.</p>
 </details>
+<hr />
 </div>
+<h2>Relationships — design a ShopVerse database</h2>
+<h3>Cardinality and optionality</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relationship</th>
+<th>Example</th>
+<th>Constraint</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One-to-one (optional child)</td>
+<td>User and profile</td>
+<td>Child FK UNIQUE or PK</td>
+</tr>
+<tr>
+<td>One-to-many</td>
+<td>Customer and orders</td>
+<td>FK on orders</td>
+</tr>
+<tr>
+<td>Many-to-many</td>
+<td>Orders and products</td>
+<td>Order items with two FKs</td>
+</tr>
+<tr>
+<td>Self-reference</td>
+<td>Employee and manager</td>
+<td>FK to the same table</td>
+</tr>
+</tbody>
+</table></div>
+<p>A unique foreign key ensures at most one matching child per parent; it does not require every parent to have a child.</p>
+<h3>ER diagram</h3>
+<pre><code class="language-mermaid">erDiagram
+    CUSTOMER ||--o{ PURCHASE_ORDER : places
+    PURCHASE_ORDER ||--o{ ORDER_ITEM : contains
+    PRODUCT ||--o{ ORDER_ITEM : appears_in
+    CUSTOMER {
+        bigint customer_id PK
+        string email UK
+    }
+    PURCHASE_ORDER {
+        bigint order_id PK
+        bigint customer_id FK
+    }
+    PRODUCT {
+        bigint product_id PK
+        string name
+        decimal price
+    }
+    ORDER_ITEM {
+        bigint order_id PK,FK
+        bigint product_id PK,FK
+        int quantity
+        decimal unit_price
+    }
+</code></pre>
+<p>Each order item must reference one order and one product. A parent can have zero or many children. The diagram permits an empty order; requiring an item before checkout is a separate business rule.</p>
+<h3>Runnable schema (fresh PostgreSQL session)</h3>
+<pre><code class="language-sql">CREATE TEMP TABLE er_customers (
+    customer_id BIGINT PRIMARY KEY, email VARCHAR(150) UNIQUE NOT NULL
+);
+CREATE TEMP TABLE er_products (
+    product_id BIGINT PRIMARY KEY, name VARCHAR(100) NOT NULL,
+    price NUMERIC(12,2) NOT NULL CHECK (price &gt;= 0)
+);
+CREATE TEMP TABLE er_orders (
+    order_id BIGINT PRIMARY KEY,
+    customer_id BIGINT NOT NULL REFERENCES er_customers(customer_id)
+);
+CREATE TEMP TABLE er_order_items (
+    order_id BIGINT REFERENCES er_orders(order_id),
+    product_id BIGINT REFERENCES er_products(product_id),
+    quantity INT NOT NULL CHECK (quantity &gt; 0),
+    unit_price NUMERIC(12,2) NOT NULL CHECK (unit_price &gt;= 0),
+    PRIMARY KEY (order_id, product_id)
+);
+
+INSERT INTO er_customers VALUES (1, 'amit@example.com');
+INSERT INTO er_products VALUES (201, 'Pen', 10), (202, 'Book', 120);
+INSERT INTO er_orders VALUES (101, 1);
+INSERT INTO er_order_items VALUES (101, 201, 3, 10), (101, 202, 2, 120);
+</code></pre>
+<p>The unit_price in order items preserves the agreed price at the time of purchase, even when product catalog prices change.</p>
+<pre><code class="language-sql">SELECT order_id, SUM(quantity * unit_price) AS order_total
+FROM er_order_items GROUP BY order_id;
+</code></pre>
+<p>Expected order total: 270. Aggregates and joins will be studied in later modules.</p>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Design departments and employees (one-to-many).</li>
+<li>Design users and user profiles (one-to-zero-or-one).</li>
+<li>Design students and courses (many-to-many).</li>
+<li>Model a library where borrowers may borrow the same book repeatedly.</li>
+<li>Model an employee-manager self-reference.</li>
+<li>Explain why price_at_purchase belongs in an order item.</li>
+</ol>
+<details>
+<p><summary>Solution outline</summary></p>
+<ul>
+<li>departments(department_id PK), employees(employee_id PK, department_id FK)</li>
+<li>users(user_id PK), profiles(user_id PK and FK)</li>
+<li>students(student_id PK), courses(course_id PK), enrollments(student_id PK/FK, course_id PK/FK) with composite PK</li>
+<li>books(book_id PK), members(member_id PK), loans(loan_id PK, book_id FK, member_id FK, borrowed_at, returned_at)</li>
+<li>employees(employee_id PK, manager_id nullable FK to employees)</li>
+<li>Price at purchase is a historical transaction fact, not the current catalog price.</li>
+</ul>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>Cardinality vs optionality? Maximum relationship count versus whether participation is required.</li>
+<li>Why a junction table? Resolve many-to-many and store relationship attributes.</li>
+<li>Where does a one-to-many FK go? On the many side.</li>
+<li>Why separate loan IDs? Repeat borrowing creates distinct events.</li>
+<li>Why not store comma-separated foreign keys? They make referential integrity and relational operations difficult.</li>
+<li>Can a relationship cross microservice databases? Usually via identifiers and application/event coordination, not direct cross-service FK constraints.</li>
+</ul>
+<p><strong>Analyst:</strong> identify join paths and avoid double counting. <strong>Scientist:</strong> determine entity grain. <strong>SDE:</strong> model relationships, ownership and data consistency.</p>
+<p>Next: <a href="../06-normalization/notes.md">Normalization</a>.</p>
 <div class="pager"><a href="/sql/constraints-and-keys/">← Constraints and Keys</a><a href="/sql/normalization/">Normalization →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>

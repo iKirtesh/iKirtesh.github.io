@@ -163,7 +163,7 @@ RETURNING *;
 <p><strong>What happens if you forget the WHERE clause on an UPDATE or DELETE?</strong><br />
 Every row in the table is updated or deleted.</p>
 <p><strong>How can you safely test an UPDATE or DELETE?</strong><br />
-Run the equivalent SELECT first, or wrap the statement in a transaction and ROLLBACK.</p>
+Preview with SELECT and, in a transactional practice environment, test the write inside a transaction and ROLLBACK.</p>
 </div>
 <div class="co co-hint">
 <p class="co-title"><span aria-hidden="true">🧩</span>Hint</p>
@@ -177,7 +177,83 @@ Run the equivalent SELECT first, or wrap the statement in a transaction and ROLL
 <pre><code class="language-sql">UPDATE items SET stock = stock + 10 WHERE id = 3;
 </code></pre>
 </details>
+<hr />
 </div>
+<h2>DML — hands-on inventory practice</h2>
+<p>Run in a fresh PostgreSQL practice session.</p>
+<pre><code class="language-sql">CREATE TEMP TABLE demo_inventory (
+    id INT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    price NUMERIC(10,2) NOT NULL CHECK (price &gt;= 0),
+    stock INT NOT NULL DEFAULT 0 CHECK (stock &gt;= 0)
+);
+INSERT INTO demo_inventory (id, name, price, stock)
+VALUES (1, 'Pen', 10, 20), (2, 'Book', 120, 5), (3, 'Bag', 900, 2);
+</code></pre>
+<h3>INSERT, DEFAULT and NULL</h3>
+<pre><code class="language-sql">INSERT INTO demo_inventory (id, name, price)
+VALUES (4, 'Pencil', 5);
+</code></pre>
+<p>Stock defaults to zero. Explicit NULL would violate NOT NULL; a default is not a replacement for explicit NULL.</p>
+<h3>UPDATE and DELETE safely</h3>
+<pre><code class="language-sql">BEGIN;
+SELECT * FROM demo_inventory WHERE id = 2;
+UPDATE demo_inventory SET price = price * 1.10
+WHERE id = 2 RETURNING id, price;
+-- Expected: id 2, price 132.00
+ROLLBACK;
+</code></pre>
+<p>A SELECT preview helps verify your predicate, but concurrent changes may occur between preview and write. Transactions, appropriate locks and application concurrency control are needed where consistency matters.</p>
+<pre><code class="language-sql">BEGIN;
+DELETE FROM demo_inventory WHERE stock = 0 RETURNING id, name;
+-- Expected: Pencil
+ROLLBACK;
+</code></pre>
+<h3>Atomic stock decrement</h3>
+<pre><code class="language-sql">UPDATE demo_inventory
+SET stock = stock - 1
+WHERE id = 3 AND stock &gt; 0
+RETURNING stock;
+</code></pre>
+<p>Expected stock: 1 when run once. If no row is returned, the product was absent or out of stock. A complete ordering workflow still needs transaction boundaries and idempotency.</p>
+<h3>Upsert (PostgreSQL)</h3>
+<pre><code class="language-sql">INSERT INTO demo_inventory (id, name, price, stock)
+VALUES (2, 'Book', 125, 8)
+ON CONFLICT (id) DO UPDATE
+SET price = EXCLUDED.price, stock = EXCLUDED.stock;
+</code></pre>
+<p>Existing book becomes 125 and stock becomes 8. Upsert requires a suitable uniqueness constraint; MySQL uses ON DUPLICATE KEY UPDATE.</p>
+<h3>Practice and assessment</h3>
+<ol>
+<li>Insert an item with stock defaulting to zero.</li>
+<li>Increase the stock of Pen by 5.</li>
+<li>Increase all prices by 10%.</li>
+<li>Delete only out-of-stock items.</li>
+<li>Update Bag stock without allowing it to become negative.</li>
+<li>Write an upsert for an existing primary key.</li>
+</ol>
+<details>
+<p><summary>Solutions (run independently or reset the fixture first)</summary></p>
+<pre><code class="language-sql">INSERT INTO demo_inventory (id, name, price) VALUES (5, 'Eraser', 8);
+UPDATE demo_inventory SET stock = stock + 5 WHERE id = 1;
+UPDATE demo_inventory SET price = price * 1.10; -- intentional all-row practice operation
+DELETE FROM demo_inventory WHERE stock = 0;
+UPDATE demo_inventory SET stock = stock - 1 WHERE id = 3 AND stock &gt; 0;
+INSERT INTO demo_inventory (id, name, price) VALUES (2, 'Book', 150)
+ON CONFLICT (id) DO UPDATE SET price = EXCLUDED.price;
+</code></pre>
+</details>
+<h3>Interview quick revision</h3>
+<ul>
+<li>INSERT vs UPDATE? Add new rows versus modify existing rows.</li>
+<li>What if WHERE is omitted? All eligible rows are affected.</li>
+<li>What does RETURNING do? PostgreSQL returns values from affected rows.</li>
+<li>COMMIT vs ROLLBACK? Persist the transaction versus undo uncommitted changes.</li>
+<li>Why parameterize DML? Separate untrusted values from the statement.</li>
+<li>Why use stock = stock - 1 instead of read then overwrite? The conditional update avoids certain lost-update patterns and can check stock in the same statement.</li>
+</ul>
+<p><strong>Analyst:</strong> populate staging data. <strong>Scientist:</strong> maintain reproducible feature datasets. <strong>SDE:</strong> implement transactional application writes.</p>
+<p>Next: <a href="../04-constraints-and-keys/notes.md">Constraints and keys</a>.</p>
 <div class="pager"><a href="/sql/ddl-create-alter-drop/">← CREATE, ALTER, DROP (DDL)</a><a href="/sql/constraints-and-keys/">Constraints and Keys →</a></div>
 </main>
 <script src="/courses/course-shell.js?v=10" defer></script>
